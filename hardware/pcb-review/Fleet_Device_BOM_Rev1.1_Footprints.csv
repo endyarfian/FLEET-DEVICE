@@ -1,0 +1,51 @@
+Reference,Qty,Value,THT,SMD,THT,SMD,size,Footprint (KiCad)
+BT1,1,18650 holder,,,,,,
+BT2,1,CR2032,,,,CR2032 BS-8 Button Battery Patch Holder SMD,,TBD - ukur tipe holder dan pitch pad; footprint khusus
+BZ1,1,Active buzzer 3-5V,ok,,,,,
+C1,1,1000u/16V,ok,ADA,470uf 16v,"elco SMD 16v 1000uf 16v 1000 uf 16 v 16 volt CZR 10x10mm",10x10mm,"TBD - footprint elco SMD custom; verifikasi diameter, tinggi, dan jarak pad"
+"C2,C4,C7,C9,C12,C14,C15,C_BTN1,C_BTN2,C_BTN3,C_BTN4",11,100n,ok,ADA,,"Kapasitor SMD 1206 47N 100N",smd 1206,C_1206_3216Metric
+C3,1,100u/10V,ok,ADA,,"Elco SMD 100uF 10V Alumunium 100 uF 10Volt Aluminum Kapasitor 5x5,3mm","5x5,3mm","TBD - footprint elco SMD custom; verifikasi drawing pabrikan"
+C5,1,470p,ok,,,"Ceramic Capacitors SMD 1206 3216 470pF",smd 1206,C_1206_3216Metric
+C6,1,220u/25V,belum,ADA,330uf 25v,"Elco SMD 25v 220uf 25v 220 uf 25 v 25volt EZA ELA 6x8mm","6x8mm","TBD - footprint elco SMD custom; verifikasi diameter, tinggi, dan jarak pad"
+"C8,C11",2,100u/63V,belum,ADA,100uf 50v,"elco SMD 63V 63 v 100 uf 100uf 63v 63 volt 10X10mm",10X10mm,"TBD - footprint elco SMD custom; verifikasi diameter, tinggi, dan jarak pad"
+"C10,C13",2,220u/16V,ok,ADA,,"elco SMD 16V 16 v 220 uf 220uf 16v 16 volt 6X8mm","6x8mm","TBD - footprint elco SMD custom; verifikasi diameter, tinggi, dan jarak pad"
+C16,1,100n 50V,ok,belum,,"Kapasitor SMD 1206 47N 100N",smd 1206,C_1206_3216Metric (candidate; status SMD belum)
+D1,1,1N4148,ok,ADA,,"SMD 1N4148 1A 100V / IN4148 Fast Switching Diode 1N 4148 SOD-80",sod-80,Diode_SMD:D_MiniMELF
+"D2,D5,D9",3,1N4007,ok,ADA,,"Dioda M7 1N4007 Chip Kecil 1A 1000V DO214 / IN4007 DO-214AC",do 214 ac,Diode_SMD:D_SMA
+"D3,D6",2,1N5364B,,ADA,,"SMCJ36AHM3_A/H TVS DIODE 36VWM 58.1VC DO214AB",do 214 ab,Diode_SMD:D_SMB
+"D4,D7",2,1N5822,,ok,,"Dioda SS34 3A 40V 1N5822 SMA (DO-214AC) / SS 34 Rectifier Schottky Diode 3Amp 40Volt",do 214 ac,Diode_SMD:D_SMA
+D8,1,1N5819,ok,ADA,,"Dioda 1N5819 SMA DO-214AC SS14 SMD 1A 40V",do 214 ac,Diode_SMD:D_SMA
+"F1,F2",2,2A T,ok,,,,,
+"H1,H2,H3,H4",4,M3,,,,,,
+J1,1,LilyGO_Header_L,,,,,,
+J2,1,LilyGO_Header_R,,,,,,
+J3,1,TFT_JST_XH_8P,,,,,,
+J4,1,KEYPAD_JST_XH_5P,,,,,,
+J6,1,FP_R503_HDR,,,,,,
+J7,1,VBUS_CHG_HDR,,,,,,
+J8,1,PWR_BTN_16mm,,,,,,
+J9,1,BATT_LINK_XH2,,,,,,
+J10,1,VEH_IN_2P,,,,,,
+J11,1,EMERG_BYPASS_BTN,,,,,,
+J12,1,STARTER_CUT,,,,,,
+K1,1,SLA-12VDC-SL-C,ok,,,,,,
+"L1,L2",2,68uH,ok,ok,,"68uH CDRH127R Induktor SMD SMT Power Inductor",12x12mm,"Inductor_SMD:L_CDRH127 (verify exact manufacturer drawing and pad geometry)"
+L3,1,100uH,ok,ok,,"CDRH104R SMD Power Inductor 100UH 10*10*4mm","10x10x4mm","Inductor_SMD:L_CDRH104 (verify exact manufacturer drawing and pad geometry)"
+"Q1,Q2",2,P2N2222AG,ok,ok,,"MMBT2222 Chip kecil NPN SOT23",sot 23,Package_TO_SOT_SMD:SOT-23
+R1,1,1k,ok,OK,,"Resistor SMD 1206 1K Tahanan 1 K Kilo 1000 ohm Marking: 102",smd 1206,Resistor_SMD:R_1206_3216Metric
+"R2,R13,R15,R17",4,10k,ok,OK,,"Resistor SMD 1206 10K Tahanan 10,000 ohm Marking: 103",smd 1207,Resistor_SMD:R_1206_3216Metric (verify size typo in source)
+R3,1,330R,ok,OK,,"Resistor SMD 1206 330 Ohm Chip 330R Tahanan Code Marking: 331",smd 1208,Resistor_SMD:R_1206_3216Metric (verify size typo in source)
+R4,1,0R27 1% 1w,ok,OK,0.27 2w,"Resistor SMD 1206 0,27 Ohm Chip 0R27 Tahanan",smd 1209,"TBD - 1206 listing conflicts with 1W/2W; select a power-rated package from datasheet"
+R5,1,56R,ok,OK,,"Resistor SMD 1206 56 Ohm Chip 56R Tahanan Code Marking: 560",smd 1210,Resistor_SMD:R_1206_3216Metric (verify size typo in source)
+R6,1,10k 1%,ok,,,,"Resistor SMD 1206 10K Tahanan 10,000 ohm Marking: 103",smd 1211,Resistor_SMD:R_1206_3216Metric (candidate listed; SMD status blank)
+R7,1,1k1 1%,ok,seri 1k+100,seri 1k+100,"Resistor SMD 1206 1K Tahanan 1 K Kilo 1000 ohm Marking: 102 + Resistor SMD 1206 100 Ohm Chip 100R Tahanan Code Marking: 101",smd 1212,"2x Resistor_SMD:R_1206_3216Metric (two resistors in series; not one 1k1 footprint)"
+"R8,R10",2,3k0 1%,ok,,,,"Resistor SMD 1206 3K Tahanan 3000 ohm Marking: 302",smd 1213,Resistor_SMD:R_1206_3216Metric (candidate listed; SMD status blank)
+"R9,R11",2,1k0 1%,ok,,,,"Resistor SMD 1206 1K Tahanan 1 K Kilo 1000 ohm Marking: 102",smd 1214,Resistor_SMD:R_1206_3216Metric (candidate listed; SMD status blank)
+"R12,R14",2,560R,ok,,,,"Resistor smd 1206 561 560R 5% ",smd 1215,Resistor_SMD:R_1206_3216Metric (candidate listed; SMD status blank)
+R16,1,470R,ok,,,,"Resistor smd 1206 47R0 470 1% ",smd 1216,Resistor_SMD:R_1206_3216Metric (candidate listed; SMD status blank)
+"R18,R19",2,4k7,ok,,,,"Resistor SMD 1206 4K7 Tahanan 4.7K 4,7K 4700 ohm Marking: 472",smd 1217,Resistor_SMD:R_1206_3216Metric (candidate listed; SMD status blank)
+U2,1,BMS_1S_Strip,,,,,,
+U3,1,MC34063AP,,,,MC34063 SMD SOP 8 Pin / MC34063A,,,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm (verify exact body/pin-1 orientation)
+"U4,U5",2,LM2596T-ADJ,,,,LM2596S-ADJ TO-263 D2PAK Adjustable Step-Down Voltage Regulator 3A Buck Converter SMD,,,Package_TO_SOT_SMD:TO-263-5 (verify exact variant and tab/pin mapping)
+"U6,U7",2,PC817,,,,SMD Optocoupler PC 817 SOP 4pin EL817 PC817-1 High Quality,,,TBD - identify exact SMD optocoupler package; verify pinout and creepage
+U8,1,DS3231SN,,,,DS3231 IC Real Time Clock RTC,,,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm (verify package suffix and datasheet)
