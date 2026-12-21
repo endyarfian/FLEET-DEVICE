@@ -1,4 +1,0 @@
-(fp_lib_table
-  (version 7)
-  (lib (name "Fleet_Device")(type "KiCad")(uri "${KIPRJMOD}/Fleet_Device.pretty")(options "")(descr "Fleet Device project footprints"))
-)
