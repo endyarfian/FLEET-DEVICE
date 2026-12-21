@@ -1,0 +1,8300 @@
+(export
+	(version "E")
+	(design
+		(source "D:\\DIY PROJECT\\Fleet Device Rev 1.2 SMD\\Fleet_Device_Carrier_SMD_2Layer.kicad_sch")
+		(date "2026-12-18T11:13:52")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Fleet Telematics Carrier - Rev 1.2 SMD")
+				(company "Fleet Telematics Carrier - SMD 2-Layer")
+				(rev "1.2B")
+				(date "2026-12-18")
+				(source "Fleet_Device_Carrier_SMD_2Layer.kicad_sch")
+				(comment
+					(number "1")
+					(value "LilyGO T-SIM7670G-S3 / T-A7670G-S3 Standard")
+				)
+				(comment
+					(number "2")
+					(value "Keypad sub-PCB: Sheet 4 (separate PCB project Keypad_SubPCB)")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "2")
+			(name "/Sheet 1 - MCU & Peripherals/")
+			(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			(title_block
+				(title "Sheet 1 - MCU (LilyGO) & peripherals")
+				(company "Fleet Telematics Carrier - SMD 2-Layer")
+				(rev "1.2B")
+				(date "2026-12-18")
+				(source "mcu.kicad_sch")
+				(comment
+					(number "1")
+					(value "LilyGO T-SIM7670G-S3 / T-A7670G-S3 Standard")
+				)
+				(comment
+					(number "2")
+					(value "All parts on TOP (F.Cu). Camera not fitted.")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "3")
+			(name "/Sheet 2 - Battery, BMS & Power Converters/")
+			(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			(title_block
+				(title "Sheet 2 - Battery, BMS & converters")
+				(company "Fleet Telematics Carrier - SMD 2-Layer")
+				(rev "1.2B")
+				(date "2026-12-18")
+				(source "power.kicad_sch")
+				(comment
+					(number "1")
+					(value "GND = system (BMS P-); GND_VEH = vehicle chassis")
+				)
+				(comment
+					(number "2")
+					(value "All parts on TOP (F.Cu)")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "4")
+			(name "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+			(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			(title_block
+				(title "Sheet 3 - Sensing, relay & bypass")
+				(company "Fleet Telematics Carrier - SMD 2-Layer")
+				(rev "1.2B")
+				(date "2026-12-18")
+				(source "sense_relay.kicad_sch")
+				(comment
+					(number "1")
+					(value "Emergency button NO in parallel with K1 COM-NO (fail-secure)")
+				)
+				(comment
+					(number "2")
+					(value "Keypad sub-PCB: Sheet 4")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "5")
+			(name "/Sheet 4 - Navigation Keypad Sub-PCB/")
+			(tstamps "/375e4953-6591-4d0c-8411-7028e450d92a/")
+			(title_block
+				(title "Sheet 4 - Navigation keypad sub-PCB (2x2 Cherry MX)")
+				(company "Fleet Telematics Carrier - SMD 2-Layer")
+				(rev "1.2")
+				(date "2026-12-18")
+				(source "keypad.kicad_sch")
+				(comment
+					(number "1")
+					(value "Separate PCB: project Keypad_SubPCB; links to carrier J4 1:1")
+				)
+				(comment
+					(number "2")
+					(value "KP_ parts are excluded from the carrier board and BOM")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "BT2")
+			(value "CR1220 holder BS-1220-2")
+			(footprint "Fleet_Device:BatteryHolder_Lianxin_BS-1220-2_CR1220_SMD")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/340e3b6799e1fe53bde9921a00bf1e9d.pdf")
+			(description "Single-cell battery")
+			(fields
+				(field
+					(name "Note") "Outside LilyGO outline (cell replaceable without removing module)")
+				(field
+					(name "Manufacturer") "Shenzhen Lianxin Technology")
+				(field
+					(name "MPN") "XDCR-1220-006 (BS-1220-2 SMD) + CR1220 3 V cell")
+				(field
+					(name "Sim.Device") "V")
+				(field
+					(name "Sim.Type") "DC")
+				(field
+					(name "Sim.Pins") "1=+ 2=-")
+				(field
+					(name "LCSC") "C7498147")
+				(field
+					(name "Footprint") "Fleet_Device:BatteryHolder_Lianxin_BS-1220-2_CR1220_SMD")
+				(field
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/340e3b6799e1fe53bde9921a00bf1e9d.pdf")
+				(field
+					(name "Description") "Single-cell battery")
+			)
+			(libsource
+				(lib "Device")
+				(part "Battery_Cell")
+				(description "Single-cell battery")
+			)
+			(property
+				(name "Note")
+				(value "Outside LilyGO outline (cell replaceable without removing module)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Shenzhen Lianxin Technology")
+			)
+			(property
+				(name "MPN")
+				(value "XDCR-1220-006 (BS-1220-2 SMD) + CR1220 3 V cell")
+			)
+			(property
+				(name "Sim.Device")
+				(value "V")
+			)
+			(property
+				(name "Sim.Type")
+				(value "DC")
+			)
+			(property
+				(name "Sim.Pins")
+				(value "1=+ 2=-")
+			)
+			(property
+				(name "LCSC")
+				(value "C7498147")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "battery cell")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "c0be0991-f6c7-422e-8557-769e6e2c3160")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "BZ1")
+			(value "TMB12A03 3V active")
+			(footprint "Buzzer_Beeper:Buzzer_12x9.5RM7.6")
+			(description "Buzzer, polarized")
+			(fields
+				(field
+					(name "Note") "12 mm radial active buzzer, 7.6 mm pitch")
+				(field
+					(name "LCSC") "C96222")
+				(field
+					(name "MPN") "TMB12A03")
+				(field
+					(name "Manufacturer") "Huaneng")
+				(field
+					(name "Footprint") "Buzzer_Beeper:Buzzer_12x9.5RM7.6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Buzzer, polarized")
+			)
+			(libsource
+				(lib "Device")
+				(part "Buzzer")
+				(description "Buzzer, polarized")
+			)
+			(property
+				(name "Note")
+				(value "12 mm radial active buzzer, 7.6 mm pitch")
+			)
+			(property
+				(name "LCSC")
+				(value "C96222")
+			)
+			(property
+				(name "MPN")
+				(value "TMB12A03")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Huaneng")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "quartz resonator ceramic")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*Buzzer*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "7b226d9a-82ae-4aad-92f1-534434d488bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C16")
+			(value "100n 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C24497")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "MPN") "CL31B104KBCNNNC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C24497")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "MPN")
+				(value "CL31B104KBCNNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "0f424dd3-0e69-405b-a832-b6aa770d565b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_BTN1")
+			(value "100n 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C24497")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "MPN") "CL31B104KBCNNNC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C24497")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "MPN")
+				(value "CL31B104KBCNNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "928610cd-c03f-4564-ac51-d1a985ccc226")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_BTN2")
+			(value "100n 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C24497")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "MPN") "CL31B104KBCNNNC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C24497")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "MPN")
+				(value "CL31B104KBCNNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "a3fc684e-9b4e-46e3-91e3-e5b790e8cb4e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_BTN3")
+			(value "100n 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C24497")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "MPN") "CL31B104KBCNNNC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C24497")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "MPN")
+				(value "CL31B104KBCNNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "15ac9654-5256-4172-badd-a8ac40bf9593")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_BTN4")
+			(value "100n 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C24497")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "MPN") "CL31B104KBCNNNC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C24497")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "MPN")
+				(value "CL31B104KBCNNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "2fa34330-af6f-4b7f-8f08-d6c325aa0021")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "1N4148W")
+			(footprint "Diode_SMD:D_SOD-123")
+			(datasheet "https://www.vishay.com/docs/85748/1n4148w.pdf")
+			(description "75V 0.15A Fast Switching Diode, SOD-123")
+			(fields
+				(field
+					(name "LCSC") "C81598")
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+				(field
+					(name "Manufacturer") "Vishay / generic")
+				(field
+					(name "MPN") "1N4148W")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet") "https://www.vishay.com/docs/85748/1n4148w.pdf")
+				(field
+					(name "Description") "75V 0.15A Fast Switching Diode, SOD-123")
+			)
+			(libsource
+				(lib "Diode")
+				(part "1N4148W")
+				(description "75V 0.15A Fast Switching Diode, SOD-123")
+			)
+			(property
+				(name "LCSC")
+				(value "C81598")
+			)
+			(property
+				(name "Sim.Device")
+				(value "D")
+			)
+			(property
+				(name "Sim.Pins")
+				(value "1=K 2=A")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Vishay / generic")
+			)
+			(property
+				(name "MPN")
+				(value "1N4148W")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*SOD?123*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "1b750269-779f-470e-9637-241a8d645dc6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H1")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(description "Mounting Hole without connection")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "207d5973-c426-48eb-873a-f6271e710300")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H2")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(description "Mounting Hole without connection")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "406ec3cc-421c-433a-9ec3-616825a1d973")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H3")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(description "Mounting Hole without connection")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "a735dcbb-c629-4715-9905-f87eccc8b0fd")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H4")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(description "Mounting Hole without connection")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "e25e5630-1915-41ff-a31c-1d3da0e539fa")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H5")
+			(value "M2.5 LilyGO")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(description "Mounting Hole without connection")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "a9054699-3499-41fd-846d-11c70356e69b")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H6")
+			(value "M2.5 LilyGO")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(description "Mounting Hole without connection")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "86d30573-88e7-4c87-8616-ddeb191b47eb")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H7")
+			(value "M2.5 LilyGO")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(description "Mounting Hole without connection")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "f9e787d8-3878-48a7-8676-5b5a5de82a05")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H8")
+			(value "M2.5 LilyGO")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(description "Mounting Hole without connection")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "92ecb8ce-2b8f-4703-9f63-d8747a63c1b2")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "LilyGO_Header_L")
+			(footprint "Connector_PinSocket_2.54mm:PinSocket_1x16_P2.54mm_Vertical")
+			(description "Generic connector, single row, 01x16, script generated")
+			(fields
+				(field
+					(name "Note") "2.54 mm female header 1x16")
+				(field
+					(name "Manufacturer") "Megastar")
+				(field
+					(name "LCSC") "C7499334")
+				(field
+					(name "MPN") "ZX-PM2.54-1-16PY")
+				(field
+					(name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x16_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x16, script generated")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x16_Socket")
+				(description "Generic connector, single row, 01x16, script generated")
+			)
+			(property
+				(name "Note")
+				(value "2.54 mm female header 1x16")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Megastar")
+			)
+			(property
+				(name "LCSC")
+				(value "C7499334")
+			)
+			(property
+				(name "MPN")
+				(value "ZX-PM2.54-1-16PY")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "010178d3-037c-40f5-ac2f-0cf6ced0291e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "LilyGO_Header_R")
+			(footprint "Connector_PinSocket_2.54mm:PinSocket_1x16_P2.54mm_Vertical")
+			(description "Generic connector, single row, 01x16, script generated")
+			(fields
+				(field
+					(name "Note") "2.54 mm female header 1x16")
+				(field
+					(name "Manufacturer") "Megastar")
+				(field
+					(name "LCSC") "C7499334")
+				(field
+					(name "MPN") "ZX-PM2.54-1-16PY")
+				(field
+					(name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x16_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x16, script generated")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x16_Socket")
+				(description "Generic connector, single row, 01x16, script generated")
+			)
+			(property
+				(name "Note")
+				(value "2.54 mm female header 1x16")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Megastar")
+			)
+			(property
+				(name "LCSC")
+				(value "C7499334")
+			)
+			(property
+				(name "MPN")
+				(value "ZX-PM2.54-1-16PY")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "38caa828-8bae-412d-962c-ae12d8a8af4e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "TFT_JST_XH_9P")
+			(footprint "Connector_JST:JST_XH_B9B-XH-A_1x09_P2.50mm_Vertical")
+			(description "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "MPN") "B9B-XH-A(LF)(SN)")
+				(field
+					(name "LCSC") "C157966")
+				(field
+					(name "Footprint") "Connector_JST:JST_XH_B9B-XH-A_1x09_P2.50mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x09")
+				(description "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "MPN")
+				(value "B9B-XH-A(LF)(SN)")
+			)
+			(property
+				(name "LCSC")
+				(value "C157966")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "57925b6d-61c2-465c-be9f-765739787f36")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "KEYPAD_JST_XH_5P")
+			(footprint "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical")
+			(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "MPN") "B5B-XH-A(LF)(SN)")
+				(field
+					(name "LCSC") "C157991")
+				(field
+					(name "Footprint") "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x05")
+				(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "MPN")
+				(value "B5B-XH-A(LF)(SN)")
+			)
+			(property
+				(name "LCSC")
+				(value "C157991")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "afa2487f-158d-4ac9-97fc-e8d3c9457f0b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J6")
+			(value "FP_R503_XH6")
+			(footprint "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical")
+			(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "MPN") "B6B-XH-A(LF)(SN)")
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "LCSC") "C144397")
+				(field
+					(name "Footprint") "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x06")
+				(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "MPN")
+				(value "B6B-XH-A(LF)(SN)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "LCSC")
+				(value "C144397")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "e57ee844-5cb7-4532-82f9-10a6f7819e78")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J7")
+			(value "VBUS_CHG_XH2")
+			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "MPN") "B2B-XH-A(LF)(SN)")
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "LCSC") "C158012")
+				(field
+					(name "Footprint") "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "MPN")
+				(value "B2B-XH-A(LF)(SN)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "LCSC")
+				(value "C158012")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "e835c86a-0dc1-4900-9ee4-bf6fd9fc99ab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "MMBT2222A")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(datasheet "https://assets.nexperia.com/documents/data-sheet/MMBT2222A.pdf")
+			(description "600mA Ic, 40V Vce, NPN Transistor, SOT-23")
+			(fields
+				(field
+					(name "LCSC") "C8512")
+				(field
+					(name "Sim.Device") "NPN")
+				(field
+					(name "Sim.Pins") "1=B 2=E 3=C")
+				(field
+					(name "Note") "SOT-23: 1=B 2=E 3=C")
+				(field
+					(name "Manufacturer") "CJ (Changjiang)")
+				(field
+					(name "MPN") "MMBT2222A")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/MMBT2222A.pdf")
+				(field
+					(name "Description") "600mA Ic, 40V Vce, NPN Transistor, SOT-23")
+			)
+			(libsource
+				(lib "Transistor_BJT")
+				(part "MMBT2222A")
+				(description "600mA Ic, 40V Vce, NPN Transistor, SOT-23")
+			)
+			(property
+				(name "LCSC")
+				(value "C8512")
+			)
+			(property
+				(name "Sim.Device")
+				(value "NPN")
+			)
+			(property
+				(name "Sim.Pins")
+				(value "1=B 2=E 3=C")
+			)
+			(property
+				(name "Note")
+				(value "SOT-23: 1=B 2=E 3=C")
+			)
+			(property
+				(name "Manufacturer")
+				(value "CJ (Changjiang)")
+			)
+			(property
+				(name "MPN")
+				(value "MMBT2222A")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "NPN Transistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "c1bc77ce-2731-4536-841c-a3400a3cc7f2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C4410")
+				(field
+					(name "MPN") "1206W4F1001T5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C4410")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F1001T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "72ca1895-a476-4183-a5ed-d21fe9165491")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17902")
+				(field
+					(name "MPN") "1206W4F1002T5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17902")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F1002T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "2152abb0-e14a-4b2b-abc3-5588b7960059")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R18")
+			(value "4k7")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17936")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "MPN") "1206W4F4701T5E")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17936")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F4701T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "b98194af-4891-4b36-a767-c2fce5474ea1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R19")
+			(value "4k7")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17936")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "MPN") "1206W4F4701T5E")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17936")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F4701T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "e5bfa795-5748-47aa-97a1-e135d02bb9a1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "DS3231SN")
+			(footprint "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm")
+			(datasheet "http://datasheets.maximintegrated.com/en/ds/DS3231.pdf")
+			(description "Extremely Accurate I2C-Integrated RTC/TCXO/Crystal SOIC-16")
+			(fields
+				(field
+					(name "LCSC") "C9866")
+				(field
+					(name "Manufacturer") "Analog Devices / Maxim")
+				(field
+					(name "MPN") "DS3231SN#")
+				(field
+					(name "Footprint") "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm")
+				(field
+					(name "Datasheet") "http://datasheets.maximintegrated.com/en/ds/DS3231.pdf")
+				(field
+					(name "Description") "Extremely Accurate I2C-Integrated RTC/TCXO/Crystal SOIC-16")
+			)
+			(libsource
+				(lib "Timer_RTC")
+				(part "DS3231M")
+				(description "Extremely Accurate I2C-Integrated RTC/TCXO/Crystal SOIC-16")
+			)
+			(property
+				(name "LCSC")
+				(value "C9866")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Analog Devices / Maxim")
+			)
+			(property
+				(name "MPN")
+				(value "DS3231SN#")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "RTC TCXO Realtime Time Clock Crystal Oscillator I2C")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOIC*7.5x10.3mm*P1.27mm*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "e6dfb8d0-5b0c-4e15-a3cd-8dedfd6292d8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "BT1")
+			(value "18650 holder SMD")
+			(footprint "Battery:BatteryHolder_Keystone_1042_1x18650")
+			(description "Single-cell battery")
+			(fields
+				(field
+					(name "Note") "Hand-solder / consigned (not stocked at LCSC)")
+				(field
+					(name "Manufacturer") "Keystone")
+				(field
+					(name "MPN") "1042")
+				(field
+					(name "Sim.Device") "V")
+				(field
+					(name "Sim.Type") "DC")
+				(field
+					(name "Sim.Pins") "1=+ 2=-")
+				(field
+					(name "LCSC") "C5249310")
+				(field
+					(name "Footprint") "Battery:BatteryHolder_Keystone_1042_1x18650")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Single-cell battery")
+			)
+			(libsource
+				(lib "Device")
+				(part "Battery_Cell")
+				(description "Single-cell battery")
+			)
+			(property
+				(name "Note")
+				(value "Hand-solder / consigned (not stocked at LCSC)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Keystone")
+			)
+			(property
+				(name "MPN")
+				(value "1042")
+			)
+			(property
+				(name "Sim.Device")
+				(value "V")
+			)
+			(property
+				(name "Sim.Type")
+				(value "DC")
+			)
+			(property
+				(name "Sim.Pins")
+				(value "1=+ 2=-")
+			)
+			(property
+				(name "LCSC")
+				(value "C5249310")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "battery cell")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "644eaea4-46ca-479b-b2ed-8cdd119578a1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C1")
+			(value "1000u/16V")
+			(footprint "Capacitor_SMD:CP_Elec_10x10.5")
+			(description "Polarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C3359")
+				(field
+					(name "Note") "Low-ESR SMD 10x10.5")
+				(field
+					(name "Manufacturer") "Honor Elec")
+				(field
+					(name "MPN") "RVT1C102M1010")
+				(field
+					(name "Footprint") "Capacitor_SMD:CP_Elec_10x10.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C3359")
+			)
+			(property
+				(name "Note")
+				(value "Low-ESR SMD 10x10.5")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Honor Elec")
+			)
+			(property
+				(name "MPN")
+				(value "RVT1C102M1010")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "a9ad0338-5b39-41d9-86ab-4645283e1a72")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "100n 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C24497")
+				(field
+					(name "MPN") "CL31B104KBCNNNC")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C24497")
+			)
+			(property
+				(name "MPN")
+				(value "CL31B104KBCNNNC")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "e1c076cb-6666-49ab-a502-841516e553b1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100u/25V")
+			(footprint "Capacitor_SMD:CP_Elec_6.3x7.7")
+			(description "Polarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C48587228")
+				(field
+					(name "MPN") "100UF25V6.3x7.7VT")
+				(field
+					(name "Manufacturer") "Econd")
+				(field
+					(name "Footprint") "Capacitor_SMD:CP_Elec_6.3x7.7")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C48587228")
+			)
+			(property
+				(name "MPN")
+				(value "100UF25V6.3x7.7VT")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Econd")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "08a97de8-3458-4b58-93a7-c43ef889bcbf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "100n 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C24497")
+				(field
+					(name "MPN") "CL31B104KBCNNNC")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C24497")
+			)
+			(property
+				(name "MPN")
+				(value "CL31B104KBCNNNC")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "f98ee6d1-7f0f-4223-8d58-23fb81452c68")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "470p C0G")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C309498")
+				(field
+					(name "MPN") "CC1206JKNPOZBN471")
+				(field
+					(name "Manufacturer") "YAGEO")
+				(field
+					(name "Note") "CT C0G 1206")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C309498")
+			)
+			(property
+				(name "MPN")
+				(value "CC1206JKNPOZBN471")
+			)
+			(property
+				(name "Manufacturer")
+				(value "YAGEO")
+			)
+			(property
+				(name "Note")
+				(value "CT C0G 1206")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "3d15d1b4-9a48-4b8c-9771-dc2aa5893e21")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "220u/25V")
+			(footprint "Capacitor_SMD:CP_Elec_8x10.5")
+			(description "Polarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C3353")
+				(field
+					(name "MPN") "RVT1E221M0810")
+				(field
+					(name "Manufacturer") "Honor Elec")
+				(field
+					(name "Footprint") "Capacitor_SMD:CP_Elec_8x10.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C3353")
+			)
+			(property
+				(name "MPN")
+				(value "RVT1E221M0810")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Honor Elec")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "c49fbb56-f216-4828-94c1-b7639cc11321")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "100n 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C24497")
+				(field
+					(name "MPN") "CL31B104KBCNNNC")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C24497")
+			)
+			(property
+				(name "MPN")
+				(value "CL31B104KBCNNNC")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "8b563054-d83c-47f3-a863-7d92de1a367e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "M7")
+			(footprint "Diode_SMD:D_SMA")
+			(datasheet "http://www.vishay.com/docs/88503/1n4001.pdf")
+			(description "1000V 1A General Purpose Rectifier Diode, DO-41")
+			(fields
+				(field
+					(name "LCSC") "C95872")
+				(field
+					(name "Manufacturer") "generic")
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+				(field
+					(name "MPN") "M7 (1A 1000V SMA)")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet") "http://www.vishay.com/docs/88503/1n4001.pdf")
+				(field
+					(name "Description") "1000V 1A General Purpose Rectifier Diode, DO-41")
+			)
+			(libsource
+				(lib "Diode")
+				(part "1N4007")
+				(description "1000V 1A General Purpose Rectifier Diode, DO-41")
+			)
+			(property
+				(name "LCSC")
+				(value "C95872")
+			)
+			(property
+				(name "Manufacturer")
+				(value "generic")
+			)
+			(property
+				(name "Sim.Device")
+				(value "D")
+			)
+			(property
+				(name "Sim.Pins")
+				(value "1=K 2=A")
+			)
+			(property
+				(name "MPN")
+				(value "M7 (1A 1000V SMA)")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*DO?41*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "6e3d515e-223b-47d8-8489-62f5f2a0b5bf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D5")
+			(value "M7")
+			(footprint "Diode_SMD:D_SMA")
+			(datasheet "http://www.vishay.com/docs/88503/1n4001.pdf")
+			(description "1000V 1A General Purpose Rectifier Diode, DO-41")
+			(fields
+				(field
+					(name "LCSC") "C95872")
+				(field
+					(name "Manufacturer") "generic")
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+				(field
+					(name "MPN") "M7 (1A 1000V SMA)")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet") "http://www.vishay.com/docs/88503/1n4001.pdf")
+				(field
+					(name "Description") "1000V 1A General Purpose Rectifier Diode, DO-41")
+			)
+			(libsource
+				(lib "Diode")
+				(part "1N4007")
+				(description "1000V 1A General Purpose Rectifier Diode, DO-41")
+			)
+			(property
+				(name "LCSC")
+				(value "C95872")
+			)
+			(property
+				(name "Manufacturer")
+				(value "generic")
+			)
+			(property
+				(name "Sim.Device")
+				(value "D")
+			)
+			(property
+				(name "Sim.Pins")
+				(value "1=K 2=A")
+			)
+			(property
+				(name "MPN")
+				(value "M7 (1A 1000V SMA)")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*DO?41*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "516e7299-9f53-4bce-95d4-d2c63de21eaa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D8")
+			(value "SS14")
+			(footprint "Diode_SMD:D_SMA")
+			(datasheet "https://www.vishay.com/docs/88746/ss12.pdf")
+			(description "40V 1A Schottky Diode, SMA")
+			(fields
+				(field
+					(name "LCSC") "C2480")
+				(field
+					(name "Manufacturer") "MDD")
+				(field
+					(name "MPN") "SS14")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet") "https://www.vishay.com/docs/88746/ss12.pdf")
+				(field
+					(name "Description") "40V 1A Schottky Diode, SMA")
+			)
+			(libsource
+				(lib "Diode")
+				(part "SS14")
+				(description "40V 1A Schottky Diode, SMA")
+			)
+			(property
+				(name "LCSC")
+				(value "C2480")
+			)
+			(property
+				(name "Manufacturer")
+				(value "MDD")
+			)
+			(property
+				(name "MPN")
+				(value "SS14")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*SMA*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "5aa3698b-34ca-4066-ae99-39970faef689")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F1")
+			(value "T2A")
+			(footprint "Fleet_Device:Fuse_Littelfuse_PICO_473_Axial_P10.16mm_Horizontal")
+			(description "Fuse")
+			(fields
+				(field
+					(name "LCSC") "C187620")
+				(field
+					(name "Manufacturer") "Littelfuse")
+				(field
+					(name "MPN") "0473002.YRT1L (PICO II 473, 2 A time-lag)")
+				(field
+					(name "Footprint") "Fleet_Device:Fuse_Littelfuse_PICO_473_Axial_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Fuse")
+			)
+			(libsource
+				(lib "Device")
+				(part "Fuse")
+				(description "Fuse")
+			)
+			(property
+				(name "LCSC")
+				(value "C187620")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Littelfuse")
+			)
+			(property
+				(name "MPN")
+				(value "0473002.YRT1L (PICO II 473, 2 A time-lag)")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fuse")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*Fuse*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "d909b0e2-8203-45c2-817d-ee94025058df")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F2")
+			(value "T2A")
+			(footprint "Fleet_Device:Fuse_Littelfuse_PICO_473_Axial_P10.16mm_Horizontal")
+			(description "Fuse")
+			(fields
+				(field
+					(name "LCSC") "C187620")
+				(field
+					(name "Manufacturer") "Littelfuse")
+				(field
+					(name "MPN") "0473002.YRT1L (PICO II 473, 2 A time-lag)")
+				(field
+					(name "Footprint") "Fleet_Device:Fuse_Littelfuse_PICO_473_Axial_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Fuse")
+			)
+			(libsource
+				(lib "Device")
+				(part "Fuse")
+				(description "Fuse")
+			)
+			(property
+				(name "LCSC")
+				(value "C187620")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Littelfuse")
+			)
+			(property
+				(name "MPN")
+				(value "0473002.YRT1L (PICO II 473, 2 A time-lag)")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fuse")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*Fuse*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "bcbadfa5-c0f6-4621-a898-a7cf7b6a9603")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J8")
+			(value "PWR_BTN_VH4")
+			(footprint "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical")
+			(description "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "MPN") "B4P-VH(LF)(SN)")
+				(field
+					(name "LCSC") "C160317")
+				(field
+					(name "Footprint") "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x04")
+				(description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "MPN")
+				(value "B4P-VH(LF)(SN)")
+			)
+			(property
+				(name "LCSC")
+				(value "C160317")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "abaf0432-6b80-4ddb-9ec5-deaa94ce7399")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J9")
+			(value "BATT_LINK_XH2")
+			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "MPN") "B2B-XH-A(LF)(SN)")
+				(field
+					(name "LCSC") "C158012")
+				(field
+					(name "Footprint") "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "MPN")
+				(value "B2B-XH-A(LF)(SN)")
+			)
+			(property
+				(name "LCSC")
+				(value "C158012")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "5ab53031-e6c3-4954-b54e-56b515974abf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J10")
+			(value "VEH_IO_VH4")
+			(footprint "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical")
+			(description "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "MPN") "B4P-VH(LF)(SN)")
+				(field
+					(name "LCSC") "C160317")
+				(field
+					(name "Footprint") "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x04")
+				(description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "MPN")
+				(value "B4P-VH(LF)(SN)")
+			)
+			(property
+				(name "LCSC")
+				(value "C160317")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "10b21713-47a2-4d2f-a379-2645b3d79258")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L3")
+			(value "100uH")
+			(footprint "Fleet_Device:L_Sumida_CDRH127")
+			(description "Inductor")
+			(fields
+				(field
+					(name "Manufacturer") "Sumida")
+				(field
+					(name "MPN") "CDRH127/LDNP-101MC")
+				(field
+					(name "LCSC") "C278371")
+				(field
+					(name "Footprint") "Fleet_Device:L_Sumida_CDRH127")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Inductor")
+			)
+			(libsource
+				(lib "Device")
+				(part "L")
+				(description "Inductor")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Sumida")
+			)
+			(property
+				(name "MPN")
+				(value "CDRH127/LDNP-101MC")
+			)
+			(property
+				(name "LCSC")
+				(value "C278371")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "inductor choke coil reactor magnetic")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Choke_* *Coil* Inductor_* L_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "fa943cc0-9c75-4bcd-abc4-8109a6d6cc11")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "330R")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17930")
+				(field
+					(name "MPN") "1206W4F3300T5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17930")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F3300T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "2a6aa71f-7938-4d78-b231-9ae220d29441")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "1R 1%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17928")
+				(field
+					(name "MPN") "1206W4F100KT5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Note") "Rsc = R4 || R21 || R22 || R23 = 4x 1R 1206 0.25 W = 0.25 R")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17928")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F100KT5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Note")
+				(value "Rsc = R4 || R21 || R22 || R23 = 4x 1R 1206 0.25 W = 0.25 R")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "02194df4-6ac4-4a68-8015-7c21b02cdfb4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "56R")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17995")
+				(field
+					(name "MPN") "1206W4F560JT5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17995")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F560JT5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "a023baac-71bd-4642-b9c1-e218448b1095")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "10k 1%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17902")
+				(field
+					(name "MPN") "1206W4F1002T5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17902")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F1002T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "e1b9249c-d012-407c-b96f-9b6ba9a5c6ee")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "1k 1%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C4410")
+				(field
+					(name "MPN") "1206W4F1001T5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C4410")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F1001T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "a729b74e-7168-425e-97aa-88d5b988a892")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R20")
+			(value "100R 1%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17901")
+				(field
+					(name "MPN") "1206W4F1000T5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17901")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F1000T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "a8a42b03-e297-495c-a179-41b4fd0b4cc5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R21")
+			(value "1R 1%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17928")
+				(field
+					(name "MPN") "1206W4F100KT5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Note") "Rsc = R4 || R21 || R22 || R23 = 4x 1R 1206 0.25 W = 0.25 R")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17928")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F100KT5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Note")
+				(value "Rsc = R4 || R21 || R22 || R23 = 4x 1R 1206 0.25 W = 0.25 R")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "47e1508f-c969-46e9-9bec-acd5001ad510")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R22")
+			(value "1R 1%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17928")
+				(field
+					(name "MPN") "1206W4F100KT5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Note") "Rsc = R4 || R21 || R22 || R23 = 4x 1R 1206 0.25 W = 0.25 R")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17928")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F100KT5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Note")
+				(value "Rsc = R4 || R21 || R22 || R23 = 4x 1R 1206 0.25 W = 0.25 R")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "49bf1f35-0d02-4713-acb9-761dba0d923a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R23")
+			(value "1R 1%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17928")
+				(field
+					(name "MPN") "1206W4F100KT5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Note") "Rsc = R4 || R21 || R22 || R23 = 4x 1R 1206 0.25 W = 0.25 R")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17928")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F100KT5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Note")
+				(value "Rsc = R4 || R21 || R22 || R23 = 4x 1R 1206 0.25 W = 0.25 R")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "a7eff40e-4d7b-4c11-9ae0-41d6579eabb4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R24")
+			(value "680R 0.75W")
+			(footprint "Resistor_SMD:R_2010_5025Metric")
+			(description "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Alt_LCSC") "C621250")
+				(field
+					(name "Alt_MPN") "UNI-ROYAL 201007J0681T4E")
+				(field
+					(name "MPN") "RM20JEN681")
+				(field
+					(name "Manufacturer") "TA-I")
+				(field
+					(name "Footprint") "Resistor_SMD:R_2010_5025Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Alt_LCSC")
+				(value "C621250")
+			)
+			(property
+				(name "Alt_MPN")
+				(value "UNI-ROYAL 201007J0681T4E")
+			)
+			(property
+				(name "MPN")
+				(value "RM20JEN681")
+			)
+			(property
+				(name "Manufacturer")
+				(value "TA-I")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "0ce0ec6d-44b8-4752-b48c-d6f6c136f6d8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R25")
+			(value "680R 0.75W")
+			(footprint "Resistor_SMD:R_2010_5025Metric")
+			(description "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Alt_LCSC") "C621250")
+				(field
+					(name "Alt_MPN") "UNI-ROYAL 201007J0681T4E")
+				(field
+					(name "MPN") "RM20JEN681")
+				(field
+					(name "Manufacturer") "TA-I")
+				(field
+					(name "Footprint") "Resistor_SMD:R_2010_5025Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Alt_LCSC")
+				(value "C621250")
+			)
+			(property
+				(name "Alt_MPN")
+				(value "UNI-ROYAL 201007J0681T4E")
+			)
+			(property
+				(name "MPN")
+				(value "RM20JEN681")
+			)
+			(property
+				(name "Manufacturer")
+				(value "TA-I")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "28645c62-4726-404f-8187-0ec9f302d043")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R26")
+			(value "680R 0.75W")
+			(footprint "Resistor_SMD:R_2010_5025Metric")
+			(description "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Alt_LCSC") "C621250")
+				(field
+					(name "Alt_MPN") "UNI-ROYAL 201007J0681T4E")
+				(field
+					(name "MPN") "RM20JEN681")
+				(field
+					(name "Manufacturer") "TA-I")
+				(field
+					(name "Footprint") "Resistor_SMD:R_2010_5025Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Alt_LCSC")
+				(value "C621250")
+			)
+			(property
+				(name "Alt_MPN")
+				(value "UNI-ROYAL 201007J0681T4E")
+			)
+			(property
+				(name "MPN")
+				(value "RM20JEN681")
+			)
+			(property
+				(name "Manufacturer")
+				(value "TA-I")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "6e454e2e-a1ea-48c5-9a2e-4174390a9a98")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R27")
+			(value "680R 0.75W")
+			(footprint "Resistor_SMD:R_2010_5025Metric")
+			(description "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Alt_LCSC") "C621250")
+				(field
+					(name "Alt_MPN") "UNI-ROYAL 201007J0681T4E")
+				(field
+					(name "MPN") "RM20JEN681")
+				(field
+					(name "Manufacturer") "TA-I")
+				(field
+					(name "Footprint") "Resistor_SMD:R_2010_5025Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Alt_LCSC")
+				(value "C621250")
+			)
+			(property
+				(name "Alt_MPN")
+				(value "UNI-ROYAL 201007J0681T4E")
+			)
+			(property
+				(name "MPN")
+				(value "RM20JEN681")
+			)
+			(property
+				(name "Manufacturer")
+				(value "TA-I")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "5d8ff44b-781d-4a74-8058-44274b2fd154")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "BMS_1S_Strip")
+			(footprint "Fleet_Device:BMS_1S_Strip_30x3.7mm")
+			(description "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)")
+			(fields
+				(field
+					(name "Note") "30x3.7 mm DW01A+FS8205A strip")
+				(field
+					(name "Footprint") "Fleet_Device:BMS_1S_Strip_30x3.7mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)")
+			)
+			(libsource
+				(lib "Fleet_Device")
+				(part "BMS_1S_Strip")
+				(description "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)")
+			)
+			(property
+				(name "Note")
+				(value "30x3.7 mm DW01A+FS8205A strip")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "e779a7fe-602d-48a7-bf15-e7b77786da55")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "MC34063ADR2G")
+			(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+			(datasheet "http://www.onsemi.com/pub_link/Collateral/MC34063A-D.PDF")
+			(description "1.5A, step-up/down/inverting switching regulator, 3-40V Vin, 100kHz, SO-8")
+			(fields
+				(field
+					(name "LCSC") "C32078")
+				(field
+					(name "Manufacturer") "onsemi")
+				(field
+					(name "MPN") "MC34063ADR2G")
+				(field
+					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+				(field
+					(name "Datasheet") "http://www.onsemi.com/pub_link/Collateral/MC34063A-D.PDF")
+				(field
+					(name "Description") "1.5A, step-up/down/inverting switching regulator, 3-40V Vin, 100kHz, SO-8")
+			)
+			(libsource
+				(lib "Regulator_Switching")
+				(part "MC34063AD")
+				(description "1.5A, step-up/down/inverting switching regulator, 3-40V Vin, 100kHz, SO-8")
+			)
+			(property
+				(name "LCSC")
+				(value "C32078")
+			)
+			(property
+				(name "Manufacturer")
+				(value "onsemi")
+			)
+			(property
+				(name "MPN")
+				(value "MC34063ADR2G")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "smps buck boost inverting")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOIC*3.9x4.9mm*P1.27mm*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "6c1114e4-3ced-4bf4-909e-98809bfbe8fe")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "100n 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C24497")
+				(field
+					(name "MPN") "CL31B104KBCNNNC")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "Note") "EMI filter 1 ms")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C24497")
+			)
+			(property
+				(name "MPN")
+				(value "CL31B104KBCNNNC")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "Note")
+				(value "EMI filter 1 ms")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "ee9b0837-1130-4f32-b84f-2c7af43a66ed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "100n 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C24497")
+				(field
+					(name "MPN") "CL31B104KBCNNNC")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "Note") "EMI filter 1 ms")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C24497")
+			)
+			(property
+				(name "MPN")
+				(value "CL31B104KBCNNNC")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "Note")
+				(value "EMI filter 1 ms")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "94119c56-1adf-4ab8-89f9-887c05726036")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D9")
+			(value "M7")
+			(footprint "Diode_SMD:D_SMA")
+			(datasheet "http://www.vishay.com/docs/88503/1n4001.pdf")
+			(description "1000V 1A General Purpose Rectifier Diode, DO-41")
+			(fields
+				(field
+					(name "LCSC") "C95872")
+				(field
+					(name "Manufacturer") "generic")
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+				(field
+					(name "MPN") "M7 (1A 1000V SMA)")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet") "http://www.vishay.com/docs/88503/1n4001.pdf")
+				(field
+					(name "Description") "1000V 1A General Purpose Rectifier Diode, DO-41")
+			)
+			(libsource
+				(lib "Diode")
+				(part "1N4007")
+				(description "1000V 1A General Purpose Rectifier Diode, DO-41")
+			)
+			(property
+				(name "LCSC")
+				(value "C95872")
+			)
+			(property
+				(name "Manufacturer")
+				(value "generic")
+			)
+			(property
+				(name "Sim.Device")
+				(value "D")
+			)
+			(property
+				(name "Sim.Pins")
+				(value "1=K 2=A")
+			)
+			(property
+				(name "MPN")
+				(value "M7 (1A 1000V SMA)")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*DO?41*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "f8e35546-81f0-45be-a2a6-99f3d6e0b4ac")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J11")
+			(value "EMERG_BYPASS_VH2")
+			(footprint "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical")
+			(description "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "MPN") "B2P-VH(LF)(SN)")
+				(field
+					(name "LCSC") "C160315")
+				(field
+					(name "Footprint") "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "MPN")
+				(value "B2P-VH(LF)(SN)")
+			)
+			(property
+				(name "LCSC")
+				(value "C160315")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "f5c7dab4-c8b1-4636-9576-70e1b675e7c8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "K1")
+			(value "G2R-1 12VDC")
+			(footprint "Fleet_Device:Relay_SPDT_Omron_G2R-1")
+			(datasheet "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2r.pdf")
+			(description "Omron G2R-1 SPDT power relay, 10 A, 12 VDC coil")
+			(fields
+				(field
+					(name "Note") "Coil 12 V / 275 R / 43.6 mA (530 mW); contacts 10 A @ 30 VDC")
+				(field
+					(name "Manufacturer") "Omron")
+				(field
+					(name "MPN") "G2R-1-12VDC")
+				(field
+					(name "LCSC") "C60515")
+				(field
+					(name "Footprint") "Fleet_Device:Relay_SPDT_Omron_G2R-1")
+				(field
+					(name "Datasheet") "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2r.pdf")
+				(field
+					(name "Description") "Omron G2R-1 SPDT power relay, 10 A, 12 VDC coil")
+			)
+			(libsource
+				(lib "Fleet_Device")
+				(part "Omron_G2R-1")
+				(description "Omron G2R-1 power relay SPDT 10 A, PCB 5-pin: 1/5 coil, 4 COM, 2 NC, 3 NO")
+			)
+			(property
+				(name "Note")
+				(value "Coil 12 V / 275 R / 43.6 mA (530 mW); contacts 10 A @ 30 VDC")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Omron")
+			)
+			(property
+				(name "MPN")
+				(value "G2R-1-12VDC")
+			)
+			(property
+				(name "LCSC")
+				(value "C60515")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "1P2T 1-Form-C single pole throw")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Relay?SPDT?Omron?G2R?1*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "2531f539-a20e-412e-9a99-4efbd1f35c1d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q2")
+			(value "MMBT2222A")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(datasheet "https://assets.nexperia.com/documents/data-sheet/MMBT2222A.pdf")
+			(description "600mA Ic, 40V Vce, NPN Transistor, SOT-23")
+			(fields
+				(field
+					(name "LCSC") "C8512")
+				(field
+					(name "Sim.Device") "NPN")
+				(field
+					(name "Sim.Pins") "1=B 2=E 3=C")
+				(field
+					(name "Note") "SOT-23: 1=B 2=E 3=C")
+				(field
+					(name "Manufacturer") "CJ (Changjiang)")
+				(field
+					(name "MPN") "MMBT2222A")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/MMBT2222A.pdf")
+				(field
+					(name "Description") "600mA Ic, 40V Vce, NPN Transistor, SOT-23")
+			)
+			(libsource
+				(lib "Transistor_BJT")
+				(part "MMBT2222A")
+				(description "600mA Ic, 40V Vce, NPN Transistor, SOT-23")
+			)
+			(property
+				(name "LCSC")
+				(value "C8512")
+			)
+			(property
+				(name "Sim.Device")
+				(value "NPN")
+			)
+			(property
+				(name "Sim.Pins")
+				(value "1=B 2=E 3=C")
+			)
+			(property
+				(name "Note")
+				(value "SOT-23: 1=B 2=E 3=C")
+			)
+			(property
+				(name "Manufacturer")
+				(value "CJ (Changjiang)")
+			)
+			(property
+				(name "MPN")
+				(value "MMBT2222A")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "NPN Transistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "d6a85cdb-1f42-4f54-9073-55548d04d3b4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R13")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17902")
+				(field
+					(name "MPN") "1206W4F1002T5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17902")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F1002T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "c5f5e297-0684-4ed2-a6c2-fd8462088093")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R15")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17902")
+				(field
+					(name "MPN") "1206W4F1002T5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17902")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F1002T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "57121175-becb-4638-a755-7f6f5638d98e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R16")
+			(value "470R")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C4502")
+				(field
+					(name "MPN") "1206W4F4700T5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C4502")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F4700T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "8f0a0988-7ef9-4594-a248-70a2ad18ec96")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R17")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C17902")
+				(field
+					(name "MPN") "1206W4F1002T5E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C17902")
+			)
+			(property
+				(name "MPN")
+				(value "1206W4F1002T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "af83b9c6-77fc-4e25-ad08-b090080143fd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "LTV-817S")
+			(footprint "Package_DIP:SMDIP-4_W9.53mm")
+			(datasheet "http://www.us.liteon.com/downloads/LTV-817-827-847.PDF")
+			(description "DC Optocoupler, Vce 35V, CTR 50%, SMDIP-4")
+			(fields
+				(field
+					(name "LCSC") "C109227")
+				(field
+					(name "Manufacturer") "Lite-On")
+				(field
+					(name "MPN") "LTV-817S-TA1-C")
+				(field
+					(name "Footprint") "Package_DIP:SMDIP-4_W9.53mm")
+				(field
+					(name "Datasheet") "http://www.us.liteon.com/downloads/LTV-817-827-847.PDF")
+				(field
+					(name "Description") "DC Optocoupler, Vce 35V, CTR 50%, SMDIP-4")
+			)
+			(libsource
+				(lib "Isolator")
+				(part "LTV-817S")
+				(description "DC Optocoupler, Vce 35V, CTR 50%, SMDIP-4")
+			)
+			(property
+				(name "LCSC")
+				(value "C109227")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Lite-On")
+			)
+			(property
+				(name "MPN")
+				(value "LTV-817S-TA1-C")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "NPN DC Optocoupler")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SMDIP*W9.53mm*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "40d469ae-3cfc-4863-b608-17a1f738b304")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U7")
+			(value "LTV-817S")
+			(footprint "Package_DIP:SMDIP-4_W9.53mm")
+			(datasheet "http://www.us.liteon.com/downloads/LTV-817-827-847.PDF")
+			(description "DC Optocoupler, Vce 35V, CTR 50%, SMDIP-4")
+			(fields
+				(field
+					(name "LCSC") "C109227")
+				(field
+					(name "Manufacturer") "Lite-On")
+				(field
+					(name "MPN") "LTV-817S-TA1-C")
+				(field
+					(name "Footprint") "Package_DIP:SMDIP-4_W9.53mm")
+				(field
+					(name "Datasheet") "http://www.us.liteon.com/downloads/LTV-817-827-847.PDF")
+				(field
+					(name "Description") "DC Optocoupler, Vce 35V, CTR 50%, SMDIP-4")
+			)
+			(libsource
+				(lib "Isolator")
+				(part "LTV-817S")
+				(description "DC Optocoupler, Vce 35V, CTR 50%, SMDIP-4")
+			)
+			(property
+				(name "LCSC")
+				(value "C109227")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Lite-On")
+			)
+			(property
+				(name "MPN")
+				(value "LTV-817S-TA1-C")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "NPN DC Optocoupler")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SMDIP*W9.53mm*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "d75b56d9-7b97-4c46-88cd-ea124343c74d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Connector")
+			(part "Conn_01x16_Socket")
+			(description "Generic connector, single row, 01x16, script generated")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x16_Socket")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x16, script generated")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "Pin_7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "Pin_8")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "Pin_9")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "Pin_10")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "Pin_11")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "Pin_12")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "Pin_13")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "Pin_14")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "Pin_15")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "Pin_16")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x02")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x04")
+			(description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x04")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x05")
+			(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x05")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x06")
+			(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x06")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x09")
+			(description "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x09")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "Pin_7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "Pin_8")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "Pin_9")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Battery_Cell")
+			(description "Single-cell battery")
+			(fields
+				(field
+					(name "Reference") "BT")
+				(field
+					(name "Value") "Battery_Cell")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Single-cell battery")
+				(field
+					(name "Sim.Device") "V")
+				(field
+					(name "Sim.Type") "DC")
+				(field
+					(name "Sim.Pins") "1=+ 2=-")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Buzzer")
+			(description "Buzzer, polarized")
+			(footprints
+				(fp "*Buzzer*")
+			)
+			(fields
+				(field
+					(name "Reference") "BZ")
+				(field
+					(name "Value") "Buzzer")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Buzzer, polarized")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C_Polarized")
+			(description "Polarized capacitor")
+			(footprints
+				(fp "CP_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_Polarized")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Fuse")
+			(description "Fuse")
+			(footprints
+				(fp "*Fuse*")
+			)
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "Fuse")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Fuse")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "L")
+			(description "Inductor")
+			(footprints
+				(fp "Choke_*")
+				(fp "*Coil*")
+				(fp "Inductor_*")
+				(fp "L_*")
+			)
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "L")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Inductor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Diode")
+			(part "1N4007")
+			(description "1000V 1A General Purpose Rectifier Diode, DO-41")
+			(docs "http://www.vishay.com/docs/88503/1n4001.pdf")
+			(footprints
+				(fp "D*DO?41*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "1N4007")
+				(field
+					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet") "http://www.vishay.com/docs/88503/1n4001.pdf")
+				(field
+					(name "Description") "1000V 1A General Purpose Rectifier Diode, DO-41")
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Diode")
+			(part "1N4148W")
+			(description "75V 0.15A Fast Switching Diode, SOD-123")
+			(docs "https://www.vishay.com/docs/85748/1n4148w.pdf")
+			(footprints
+				(fp "D*SOD?123*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "1N4148W")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet") "https://www.vishay.com/docs/85748/1n4148w.pdf")
+				(field
+					(name "Description") "75V 0.15A Fast Switching Diode, SOD-123")
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Diode")
+			(part "SS14")
+			(description "40V 1A Schottky Diode, SMA")
+			(docs "https://www.vishay.com/docs/88746/ss12.pdf")
+			(footprints
+				(fp "D*SMA*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "SS14")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet") "https://www.vishay.com/docs/88746/ss12.pdf")
+				(field
+					(name "Description") "40V 1A Schottky Diode, SMA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Fleet_Device")
+			(part "BMS_1S_Strip")
+			(description "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "BMS_1S_Strip")
+				(field
+					(name "Footprint") "Fleet_Device:BMS_1S_Strip_30x3.7mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "B+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P+")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P-")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "B-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Fleet_Device")
+			(part "Omron_G2R-1")
+			(description "Omron G2R-1 power relay SPDT 10 A, PCB 5-pin: 1/5 coil, 4 COM, 2 NC, 3 NO")
+			(docs "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2r.pdf")
+			(footprints
+				(fp "Relay?SPDT?Omron?G2R?1*")
+			)
+			(fields
+				(field
+					(name "Reference") "K")
+				(field
+					(name "Value") "Omron_G2R-1")
+				(field
+					(name "Footprint") "Fleet_Device:Relay_SPDT_Omron_G2R-1")
+				(field
+					(name "Datasheet") "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2r.pdf")
+				(field
+					(name "Description") "Omron G2R-1 power relay SPDT 10 A, PCB 5-pin: 1/5 coil, 4 COM, 2 NC, 3 NO")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "NO")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "COM")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "A2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Isolator")
+			(part "LTV-817S")
+			(description "DC Optocoupler, Vce 35V, CTR 50%, SMDIP-4")
+			(docs "http://www.us.liteon.com/downloads/LTV-817-827-847.PDF")
+			(footprints
+				(fp "SMDIP*W9.53mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LTV-817S")
+				(field
+					(name "Footprint") "Package_DIP:SMDIP-4_W9.53mm")
+				(field
+					(name "Datasheet") "http://www.us.liteon.com/downloads/LTV-817-827-847.PDF")
+				(field
+					(name "Description") "DC Optocoupler, Vce 35V, CTR 50%, SMDIP-4")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Mechanical")
+			(part "MountingHole")
+			(description "Mounting Hole without connection")
+			(footprints
+				(fp "MountingHole*")
+			)
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "MountingHole")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+		)
+		(libpart
+			(lib "Regulator_Switching")
+			(part "MC34063AD")
+			(description "1.5A, step-up/down/inverting switching regulator, 3-40V Vin, 100kHz, SO-8")
+			(docs "http://www.onsemi.com/pub_link/Collateral/MC34063A-D.PDF")
+			(footprints
+				(fp "SOIC*3.9x4.9mm*P1.27mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MC34063AD")
+				(field
+					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+				(field
+					(name "Datasheet") "http://www.onsemi.com/pub_link/Collateral/MC34063A-D.PDF")
+				(field
+					(name "Description") "1.5A, step-up/down/inverting switching regulator, 3-40V Vin, 100kHz, SO-8")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "SwC")
+					(type "open_collector")
+				)
+				(pin
+					(num "2")
+					(name "SwE")
+					(type "open_emitter")
+				)
+				(pin
+					(num "3")
+					(name "TC")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "Vfb")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "Vin")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "Ipk")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "DC")
+					(type "open_collector")
+				)
+			)
+		)
+		(libpart
+			(lib "Switch")
+			(part "SW_Push")
+			(description "Push button switch, generic, two pins")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SW_Push")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Push button switch, generic, two pins")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Timer_RTC")
+			(part "DS3231M")
+			(description "Extremely Accurate I2C-Integrated RTC/TCXO/Crystal SOIC-16")
+			(docs "http://datasheets.maximintegrated.com/en/ds/DS3231.pdf")
+			(footprints
+				(fp "SOIC*7.5x10.3mm*P1.27mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "DS3231M")
+				(field
+					(name "Footprint") "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm")
+				(field
+					(name "Datasheet") "http://datasheets.maximintegrated.com/en/ds/DS3231.pdf")
+				(field
+					(name "Description") "Extremely Accurate I2C-Integrated RTC/TCXO/Crystal SOIC-16")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "32KHZ")
+					(type "open_collector")
+				)
+				(pin
+					(num "2")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "~{INT}/SQW")
+					(type "open_collector")
+				)
+				(pin
+					(num "4")
+					(name "~{RST}")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "14")
+					(name "VBAT")
+					(type "power_in")
+				)
+				(pin
+					(num "15")
+					(name "SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "16")
+					(name "SCL")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_BJT")
+			(part "MMBT2222A")
+			(description "600mA Ic, 40V Vce, NPN Transistor, SOT-23")
+			(docs "https://assets.nexperia.com/documents/data-sheet/MMBT2222A.pdf")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "MMBT2222A")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/MMBT2222A.pdf")
+				(field
+					(name "Description") "600mA Ic, 40V Vce, NPN Transistor, SOT-23")
+				(field
+					(name "Sim.Device") "NPN")
+				(field
+					(name "Sim.Pins") "1=B 2=E 3=C")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "B")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "E")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "C")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Connector")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
+		)
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Diode")
+			(uri "${KICAD10_SYMBOL_DIR}/Diode.kicad_sym")
+		)
+		(library
+			(logical "Fleet_Device")
+			(uri "${KIPRJMOD}/Fleet_Device.kicad_sym")
+		)
+		(library
+			(logical "Isolator")
+			(uri "${KICAD10_SYMBOL_DIR}/Isolator.kicad_sym")
+		)
+		(library
+			(logical "Mechanical")
+			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
+		)
+		(library
+			(logical "Regulator_Switching")
+			(uri "${KICAD10_SYMBOL_DIR}/Regulator_Switching.kicad_sym")
+		)
+		(library
+			(logical "Switch")
+			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
+		)
+		(library
+			(logical "Timer_RTC")
+			(uri "${KICAD10_SYMBOL_DIR}/Timer_RTC.kicad_sym")
+		)
+		(library
+			(logical "Transistor_BJT")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_BJT.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "/Sheet 1 - MCU & Peripherals/BTN_1_UP_IO38")
+			(class "Default")
+			(node
+				(ref "C_BTN1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "10")
+				(pinfunction "Pin_10_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/Sheet 1 - MCU & Peripherals/BTN_2_DOWN_IO39")
+			(class "Default")
+			(node
+				(ref "C_BTN2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "9")
+				(pinfunction "Pin_9_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/Sheet 1 - MCU & Peripherals/BTN_3_OK_IO40")
+			(class "Default")
+			(node
+				(ref "C_BTN3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "8")
+				(pinfunction "Pin_8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/Sheet 1 - MCU & Peripherals/BTN_4_BACK_IO47")
+			(class "Default")
+			(node
+				(ref "C_BTN4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/Sheet 1 - MCU & Peripherals/BUZZER_IO9")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/Sheet 1 - MCU & Peripherals/FP_RXD_IO12")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "14")
+				(pinfunction "Pin_14_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/Sheet 1 - MCU & Peripherals/FP_TXD_IO11")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "13")
+				(pinfunction "Pin_13_13")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/Sheet 1 - MCU & Peripherals/FP_WAKE_IO44")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/Sheet 1 - MCU & Peripherals/RTC_SCL_IO13")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "15")
+				(pinfunction "Pin_15_15")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "16")
+				(pinfunction "SCL_16")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "10")
+			(name "/Sheet 1 - MCU & Peripherals/RTC_SDA_IO2")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "15")
+				(pinfunction "SDA_15")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "11")
+			(name "/Sheet 1 - MCU & Peripherals/RTC_VBAT")
+			(class "Default")
+			(node
+				(ref "BT2")
+				(pin "1")
+				(pinfunction "+_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "14")
+				(pinfunction "VBAT_14")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "12")
+			(name "/Sheet 1 - MCU & Peripherals/TFT_BL_IO37")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "13")
+				(pinfunction "Pin_13_13")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "8")
+				(pinfunction "Pin_8_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/Sheet 1 - MCU & Peripherals/TFT_CS_IO14")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/Sheet 1 - MCU & Peripherals/TFT_DC_IO16")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "12")
+				(pinfunction "Pin_12_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/Sheet 1 - MCU & Peripherals/TFT_MISO_IO43")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "9")
+				(pinfunction "Pin_9_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/Sheet 1 - MCU & Peripherals/TFT_MOSI_IO35")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "Pin_8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/Sheet 1 - MCU & Peripherals/TFT_RST_IO15")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "11")
+				(pinfunction "Pin_11_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/Sheet 1 - MCU & Peripherals/TFT_SCK_IO36")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/Sheet 1 - MCU & Peripherals/VBUS_CHG")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "16")
+				(pinfunction "Pin_16_16")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/Sheet 2 - Battery, BMS & Power Converters/BAT_NEG")
+			(class "Battery,Default")
+			(node
+				(ref "BT1")
+				(pin "2")
+				(pinfunction "-_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "B-_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/Sheet 2 - Battery, BMS & Power Converters/BMS_P+")
+			(class "Battery,Default")
+			(node
+				(ref "J8")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "P+_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/Sheet 2 - Battery, BMS & Power Converters/BYPASS_IN")
+			(class "Power12,Default")
+			(node
+				(ref "D5")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "F2")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/Sheet 2 - Battery, BMS & Power Converters/IGN_FUSED")
+			(class "Power12,Default")
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "F1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "/Sheet 2 - Battery, BMS & Power Converters/IGN_IN")
+			(class "Power12,Default")
+			(node
+				(ref "F1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J10")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "BYPASS_SENSE")
+			(class "Default")
+			(node
+				(ref "C15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "BYP_OPTO_A")
+			(class "Default")
+			(node
+				(ref "R27")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "GND")
+			(class "Ground,Default")
+			(node
+				(ref "BT2")
+				(pin "2")
+				(pinfunction "-_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C_BTN1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C_BTN2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C_BTN3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C_BTN4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "15")
+				(pinfunction "Pin_15_15")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J9")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "E_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2")
+				(pin "2")
+				(pinfunction "E_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "P-_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "SwE_2")
+				(pintype "open_emitter")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "11")
+				(pinfunction "GND_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "12")
+				(pinfunction "GND_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "13")
+				(pinfunction "GND_13")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "5")
+				(pinfunction "GND_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "9")
+				(pinfunction "GND_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "GND_VEH")
+			(class "Ground,Default")
+			(node
+				(ref "J10")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "IGN_OPTO_A")
+			(class "Default")
+			(node
+				(ref "R25")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "IGN_SENSE")
+			(class "Default")
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "Net-(BZ1--)")
+			(class "Default")
+			(node
+				(ref "BZ1")
+				(pin "2")
+				(pinfunction "-_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "Net-(D2-K)")
+			(class "Power12,Default")
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R24")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "Net-(D5-K)")
+			(class "Power12,Default")
+			(node
+				(ref "D5")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R26")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "Net-(D8-A)")
+			(class "Power12,Default")
+			(node
+				(ref "D8")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "SwC_1")
+				(pintype "open_collector")
+			)
+		)
+		(net
+			(code "39")
+			(name "Net-(D9-A)")
+			(class "Power12,Default")
+			(node
+				(ref "D9")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "K1")
+				(pin "5")
+				(pinfunction "A2_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "Net-(J8-Pin_3)")
+			(class "Default")
+			(node
+				(ref "J8")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "Net-(Q1-B)")
+			(class "Default")
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "B_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "Net-(Q2-B)")
+			(class "Default")
+			(node
+				(ref "Q2")
+				(pin "1")
+				(pinfunction "B_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "Net-(R20-Pad1)")
+			(class "Default")
+			(node
+				(ref "R20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "Net-(R24-Pad2)")
+			(class "Default")
+			(node
+				(ref "R24")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R25")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "Net-(R26-Pad2)")
+			(class "Default")
+			(node
+				(ref "R26")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R27")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "Net-(U3-DC)")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "DC_8")
+				(pintype "open_collector")
+			)
+		)
+		(net
+			(code "47")
+			(name "Net-(U3-Ipk)")
+			(class "Power12,Default")
+			(node
+				(ref "L3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R23")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "Ipk_7")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "48")
+			(name "Net-(U3-TC)")
+			(class "Default")
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "TC_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "Net-(U3-Vfb)")
+			(class "Default")
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "Vfb_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "50")
+			(name "RELAY_CTRL")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "14")
+				(pinfunction "Pin_14_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "R16")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "STARTER_COM")
+			(class "Starter,Default")
+			(node
+				(ref "J10")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J11")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "K1")
+				(pin "4")
+				(pinfunction "COM_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "STARTER_NO")
+			(class "Starter,Default")
+			(node
+				(ref "F2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J10")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J11")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "K1")
+				(pin "3")
+				(pinfunction "NO_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "VBAT_PROT")
+			(class "Battery,Default")
+			(node
+				(ref "BZ1")
+				(pin "1")
+				(pinfunction "+_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J9")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R23")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "Vin_6")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "54")
+			(name "VBAT_RAW")
+			(class "Battery,Default")
+			(node
+				(ref "BT1")
+				(pin "1")
+				(pinfunction "+_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "B+_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "55")
+			(name "VBOOST_12V6")
+			(class "Power12,Default")
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D8")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D9")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "K1")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "56")
+			(name "VCC_3V3")
+			(class "Rail,Default")
+			(node
+				(ref "C16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "2")
+				(pinfunction "VCC_2")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "57")
+			(name "unconnected-(J1-Pin_9-Pad9)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "9")
+				(pinfunction "Pin_9_9")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "58")
+			(name "unconnected-(J1-Pin_10-Pad10)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "10")
+				(pinfunction "Pin_10_10")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "59")
+			(name "unconnected-(J1-Pin_11-Pad11)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "11")
+				(pinfunction "Pin_11_11")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "60")
+			(name "unconnected-(J1-Pin_12-Pad12)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "12")
+				(pinfunction "Pin_12_12")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "61")
+			(name "unconnected-(J1-Pin_16-Pad16)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "16")
+				(pinfunction "Pin_16_16")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "62")
+			(name "unconnected-(J2-Pin_6-Pad6)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "63")
+			(name "unconnected-(K1-NC-Pad2)")
+			(class "Default")
+			(node
+				(ref "K1")
+				(pin "2")
+				(pinfunction "NC_2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "64")
+			(name "unconnected-(U8-32KHZ-Pad1)")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "1")
+				(pinfunction "32KHZ_1")
+				(pintype "open_collector+no_connect")
+			)
+		)
+		(net
+			(code "65")
+			(name "unconnected-(U8-~{INT}{slash}SQW-Pad3)")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "3")
+				(pinfunction "~{INT}/SQW_3")
+				(pintype "open_collector+no_connect")
+			)
+		)
+		(net
+			(code "66")
+			(name "unconnected-(U8-~{RST}-Pad4)")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "4")
+				(pinfunction "~{RST}_4")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+	)
+)
