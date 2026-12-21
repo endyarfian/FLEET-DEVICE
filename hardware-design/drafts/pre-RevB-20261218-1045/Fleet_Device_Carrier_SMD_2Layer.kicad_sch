@@ -1,0 +1,285 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "49d7182a-c687-4716-a514-f679f1bde444")
+	(paper "A3")
+	(title_block
+		(title "Fleet Telematics Carrier - Rev 1.2 SMD")
+		(date "2026-12-18")
+		(rev "1.2")
+		(company "Fleet Telematics Carrier - SMD 2-Layer")
+		(comment 1 "LilyGO T-SIM7670G-S3 / T-A7670G-S3 Standard")
+		(comment 2 "Keypad sub-PCB: Sheet 4 (separate PCB project Keypad_SubPCB)")
+	)
+	(lib_symbols)
+	(rectangle
+		(start 25.4 101.6)
+		(end 393.7 250.19)
+		(stroke
+			(width 0.254)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "974c6bb3-4a3c-409d-a06e-b82099f03b33")
+	)
+	(text "18650, 1S BMS strip, power button,\n1000 uF VBAT buffer, battery link,\nMC34063A 12.6 V boost (Rsc 4x 1R),\n2x LM2596-ADJ 5 V (IGN / STARTER)."
+		(exclude_from_sim no)
+		(at 120.65 46.99 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "0451c498-2f4b-4567-b056-b68a03ee877d")
+	)
+	(text "LilyGO J1/J2 headers, TFT (XH 9P + MISO),\nkeypad link (XH 5P) + 4x 100 nF caps,\non-board DS3231SN RTC + CR2032,\nR503 FP, buzzer, VBUS hdr, M3 holes."
+		(exclude_from_sim no)
+		(at 29.21 46.99 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "8b19324f-aa46-47e8-8cc6-d64e87d0572a")
+	)
+	(text "2x LTV-817S -> IO1 / IO41, fail-secure\nG2R-1 relay (K1 NO) + NPN driver (IO21),\nemergency bypass button J11 in\nparallel with K1 COM-NO, DFM notes."
+		(exclude_from_sim no)
+		(at 212.09 46.99 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "8e9268b8-0aa4-440f-a537-68b1fe6df5b9")
+	)
+	(text "2x2 Cherry MX 1u keypad (KP_SW1-4),\nKP_J1 JST XH 5P to carrier J4 (1:1),\n4x M3 holes. Separate PCB project\n'Keypad_SubPCB'; not on carrier BOM."
+		(exclude_from_sim no)
+		(at 303.53 46.99 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "330572cf-98c6-4923-8d66-bd6837570dab")
+	)
+	(text "SYSTEM ARCHITECTURE & NET CONVENTIONS  (Rev 1.2)"
+		(exclude_from_sim no)
+		(at 27.4 103.4 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "cc3e496f-f848-4bab-ae8c-987e4771489a")
+	)
+	(text "POWER NETS\n  VBAT_RAW : 18650 cell + (BMS B+)      BAT_NEG : cell - (BMS B-), never GND\n  VBAT_PROT : BMS P+ after the latching power button -> LilyGO battery input (J9), buzzer, MC34063 boost\n  GND : BMS P- = LilyGO GND = logic ground          VCC_3V3 : LilyGO 3V3 output (J1-1 / J2-3)\n  VBOOST_12V6 : MC34063A output 12.61 V -> relay coil\n  VCC_5V_IGN / VCC_5V_BYPASS : LM2596 outputs on the vehicle side (GND_VEH) -> LTV-817S LEDs\n  GND_VEH : vehicle chassis, isolated from GND by U6 / U7 and K1\n\nSTARTER PATH (FAIL-SECURE): START feed -> J12.1 STARTER_COM -> K1 COM-NO (closed ONLY when K1 energised, IO21 HIGH) -> J12.2 STARTER_NO -> solenoid.\nEMERGENCY BYPASS: J11 latching-button NO contact in parallel with K1 COM-NO (J11.1/2 = STARTER_NO, J11.3/4 = STARTER_COM).\nSTARTER SENSE: STARTER_NO -> F2 (BYPASS_IN) -> M7 -> SMBJ5364B -> U5 LM2596 -> U7 LTV-817S -> IO41 (active-LOW).\n\nCROSS-SHEET LABELS: IGN_SENSE -> IO1, BYPASS_SENSE -> IO41, RELAY_CTRL <- IO21, STARTER_NO (Sheet 3 -> Sheet 2)\nCHARGING: LilyGO ESP-USB only, or J7 power-only USB-C extender - NEVER both at once. No TP4056.\nRTC: on-board DS3231SN U8, SDA = IO2, SCL = IO13 (IO10 not on headers). IO11/12/13 shared with onboard microSD -> slot EMPTY.\nDNC: IO4-7, IO46 (modem), IO17/45/48 (GNSS), IO19/20 (USB), IO0/IO3 (strap). IO43 = TFT MISO, IO44 = R503 WAKEUP. Camera not fitted.\nASSEMBLY: all components on TOP (F.Cu). Keypad 2x2 sub-PCB: drawn on Sheet 4, built from separate project 'Keypad_SubPCB'\n  (switches only; debounce caps C_BTN1-4 on carrier). Sheet 4 KP_ parts are excluded from the carrier board and BOM.\nREV 1.2: J5 RTC header -> on-board DS3231SN; R4 0R33 -> 0R27; R16 1k -> 470R; K1 starter path NC -> NO (fail-secure)."
+		(exclude_from_sim no)
+		(at 27.94 109.22 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "f4815b43-9320-432f-be0c-856aae963a57")
+	)
+	(sheet
+		(at 116.84 40.64)
+		(size 81.28 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "505cb05d-8f35-4010-b305-06844d7f1315")
+		(property "Sheetname" "Sheet 2 - Battery, BMS & Power Converters"
+			(at 116.84 39.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 116.84 81.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Fleet_Device_Carrier_SMD_2Layer"
+				(path "/49d7182a-c687-4716-a514-f679f1bde444"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 40.64)
+		(size 81.28 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a1d13d89-f547-4e8f-9269-db261206baed")
+		(property "Sheetname" "Sheet 1 - MCU & Peripherals"
+			(at 25.4 39.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 25.4 81.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Fleet_Device_Carrier_SMD_2Layer"
+				(path "/49d7182a-c687-4716-a514-f679f1bde444"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 40.64)
+		(size 81.28 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f1061a1e-1481-46ec-b66c-5b42807502e5")
+		(property "Sheetname" "Sheet 3 - Opto Sensing, Relay & Keypad Link"
+			(at 208.28 39.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sense_relay.kicad_sch"
+			(at 208.28 81.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Fleet_Device_Carrier_SMD_2Layer"
+				(path "/49d7182a-c687-4716-a514-f679f1bde444"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 299.72 40.64)
+		(size 81.28 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "375e4953-6591-4d0c-8411-7028e450d92a")
+		(property "Sheetname" "Sheet 4 - Navigation Keypad Sub-PCB"
+			(at 299.72 39.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "keypad.kicad_sch"
+			(at 299.72 81.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Fleet_Device_Carrier_SMD_2Layer"
+				(path "/49d7182a-c687-4716-a514-f679f1bde444"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
