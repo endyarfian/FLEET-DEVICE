@@ -7,7 +7,7 @@
 	(title_block
 		(title "Sheet 1 - MCU (LilyGO) & peripherals")
 		(date "2026-12-18")
-		(rev "1.2B")
+		(rev "1.2D")
 		(company "Fleet Telematics Carrier - SMD 2-Layer")
 		(comment 1 "LilyGO T-SIM7670G-S3 / T-A7670G-S3 Standard")
 		(comment 2 "All parts on TOP (F.Cu). Camera not fitted.")
@@ -10123,7 +10123,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR2032 THT coin-cell holder (BS-1 type, pin pitch 20.0 mm) + CR2032 3 V cell"
+		(property "MPN" "PENDING VERIFICATION - CR2032 THT holder (generic BS-1 type, 20.0 mm pin pitch assumed) + CR2032 3 V cell"
 			(at 139.7 130.81 0)
 			(hide yes)
 			(show_name no)

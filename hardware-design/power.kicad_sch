@@ -7,7 +7,7 @@
 	(title_block
 		(title "Sheet 2 - Battery, BMS & converters")
 		(date "2026-12-18")
-		(rev "1.2B")
+		(rev "1.2D")
 		(company "Fleet Telematics Carrier - SMD 2-Layer")
 		(comment 1 "GND = system (BMS P-); GND_VEH = vehicle chassis")
 		(comment 2 "All parts on TOP (F.Cu)")
@@ -3288,7 +3288,7 @@
 		)
 		(uuid "249bd0e7-f448-42fb-8c8b-682395701fd6")
 	)
-	(text "Input = solenoid side of the starter cut (STARTER_NO,\nSheet 3): live whenever START is cranked - through\nenergised K1 (COM-NO), or the latched emergency bypass."
+	(text "Input = OEM starter-relay-coil side of the starter cut\n(STARTER_NO, Sheet 3): live while key START is held -\nthrough energised K1 (COM-NO) or the latched bypass."
 		(exclude_from_sim no)
 		(at 17.78 231.14 0)
 		(effects
@@ -3377,7 +3377,7 @@
 		)
 		(uuid "9d0870a3-7a88-4a68-ba16-0f7845de1b74")
 	)
-	(text "Vout = 1.25 V x (1 + R6/(R7+R20)) = 1.25 x (1 + 10k/1k1) = 12.61 V\nR7 1k + R20 100R in series = 1k1 (common 1 % values)\nIpk(limit) = 0.30 V / 0.25 R = 1.20 A\n(< 1.5 A MC34063 switch; L3 Isat must be > 1.2 A)\nRsc = R4 || R21 || R22 || R23 = 4 x 1R 0.25 W = 0.25 R\n(<= 0.3 A peak each -> < 0.09 W per resistor)\nCT 470 pF -> ton ~ 11.8 us\nK1 G2R-1 coil 275 R -> 43.6 mA; L3 >= 49 uH"
+	(text "Vout = 1.25 V x (1 + R6/(R7+R20)) = 1.25 x (1 + 10k/1k1) = 12.61 V\nR7 1k + R20 100R in series = 1k1 (common 1 % values)\nIpk(limit) = 0.30 V / 0.25 R = 1.20 A\n(VIpk 0.25-0.35 V -> 1.0-1.41 A; ISW max 1.5 A; L3 Isat >= 1.5 A)\nRsc = R4 || R21 || R22 || R23 = 4 x 1R 0.25 W = 0.25 R\n(<= 0.3 A peak each -> < 0.09 W per resistor)\nCT 470 pF -> ton ~ 11.8 us\nK1 G2R-1 coil 275 R -> 43.6 mA; L3 >= 49 uH"
 		(exclude_from_sim no)
 		(at 330.2 101.6 0)
 		(effects
@@ -3445,7 +3445,7 @@
 		)
 		(uuid "e59f5bbe-3cba-449f-8e98-25a260456134")
 	)
-	(text "J10 VEHICLE I/O (JST VH 4P, 3.96 mm):\n1 IGN_IN (ACC/ON 12/24 V)\n2 GND_VEH (chassis)\n3 STARTER_COM (start feed)\n4 STARTER_NO (to solenoid)"
+	(text "J10 VEHICLE I/O (JST VH 4P, 3.96 mm):\n1 IGN_IN (ACC/ON 12/24 V)\n2 GND_VEH (chassis)\n3 STARTER_COM (start feed)\n4 STARTER_NO (to OEM starter relay coil)"
 		(exclude_from_sim no)
 		(at 17.78 167.64 0)
 		(effects
@@ -10753,7 +10753,7 @@
 				)
 			)
 		)
-		(property "Description" "100uH metal-composite power inductor, body ~10x10 mm, P/N TBD. Footprint L_Sumida_CDRH127 (12.3x12.3) is a PLACEHOLDER - replace when datasheet land pattern is available"
+		(property "Description" "100 µH metal-composite power inductor — MPN and electrical ratings pending verification. Footprint L_Sumida_CDRH127 is a PLACEHOLDER (12.3 x 12.3 mm), not the intended ~10 x 10 mm part"
 			(at 322.58 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -10764,7 +10764,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "PENDING VERIFICATION"
 			(at 322.58 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -10775,7 +10775,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (10x10 mm metal-composite 100uH, Isat > 1.2 A)"
+		(property "MPN" "PENDING VERIFICATION (candidate: Ichibot 1040 SMD 100uH)"
 			(at 322.58 62.23 0)
 			(hide yes)
 			(show_name no)

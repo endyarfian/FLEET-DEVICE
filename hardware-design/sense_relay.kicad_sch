@@ -7,7 +7,7 @@
 	(title_block
 		(title "Sheet 3 - Sensing, relay & bypass")
 		(date "2026-12-18")
-		(rev "1.2B")
+		(rev "1.2D")
 		(company "Fleet Telematics Carrier - SMD 2-Layer")
 		(comment 1 "Emergency button NO in parallel with K1 COM-NO (fail-secure)")
 		(comment 2 "Keypad sub-PCB: Sheet 4")
@@ -2097,7 +2097,7 @@
 		)
 		(uuid "6168e933-9f77-45ee-b774-533043983d81")
 	)
-	(text "HIGH-CURRENT PATHS (K1 COM/NO, J11, J10.3/J10.4)\n- >= 5.0 mm on F.Cu and B.Cu, via-stitched\n- solder-mask opening for tinning, >= 4 mm to logic\nCoil: IO21 HIGH -> Q2 -> 43.6 mA (275 R). R16 470R:\nIb = (3.3 - 0.7) V / 470R = 5.53 mA, forced beta = 7.9\nFAIL-SECURE: K1 off = COM-NO OPEN = starter immobilised.\nK1 G2R-1: 10 A res. / 5 A inductive @ 30 VDC. Solenoid\ncurrent unmeasured: if higher, use ext. starter relay."
+	(text "STARTER CONTROL PATHS (K1 COM/NO, J11, J10.3/J10.4)\n- >= 5.0 mm on F.Cu and B.Cu, via-stitched\n- solder-mask opening for tinning, >= 4 mm to logic\nCoil: IO21 HIGH -> Q2 -> 43.6 mA (275 R). R16 470R:\nIb = (3.3 - 0.7) V / 470R = 5.53 mA, forced beta = 7.9\nFAIL-SECURE: K1 off = COM-NO OPEN = starter immobilised.\nK1 G2R-1: 10 A res. / 5 A inductive @ 30 VDC. Load =\nOEM starter relay COIL (current PENDING measurement)."
 		(exclude_from_sim no)
 		(at 210.82 28.58 0)
 		(effects
@@ -2108,7 +2108,7 @@
 		)
 		(uuid "6c6703dc-85a9-4300-840e-46f70b741133")
 	)
-	(text "Solenoid line live (normal START through energised K1, or START through the latched\nemergency bypass) -> BYPASS_SENSE LOW. Firmware flags bypass if K1 is NOT energised."
+	(text "OEM relay-coil line live (normal START through energised K1, or START through the latched\nemergency bypass) -> BYPASS_SENSE LOW. Firmware flags bypass if K1 is NOT energised."
 		(exclude_from_sim no)
 		(at 17.78 112.4 0)
 		(effects
@@ -2198,7 +2198,7 @@
 		)
 		(uuid "dd1625ac-0fc5-4f43-93ba-1b4901c55ee7")
 	)
-	(text "FAIL-SECURE + EMERGENCY BYPASS: K1 de-energised (ESP32 unpowered, battery removed, IGN OFF\nor IO21 LOW) -> COM-NO OPEN -> starter IMMOBILISED. Cranking only when IO21 HIGH energises K1,\nor when J11 (NO contact, in PARALLEL with K1 COM-NO) is latched as manual hardware override.\nButton contacts and wiring carry SOLENOID current: rate them for it."
+	(text "FAIL-SECURE + EMERGENCY BYPASS: K1 de-energised (ESP32 unpowered, battery removed, IGN OFF\nor IO21 LOW) -> COM-NO OPEN -> starter IMMOBILISED. Cranking only when IO21 HIGH energises K1,\nor when J11 (NO contact, in PARALLEL with K1 COM-NO) is latched as manual hardware override.\nButton contacts + wiring carry OEM starter-relay COIL current (PENDING measurement)."
 		(exclude_from_sim no)
 		(at 210.82 125.73 0)
 		(effects
@@ -2209,7 +2209,7 @@
 		)
 		(uuid "e2afa1cf-2a69-43fe-aff8-7f5a1088a448")
 	)
-	(text "-> J10.4 (Sheet 2): starter solenoid\n-> J10.3 (Sheet 2): ignition START feed"
+	(text "-> J10.4 (Sheet 2): OEM starter relay coil\n-> J10.3 (Sheet 2): ignition START feed"
 		(exclude_from_sim no)
 		(at 358.14 70.1 0)
 		(effects

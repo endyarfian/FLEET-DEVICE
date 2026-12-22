@@ -1,121 +1,76 @@
-# Fleet Device Rev 1.2 SMD - Revision 1.2D review: L3, BT2, Starter/Bypass, cleanup
+# Fleet Device Rev 1.2 SMD — Rev 1.2D hardware review (sensing Rev B.1)
 
-Branch: `rev-1.2d-l3-bt2-starter` (from `main` 6807da3). Nothing committed or pushed - awaiting approval.
-Source of truth: local KiCad project `Fleet_Device_Carrier_SMD_2Layer` (KiCad 10.0.8). Project revision number NOT changed
-(the repository has no revision-management convention requiring it; the board silkscreen still reads "REV 1.3 SMD" while the
-project/PDFs say "Rev 1.2/1.2C" - flagged for a user decision, not changed).
+Date: 2026-12-22. Tool: KiCad 10.0.8 (CLI). Scope: local repository `D:\DIY PROJECT\FLEET-DEVICE\hardware-design` (branch `main`, HEAD 71156dd). **Nothing committed or pushed.**
+Backup of every edited file: `drafts/backup-before-hw-correction-20261222/`. This document replaces the earlier Rev 1.2D review (its copy is in that backup); the earlier proposal of an external high-current starter relay is **withdrawn** — it was based on the incorrect assumption that the board carries solenoid current.
 
-Status legend: DONE = changed and verified; PENDING = blocked by missing data; PROPOSED = not implemented.
+Status keys: FIXED · VERIFIED · PENDING VERIFICATION · REQUIRES DESIGN DECISION · NOT MODIFIED.
 
-## 1. L3 - MC34063A boost inductor (PENDING footprint)
+## 1. Revision designation — FIXED
+Evidence: schematic sheets carried rev 1.2 (root) / 1.2B (sub-sheets); released PDFs are Rev 1.2 → 1.2B → 1.2C; the design changed after 1.2C (2512 resistor bank, LilyGO rotation, C3, J8, silk, these corrections); the review/report set was already named 1.2D. "REV 1.3 SMD" on the silkscreen appears in every board draft back to the first SMD layout and has no supporting record in the project history.
+Action: all four sheet title blocks rev = **1.2D**; PCB title-block rev = 1.2D; silkscreen "FLEET TELEMATICS CARRIER  REV 1.2D SMD"; sensing sub-revision stays **Rev B.1**. The root-sheet header "SYSTEM ARCHITECTURE & NET CONVENTIONS (Rev 1.2)" and its "REV 1.2:" history line are kept as history. The keypad sub-PCB is unaffected.
 
-| Item | Current design | Status |
-|---|---|---|
-| Value | 100 uH | kept (schematic note requires L >= 49 uH) |
-| Footprint | `Fleet_Device:L_Sumida_CDRH127`: 2 SMD pads 5.4 x 2.9 mm at (0, +/-4.95) -> 9.9 mm centre spacing, 12.8 mm outer pad extent; Fab body 12.3 x 12.3; courtyard 13.2 x 13.3 | **PLACEHOLDER** - does not represent a 10 x 10 mm part |
-| 3D model | `${KIPRJMOD}/Fleet_Device.3dshapes/L_Sumida_CDRH127.wrl` (simple placeholder box, not exported to STEP) | PLACEHOLDER |
-| PCB placement | (52.0, 66.0) 0 deg; pad 1 = Net-(U3-Ipk), pad 2 = Net-(D8-A); courtyard 0.11 mm from D8 and 0.26 mm from C3 (no overlap) | unchanged |
-| BOM fields (before) | Manufacturer Sumida, MPN CDRH127/LDNP-101MC, LCSC C278371 | contradicted the confirmed 10 x 10 mm part |
-| BOM fields (now) | Manufacturer TBD, MPN "TBD (10x10 mm metal-composite 100uH, Isat > 1.2 A)", LCSC empty, Description states the footprint is a placeholder | DONE (schematic + PCB, parity clean) |
+## 2. L3 — 100 µH power inductor (MC34063A boost)
 
-Why the footprint was NOT changed: no part number, datasheet or measured sample exists in the repository or project.
-Metal-composite 10 x 10 mm inductors from different vendors use different terminal/land geometries, so pad size and spacing
-cannot be derived from the body size. Per the review instructions the land pattern is left pending.
+### 2.1 Footprint — NOT MODIFIED on the board / PENDING VERIFICATION
+| | Current board (`Fleet_Device:L_Sumida_CDRH127`) | Sumida CDRH104R datasheet | Ichibot "1040 SMD Power Inductor 100 µH" |
+|---|---|---|---|
+| Body | 12.3 × 12.3 mm (Fab), courtyard 13.2 × 13.3 | 10.0 × 10.2 mm ±0.3 (10.5 × 10.3 × 4.0 max), 13.5 mm max diagonal | 10 × 10 × 4 mm (product photo dimensions only) |
+| Terminals / pads | 2 pads 5.4 × 2.9 mm at y = ±4.95 (9.9 mm pitch) | electrodes 3.0 mm wide on two chamfered **corners**; land 3.2 × 1.6 mm, **7.3 mm inner gap** (8.9 mm pitch), pad axis on the body **diagonal** | formed metal tabs on two **opposite faces**, offset toward the corners (photo) — no drawing, no dimensions |
+| Electrical | — | 100 µH ±30 %, DCR 304 mΩ max / 225 typ, Isat 1.33 A (L −35 %), ΔT40 current 1.42 A, −40…+100 °C, **ferrite drum** | 100 µH, −40…+125 °C; DCR, Isat, Irms, tolerance **not published** |
 
-Electrical requirements the replacement must meet (from the existing circuit, power.kicad_sch):
-- L = 100 uH (any value >= 49 uH satisfies the existing timing note; keep 100 uH unless re-calculated).
-- Peak current limit: Ipk = Vsense / Rsc = 0.30 V / 0.25 ohm = 1.2 A (Rsc = R4 || R21 || R22 || R23 = 4 x 1 ohm).
-  MC34063A Vipk(sense) has a min/typ/max spread (typ 0.30 V; check the exact datasheet limits) -> choose Isat with margin above
-  the max-threshold current (recommend Isat >= 1.5 A).
-- Irms (heat) >= the converter's RMS inductor current at minimum battery voltage (to be calculated with the chosen part).
-- DCR as low as practical (boost efficiency at VBAT 3.0-4.2 V).
-- Height: must clear nothing above it (L3 is outside the LilyGO outline), but record it for the enclosure.
-- The old schematic note "< 2.1 A L3 Isat" referred to the CDRH127 and was replaced by "L3 Isat must be > 1.2 A".
+Conclusions:
+- The CDRH127 footprint is incompatible with a ~10 × 10 mm part (pads too long, wrong pitch, outline 2.3 mm too large).
+- The Ichibot photo shows a moulded body with face-mounted formed tabs, which is **not** the CDRH104R terminal construction. "CDRH104R size class" therefore does not establish the land pattern.
+- A provisional library footprint was created, built strictly to the Sumida CDRH104R drawing: `Fleet_Device:L_10x10_PROVISIONAL_Sumida_CDRH104R_LandPattern` (description and Fab text marked PROVISIONAL, no 3D model). **It is not assigned to L3**: assigning it would move the L3 pads and require rerouting of Net-(U3-Ipk) and Net-(D8-A) (critical boost nets), which needs your authorisation and a confirmed land pattern.
+- No Sumida electrical figure has been attributed to the Ichibot part.
 
-Information required to finish L3: manufacturer + exact MPN; datasheet with body L x W x H, terminal dimensions,
-recommended land pattern, Isat, Irms, DCR; a STEP model (vendor or measured).
-Examples found during research (NOT verified as the user's part; for orientation only):
-Vishay IHLP-4040DZ-01 100 uH (metal composite, 10.92 x 10.3 x 4.0 mm, Isat ~2.25 A per distributor data);
-Bourns SRU1038-101Y (10.0 x 10.0 x 3.8 mm, Isat ~1.1 A - below the 1.2 A limit, and ferrite, not metal-composite).
+### 2.2 Electrical requirement (derived) — VERIFIED derivation, part PENDING
+Sources: TI MC34063A datasheet SLLS636N — VIpk(sense) 250 / 300 / 350 mV (min/typ/max, 25 °C), ISW abs max 1.5 A, MC34063A ambient 0…70 °C. Rsc = R4 ‖ R21 ‖ R22 ‖ R23 = 4 × 1 Ω 1 % = 0.25 Ω. R5 = 56 Ω (non-Darlington drive, VCE(sat) ≤ 0.7 V at 1 A).
+- Current-limit peak: 0.25/0.25 = **1.00 A**, 0.30/0.25 = **1.20 A**, 0.35/0.2475 = **1.41 A** worst case (VIpk max, Rsc −1 %). Limit temperature drift is not specified → extra margin needed.
+- Load: K1 coil (schematic: G2R-1 12 V, 275 Ω) at 12.61 V → 45.9 mA. Design peak from the MC34063 boost equation at VBAT 3.0 V: Ipk = 2·Iout·(ton/toff + 1) = 2 × 0.0459 × (4.40 + 1) ≈ **0.50 A**.
+- Estimated input current at 3.0 V (efficiency 70 % assumed): 0.28 A; inductor rms ≤ √(Ipk,max · Iavg) ≈ **0.62 A** (bound, estimate).
+- Requirements for the purchased L3:
+  - L = 100 µH; tolerance ±20 % preferred, ±30 % acceptable (the timing note only needs ≥ 49 µH).
+  - **Isat ≥ 1.5 A** (above the 1.41 A worst-case current limit, so the inductor does not saturate during start-up or overload when the limit is reached). The earlier "Isat ≥ 2.1 A" was the CDRH127's rating, **not** a derived requirement.
+  - Irms (heat) ≥ 0.8 A (estimate-based, with margin over 0.62 A).
+  - DCR ≤ ~0.5 Ω (≤ ~0.2 W loss at 0.62 A rms) — lower is better for efficiency at low VBAT.
+  - Operating range ≥ the product's environment (Ichibot states −40…+125 °C).
+- Observation: even the genuine CDRH104RNP-101NC (Isat 1.33 A) is below the 1.41 A worst-case limit — acceptable only if you accept the limit rarely being reached, or Rsc is raised (design decision, not changed).
+- Observation: the worst-case current limit (1.41 A) is within 6 % of the MC34063A switch abs-max (1.5 A). Not changed — REQUIRES DESIGN DECISION.
+- Observation: MC34063A is specified for 0…70 °C ambient only (TI); MC33063A is −40…+85 °C. For an excavator environment this REQUIRES DESIGN DECISION. Not changed.
+- Note: the request names the relay load "Omron G2RL 12 V"; the schematic/PCB K1 is **Omron G2R-1 12 VDC** (footprint `Relay_SPDT_Omron_G2R-1`). G2R and G2RL have different coils and footprints — REQUIRES DESIGN DECISION (which relay is fitted). The calculation above uses the schematic G2R-1 coil.
 
-## 2. BT2 - CR2032 THT holder (CONFIRMED, docs corrected)
+### 2.3 Fields — FIXED
+L3 Description = "100 µH metal-composite power inductor — MPN and electrical ratings pending verification. Footprint L_Sumida_CDRH127 is a PLACEHOLDER…"; Manufacturer = PENDING VERIFICATION; MPN = "PENDING VERIFICATION (candidate: Ichibot 1040 SMD 100uH)"; LCSC empty. Same text on the PCB footprint (parity clean). Boost note now reads "(VIpk 0.25-0.35 V -> 1.0-1.41 A; ISW max 1.5 A; L3 Isat >= 1.5 A)".
 
-- Schematic (mcu.kicad_sch): Value "CR2032 holder THT P20mm", footprint `Fleet_Device:BatteryHolder_CR2032_Generic_P20.0mm`,
-  MPN "generic BS-1 type, pin pitch 20.0 mm", note "BT2 CR2032 -> pin 14 VBAT directly". Section title "ON-BOARD RTC DS3231SN + CR2032".
-- PCB: BT2 at (91.3, 84.5) rot 180, pad 1 (rect, +) = RTC_VBAT, pad 2 (round, -) = GND. THT pads 3.0 mm / drill 1.5 mm at +/-10.0 mm (pitch 20.0 mm).
-  Courtyard 28.6 x 24.0 mm; nearest courtyards BT1 0.68 mm, U8 1.11 mm, U2 1.31 mm; outside the LilyGO outline. Circuit topology unchanged.
-- 3D: KLS5-CR2032-01 holder STEP + CR2032 cell STEP. Holder STEP pin pitch measured 20.2 mm vs 20.0 mm pads (0.10 mm per side);
-  body centred on the pads. Distributor listings state 20 mm pitch and 8.70 mm height for KLS5-CR2032-01; the footprint description says H 7.6 mm.
-- CR1220 references: the Lianxin BS-1220-2 (CR1220 SMD) section in `REV_B_SENSING_NOTES.md` is now marked SUPERSEDED.
-  The unused footprint `Fleet_Device:BatteryHolder_Lianxin_BS-1220-2_CR1220_SMD` remains in the local library (not used on the board; delete on approval).
-  Old drafts `*-revdraft.kicad_sch` still contain CR1220/68 uH text - they are historical drafts, not part of the project hierarchy.
-- 3D audit regenerated from the current board (`3D_model_alignment_audit.md`).
+## 3. Starter circuit — wording FIXED, topology NOT MODIFIED
+Actual function (confirmed by you): key START → J10.3 STARTER_COM → K1 COM–NO (closed only when IO21 energises K1) → J10.4 STARTER_NO → **OEM starter relay coil** → OEM relay contacts → starter solenoid. J11 (latching emergency bypass switch, NO contact) is in parallel with K1 COM–NO. F2 taps STARTER_NO for BYPASS_SENSE. The board never carries solenoid current.
+Corrected texts: power sheet ("Input = OEM starter-relay-coil side…", "J10.4 STARTER_NO (to OEM starter relay coil)"); sense/relay sheet (path header, K1 rating note, "OEM relay-coil line live…", "Button contacts + wiring carry OEM starter-relay COIL current (PENDING measurement)", "-> J10.4: OEM starter relay coil"); root sheet architecture notes (removed obsolete LM2596/J12/SMBJ5364B text, J11 pin numbers corrected to 1 = STARTER_NO, 2 = STARTER_COM). No net, symbol or footprint changed (netlist connectivity identical before/after: 66 nets).
 
-Missing to fully verify BT2: actual holder manufacturer/MPN and its drawing (pin pitch and pin diameter -> drill, body outline, height,
-cell insertion direction and finger clearance). Until then the THT footprint is kept unchanged and the 3D model is representative only.
+K1 reassessment (Omron G2R datasheet, standard 1-pole): DC ratings 10 A at 30 VDC resistive, **5 A at 30 VDC inductive (L/R = 7 ms)**, max switching 125 VDC / 300 W, contact resistance ≤ 30 mΩ, electrical life 100,000 ops at rated load. A relay coil is an inductive load, so the 5 A inductive figure applies. Typical vehicle relay coils draw far less, but **no measurement exists**, so suitability is PENDING VERIFICATION, not confirmed. 12 V and 24 V systems (≤ 28.8 V) are within the 30 VDC rating voltage. No external relay is recommended — no documented limitation justifies one.
 
-## 3. Starter / emergency bypass current path (REVIEW - not safe to declare)
+PENDING (evidence required): OEM starter-relay coil current at 12 V and at 24 V (steady state and inrush, measured with a DC clamp meter or shunt); coil L/R or a scope capture of the turn-off transient across K1; whether the OEM relay has an internal diode or suppression resistor (datasheet or measurement — if it has a diode, the coil is polarity-sensitive); actual system voltage range; bypass switch make/model and its DC inductive rating; harness wire gauge and VH terminal part number.
 
-### 3.1 Topology (traced from schematic and PCB)
-- J10 (JST VH B4P-VH): 1 IGN_IN, 2 GND_VEH (opto LED return only), 3 STARTER_COM (start feed from key START), 4 STARTER_NO (to solenoid).
-- K1 Omron **G2R-1 12VDC** (not G2RL as stated in the request): pin 4 COM = STARTER_COM, pin 3 NO = STARTER_NO, pin 2 NC unconnected,
-  coil pins 1 (VBOOST_12V6) / 5 (Q2 collector via D9 flyback).
-- J11 (JST VH B2P-VH): 1 STARTER_NO, 2 STARTER_COM -> emergency latching button NO contact in PARALLEL with K1 COM-NO.
-- F2 T2A taps STARTER_NO -> BYPASS_IN -> D5 -> 4 x 330 R -> U7 opto -> BYPASS_SENSE (IO41, active LOW).
-- The starter return current does NOT pass through the board (solenoid returns via chassis); GND_VEH carries only opto LED current.
-- Fail-secure: K1 de-energised -> COM-NO open -> starter disabled. The emergency button intentionally overrides this by hardware;
-  firmware can only detect it while START is live (BYPASS_SENSE LOW with K1 not commanded).
+## 4. Sensing — documentation FIXED (Rev B.1 active)
+`REV_B_SENSING_NOTES.md` rewritten: active 4 × 330 Ω (1,320 Ω) Rev B.1 chain verified from the netlist, recalculated currents/dissipation at 9 / 12 / 24 / 28.8 V with stated assumptions, ISO 7637-2 / ISO 16750-2 non-qualification stated; the 2 × 680 Ω design moved to a HISTORICAL section. Summary: IF ≈ 5.5 / 7.8 / 16.9 / 20.5 mA nominal; worst-case 21.7 mA and 0.148 W per resistor (14.7 % of rating) at 28.8 V. Below ≈ 9 V input IF falls under the 5 mA CTR test point — PENDING bench test.
 
-Conclusion: with the current harness, the emergency bypass path (J11 contacts, button, wiring, both STARTER zones and J10.3/J10.4)
-carries the full solenoid current whenever the button is used - the same current K1 carries in normal operation.
+## 5. ERC — U3 pin 2 vs PWR_FLAG — REQUIRES DESIGN DECISION (not suppressed)
+- U3 = MC34063ADR2G boost controller. Pin 2 = SwE (output-switch emitter), pin type **open emitter** in the KiCad library symbol `Regulator_Switching:MC34063AD` — correct for the device.
+- In the boost topology SwE is tied to **GND** (correct per the datasheet boost application). The GND net (43 pins) is driven for ERC purposes by PWR_FLAG **#FLG202** (power output, power sheet at 81.28, 68.58 mm). KiCad's default pin matrix flags open-emitter ↔ power-output as an error. The connection is electrically correct; the error is a pin-type matrix artefact.
+- No safe, unambiguous schematic correction exists: removing #FLG202 would leave the GND power-input pins undriven (new error); changing the library pin type or the project pin matrix alters configuration to silence the check. Options for you: (a) a single ERC exclusion on this marker with a comment (recommended, keeps every other check active), (b) local symbol edit SwE → passive, (c) matrix change (not recommended — global). **Left pending.**
 
-### 3.2 Verified ratings (manufacturer sources)
-| Item | Verified rating | Source |
-|---|---|---|
-| Omron G2R-1 (1-pole standard) | 10 A @ 30 VDC resistive; **5 A @ 30 VDC inductive (L/R = 7 ms)**; rated carry 10 A; max switching 10 A, 125 VDC, 300 W; contact resistance 30 mOhm max; electrical life 100,000 ops at rated load | Omron G2R datasheet (k013_g2r_pcb_power_relay_datasheet_en.pdf) |
-| JST VH | 10 A AC/DC with AWG 16 and standard header; 7 A with AWG 18 and shrouded header; 250 V; -40..+105 C incl. temperature rise; contact resistance 10 mOhm initial / 20 mOhm after test; SVH-21T-P1.1 = AWG 22-18, SVH-41T-P1.1 = AWG 20-16; JST warns against paralleling contacts to exceed the rating | JST eVH.pdf |
-| Bypass button | **unknown** - no make/model in the project | - |
-| PCB copper | STARTER_COM and STARTER_NO zones on F.Cu and B.Cu (~5 mm minimum neck), tinned mask openings, 23 + 35 stitching vias 1.6/0.8 mm. **Copper weight is not defined in the board stackup** (fab default, usually 1 oz) | measured from .kicad_pcb |
+## 6. BT2 — CR2032 THT holder — PENDING VERIFICATION
+- Footprint `Fleet_Device:BatteryHolder_CR2032_Generic_P20.0mm`: pad 1 (+, rect) and pad 2 (−, round), Ø3.0 mm pads, Ø1.5 mm drills, 20.0 mm pitch; at (91.3, 84.5) rot 180. Not modified.
+- KLS5-CR2032-01 STEP (third-party): leads measured in the file — round pin Ø1.0 at x = +8.0, flat tab 0.4 × 1.0 mm at x = −12.2 → **20.2 mm**. KLS distributor data states 20 mm. Whether 20.2 is a modelling error or the real part cannot be decided without the KLS drawing (the drawing PDF could not be retrieved). Either way the 0.10 mm/side offset fits inside the Ø1.5 mm drills.
+- MPN field now "PENDING VERIFICATION - CR2032 THT holder (generic BS-1 type, 20.0 mm pin pitch assumed) + CR2032 3 V cell" (schematic + PCB).
+- Evidence required: purchased holder MPN + drawing (pitch, lead cross-section, height, insertion direction) or caliper measurements of a sample.
 
-A solenoid is an inductive DC load, so the relevant K1 limit is the 5 A inductive rating, not the 10 A resistive or any AC figure.
+## 7. Manufacturing — FIXED (note) / PENDING (decision)
+- No copper thickness anywhere in the fab data (no stackup in the board). A Cmts.User note was added; see `FabRules_Audit.md`.
+- Ignored checks reviewed and documented in `FabRules_Audit.md`; none currently hides a real issue (all footprints have courtyards).
 
-### 3.3 Estimates (clearly estimates, 1 oz copper assumed)
-- Each leg (J10.3 -> K1.4, K1.3 -> J10.4) is ~24 mm. At 5 mm x 35 um per layer: R ~ 2.4 mOhm per layer, ~1.2 mOhm both layers.
-  At the 10 A relay carry rating (reference point only): ~12 mV and ~0.12 W per leg - copper is not the limiting element.
-- IPC-2221 external-layer estimate, 5 mm x 1 oz: ~7.7 A per layer for 10 C rise, ~10 A per layer for 20 C rise.
-- All end points are plated THT pads (J10, J11, K1), so both layers are joined at every pad; stitching vias only balance the layers.
-- Worst-case contact losses at 10 A: K1 up to 3 W (30 mOhm max), each VH contact up to 1-2 W (10-20 mOhm). Real values are usually lower; measure.
-=> The weakest links are the K1 inductive rating (5 A), the VH contact/wire rating (<= 10 A, AWG 16 only), and the unknown button.
-
-### 3.4 Assessment
-Safe operation cannot be confirmed: solenoid pull-in/hold current, system voltage and cranking duty are unknown. The board path is suitable only if the
-measured solenoid (or existing starter-relay coil) current is below the G2R-1 inductive rating with margin, the harness uses AWG 16 with SVH-41T
-terminals, and the button is DC-rated for that inductive current. Directly switching an excavator starter solenoid is likely to exceed this - must be measured.
-
-### 3.5 Proposed architecture (PROPOSED, not implemented)
-External automotive starter relay K_EXT, coil voltage matching the machine (12 or 24 V), contacts rated above the measured solenoid pull-in current:
-- START feed (fused) -> K_EXT 30; K_EXT 87 -> solenoid. J10.3 STARTER_COM = START feed (small fused branch); J10.4 STARTER_NO -> K_EXT coil 86; coil 85 -> chassis.
-- K1 and the J11 button then switch only K_EXT coil current; suppression diode or resistor across the K_EXT coil (or a relay with one built in).
-- Fail-secure preserved: K1 off -> no coil current -> solenoid open. Bypass still works by energising K_EXT. BYPASS_SENSE still sees the coil feed.
-- New failure mode: welded K_EXT contacts silently defeat the interlock; optional later: sense K_EXT 87.
-- PCB/schematic impact: no copper or netlist change needed - only harness and documentation. The 5 mm tinned strips could later be narrowed, but are kept.
-
-### 3.6 Measurements / data required
-1. Machine system voltage (12 or 24 V) and what the START wire drives (solenoid directly or an existing starter relay).
-2. Solenoid (or relay coil) pull-in and hold current at nominal and maximum voltage, inrush waveform, and the max crank duration / repetition.
-3. Bypass button make/model with DC inductive rating; whether it latches (a latched button permanently defeats the immobiliser).
-4. Harness wire gauge and VH terminal part number (SVH-41T-P1.1 for AWG 16).
-5. Copper weight to specify in the fab order (1 oz or 2 oz).
-
-## 4. Cleanup ("remove unused logo or text")
-- Orphan `logo` footprint (no reference, 114.5, 84.5) present in the repository copy is absent from the current board - removed from the branch by syncing the board.
-- No other logos/images remain on the board (footprints without pads: 0).
-- Stale front-silk J8 label "PWR BTN: P+ VBAT LED+ LED-" corrected to "PWR BTN: P+ VBAT LED+ GND" (J8 pin 4 is GND since the XH change).
-- All other silk texts reference existing connectors/parts and were kept.
-
-## 5. Verification (KiCad 10.0.8 CLI on the revised files)
-- DRC with schematic parity, all severities: 0 violations, 0 unconnected pads, 0 parity issues (`DRC_Report_Rev1.2D.rpt`). Previous reports (FabRules, Res2512, LilyGO_Rot180): also 0/0/0.
-- ERC: 1 error, pre-existing and identical on the unmodified schematic: U3 pin 2 (SwE, open-emitter pin type) on the same net as PWR_FLAG #FLG202 (`ERC_Report_Rev1.2D.rpt`).
-  It is a pin-type conflict, not a wiring fault; fix by removing #FLG202 or excluding the check (not changed - user decision).
-- Project ignores some checks (no courtyard, footprint filters, etc.) - listed in the reports.
-- 3D: 76 footprints, 75 model entries, 0 missing files; only H1-H4 unmodelled; L3 and K1 are WRL placeholders.
+## 8. Validation (actual runs, KiCad 10.0.8)
+- DRC (`DRC_Report_Rev1.2D_2026-12-22.rpt`, `--schematic-parity --severity-all`): **0 violations, 0 unconnected pads, 0 parity issues**. Same as the previous reports (FabRules, Res2512, LilyGO_Rot180, Rev1.2D of 01:39).
+- ERC (`ERC_Report_Rev1.2D_2026-12-22.rpt`): **1 error** (U3 pin 2 / #FLG202, §5), identical to the previous report; 0 warnings.
+- No DRC/ERC exclusions exist. Ignored check classes are listed in both reports and assessed in `FabRules_Audit.md`.
+- Netlist connectivity before/after: identical (66 nets). Footprint/schematic parity: 0 issues.
