@@ -1,4 +1,4 @@
-# 3D model alignment audit — Fleet_Device_Carrier_SMD_2Layer (Rev 1.2D)
+# 3D model alignment audit — Fleet_Device_Carrier_SMD_2Layer (Rev 1.2D, updated 2026-12-22 rev. 2: L3 = CDRH104R)
 
 Regenerated 2026-12-22 from the current `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb` (KiCad 10.0.8). Supersedes all earlier versions of this audit.
 
@@ -10,12 +10,11 @@ Regenerated 2026-12-22 from the current `Fleet_Device_Carrier_SMD_2Layer.kicad_p
 
 | Ref | Issue | Evidence needed to close |
 |---|---|---|
-| L3 | PLACEHOLDER WRL of a CDRH127 (12.3 mm) — wrong size for the intended ~10 × 10 mm 1040 part; WRL is not exported to STEP | MPN + datasheet drawing (or measured sample) of the purchased inductor and a matching STEP |
+| L3 | Footprint now matches the confirmed part (CDRH104R land pattern). 3D model is a dimensioned WRL placeholder: not a vendor model, not exported to STEP | Sumida STEP/IGES for CDRH104R, if a STEP assembly is needed |
 | K1 | PLACEHOLDER WRL for Omron G2R-1; not exported to STEP | Confirm fitted relay (G2R-1 vs G2RL), then Omron STEP |
 | U2 | PLACEHOLDER WRL for the unbranded 30 × 3.7 mm BMS strip | Measured module dimensions / supplier drawing |
 | BT2 | Holder STEP lead pitch 20.2 mm vs PCB pads 20.0 mm (0.10 mm per side); third-party model; holder MPN unknown | Manufacturer drawing of the purchased holder (pitch, lead section, height) |
 | BT1, J1 (LilyGO), J10, J11, F1, F2, H5–H8 | Third-party / snapshot STEP files, alignment previously checked against pads but not against manufacturer drawings | Manufacturer STEP or drawing for each, if exact mechanical fit matters |
-| Library footprint `L_10x10_PROVISIONAL_Sumida_CDRH104R_LandPattern` | Not used on the board; no 3D model assigned on purpose | — |
 
 BT2 note: 0.10 mm per-side offset leaves the leads inside the Ø1.5 mm drills (tab half-diagonal 0.54 mm + 0.10 mm < 0.75 mm), so even if the model is accurate it is not a fit blocker — but the real holder is unverified.
 
@@ -69,7 +68,7 @@ BT2 note: 0.10 mm per-side offset leaves the leads inside the Ø1.5 mm drills (t
 | J8 | Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical | 25.5, 60, -90 | ${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical.step | yes | 0 0 0 | 0 0 0 |  |
 | J9 | Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical | 24, 90, -90 | ${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step | yes | 0 0 0 | 0 0 0 |  |
 | K1 | Fleet_Device:Relay_SPDT_Omron_G2R-1 | 127, 101, 180 | ${KIPRJMOD}/Fleet_Device.3dshapes/Relay_SPDT_Omron_G2R-1.wrl | yes | 0 0 0 | 0 0 0 | PLACEHOLDER WRL for Omron G2R-1. Not exported to STEP. Footprint pin pattern also needs confirmation of which relay (G2R-1 vs G2RL) is fitted. |
-| L3 | Fleet_Device:L_Sumida_CDRH127 | 52, 66, 0 | ${KIPRJMOD}/Fleet_Device.3dshapes/L_Sumida_CDRH127.wrl | yes | 0 0 0 | 0 0 0 | PLACEHOLDER WRL (CDRH127 12.3x12.3 box). Not the intended ~10x10 part; not exported to STEP. Replace only with a verified model of the purchased part. |
+| L3 | Fleet_Device:L_Sumida_CDRH104R | 52.25, 66, 0 | ${KIPRJMOD}/Fleet_Device.3dshapes/L_Sumida_CDRH104R.wrl | yes | 0 0 0 | 0 0 0 | Sumida CDRH104RNP-101NC (user-confirmed). Dimensioned WRL placeholder (octagonal 10.0 x 10.2 mm body at 45 deg, 4.0 mm high, two electrode tabs); not a vendor model, not exported to STEP |
 | Q1 | Package_TO_SOT_SMD:SOT-23 | 112, 66, 90 | ${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step | yes | 0 0 0 | 0 0 0 |  |
 | Q2 | Package_TO_SOT_SMD:SOT-23 | 121, 104.5, 0 | ${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step | yes | 0 0 0 | 0 0 0 |  |
 | R1 | Resistor_SMD:R_1206_3216Metric | 112, 61.5, 0 | ${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step | yes | 0 0 0 | 0 0 0 |  |

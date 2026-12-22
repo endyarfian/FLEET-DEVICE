@@ -1,5 +1,21 @@
 # Fleet Device Rev 1.2 SMD — Rev 1.2D hardware review (sensing Rev B.1)
 
+> **UPDATE 2026-12-22 (revision 2) — supersedes the parts of this review noted below.** Details: `MC34063A_BOOST_VALIDATION.md` (rev. 2), `HARDWARE_CORRECTION_CHANGELOG.md`.
+> - **§2 L3 → FIXED.**
+>   - L3 is the user-confirmed **Sumida CDRH104RNP-101NC** (100 µH ±30 %, ferrite drum core — not metal-composite).
+>   - Schematic and PCB fields are updated, and footprint `Fleet_Device:L_Sumida_CDRH104R` (Sumida land pattern) is assigned.
+>   - L3 moved +0.25 mm in X; Net-(U3-Ipk) and Net-(D8-A) were re-terminated. The provisional footprint is removed.
+>   - The "Isat ≥ 1.5 A" requirement in §2.2 is withdrawn. The confirmed part (Isat 1.33 A) is retained; the start-up peak is a measurement item (T2), not a reason to change L3 or Rsc.
+> - **§5 ERC → FIXED (documented exclusion).**
+>   - U3 pin 2 SwE → GND was confirmed as the intended boost connection.
+>   - A single ERC exclusion with a comment was added for the U3 pin 2 / #FLG202 marker. Symbol pin types and the pin matrix are unchanged.
+>   - ERC: 0 errors, 0 warnings, 1 excluded.
+> - **§7 Copper → DECIDED.** Outer copper is 2 oz (70 µm), defined in the board stackup and the Cmts.User fab note.
+> - **Relay identity:** K1 = Omron G2R-1-12VDC (confirmed by you; matches the schematic). The G2RL question is closed.
+> - **New finding (§4.4 of the validation document):** Omron's maximum coil voltage derates to 110 % (13.2 V) at 70 °C. The worst-case boost output of 13.25 V touches it at ≈ 69.7 °C ambient — verify with test T1.
+> - Fresh reports: `DRC_Report_Rev1.2D_2026-12-22_L3-CDRH104R.rpt` (0/0/0) and `ERC_Report_Rev1.2D_2026-12-22_L3-CDRH104R.rpt` (0 errors, 0 warnings, 1 excluded).
+
+
 Date: 2026-12-22. Tool: KiCad 10.0.8 (CLI). Scope: local repository `D:\DIY PROJECT\FLEET-DEVICE\hardware-design` (branch `main`, HEAD 71156dd). **Nothing committed or pushed.**
 Backup of every edited file: `drafts/backup-before-hw-correction-20261222/`. This document replaces the earlier Rev 1.2D review (its copy is in that backup); the earlier proposal of an external high-current starter relay is **withdrawn** — it was based on the incorrect assumption that the board carries solenoid current.
 

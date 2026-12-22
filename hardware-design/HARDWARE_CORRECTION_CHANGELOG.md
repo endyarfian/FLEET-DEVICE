@@ -43,3 +43,50 @@ Not modified: `.kicad_pro`, `.kicad_dru`, `Fleet_Device.kicad_sym`, all other fo
 - New Cmts.User note — not on fabrication layers; exclude Cmts.User from Gerber plots (default) or keep it as a drawing note.
 - Footprint property text changes (L3, BT2) — affect BOM/CPL fields only.
 - No copper, drill, mask, paste or outline changes.
+
+
+---
+
+# Revision 2 — 2026-12-22 (boost validation review, L3 = CDRH104R, ERC exclusion, 2 oz copper)
+
+Backup of every file edited in this revision: `drafts/backup-before-L3-CDRH104R-2oz-20261222/`. Starting point was git HEAD b4ecb1f (working tree clean). Not committed, not pushed.
+
+## Files modified / added / removed
+
+| File | Change | Reason |
+|---|---|---|
+| `power.kicad_sch` | L3 only: Footprint `Fleet_Device:L_Sumida_CDRH127` → `Fleet_Device:L_Sumida_CDRH104R`; Manufacturer → Sumida; MPN → CDRH104RNP-101NC; Datasheet → Sumida CDRH104R PDF; Description → part data. Value stays 100uH. Boost note "(… L3 Isat >= 1.5 A)" → "(… L3 CDRH104RNP-101NC)" | User-confirmed L3; withdraws an un-derived Isat requirement |
+| `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb` | L3 footprint replaced (path/UUID link to the symbol preserved; nets on both pads); L3 at (52.25, 66.0), was (52.0, 66.0); pads now (52.25, 61.55) and (52.25, 70.45). Three segments replaced with 45° re-terminations: Net-(U3-Ipk) (54.5,60.5)→(53.45,61.55)→(52.25,61.55), 1.5 mm; Net-(D8-A) (54.5,70.0)→(54.05,70.45)→(52.25,70.45), 1.0 mm; Net-(D8-A) (53.646,71.814)→(52.282,70.45)→(52.25,70.45), 1.5 mm. Zones refilled. Physical **stackup added** (2 oz copper, 1.44 mm core, 1.6 mm total). Cmts.User fab note text → 2 oz agreed | User-authorised footprint correction and reroute of the affected boost nets only; 2 oz decision |
+| `Fleet_Device_Carrier_SMD_2Layer.kicad_pro` | `erc.erc_exclusions`: one entry for the `pin_to_pin` marker U3 pin 2 / #FLG202 pin 1 (sheet 2), with an engineering comment. Nothing else in the file changed | Approved documented exclusion; global pin types and matrix untouched |
+| `Fleet_Device.pretty/L_Sumida_CDRH104R.kicad_mod` (new) | Sumida land pattern: 2 × 3.2 × 1.6 mm pads, 7.3 mm inner gap; Fab/silk/courtyard for the 45°-rotated 10.0 × 10.2 mm body (13.5 mm max diagonal) | Official Sumida drawing |
+| `Fleet_Device.3dshapes/L_Sumida_CDRH104R.wrl` (new) | Dimensioned placeholder body (4.0 mm high) + electrode tabs | No vendor model in the project or the KiCad library |
+| `Fleet_Device.pretty/L_10x10_PROVISIONAL_Sumida_CDRH104R_LandPattern.kicad_mod` (**removed**) | Deleted after confirming no file references it | Superseded by `L_Sumida_CDRH104R` (identical pad geometry); created in the previous revision; restorable from git and from the backup folder |
+| `MC34063A_BOOST_VALIDATION.md` | Rewritten as revision 2: evidence-class tags; corrected hot-coil pull-in (methods A/B, temperature table); new relay max-coil-voltage derating finding; start-up delay limitations and sensitivity; Rsc-removal suggestion withdrawn; C6 Honor frequency multiplier (×1.30 ≥ 10 kHz → 227.5 mA); model-limitations section; 2 oz copper; conclusion kept CONDITIONAL PASS | Review findings 1–8 |
+| `FabRules_Audit.md` | Copper section → 2 oz decided, stackup and fab note; current table recomputed for 2 oz | Finding 8 |
+| `3D_model_alignment_audit.md` | L3 rows updated (footprint, position, placeholder status); provisional-footprint row removed | Sync |
+| `REV_1.2D_REVIEW.md` | Update block at the top superseding the L3/ERC/copper statements | Sync |
+| `DRC_Report_Rev1.2D_2026-12-22_L3-CDRH104R.rpt`, `ERC_Report_Rev1.2D_2026-12-22_L3-CDRH104R.rpt` (new) | Fresh reports | Validation |
+| `plots/L3_CDRH104R_layout.png` (new) | Layout snapshot of the L3 area | Documentation |
+
+## Electrical intent and connectivity
+- The netlist was exported before and after: **66 nets, connectivity identical**. Only L3's footprint and fields changed.
+- No component value or topology changed.
+- Sensing, emergency bypass and latching behaviour, and unrelated circuits are untouched.
+
+## Validation results (KiCad 10.0.8 CLI, actual runs)
+- DRC with `--schematic-parity --severity-all`: **0 violations, 0 unconnected pads, 0 parity issues**. Ignored check classes are unchanged (see `FabRules_Audit.md`).
+- ERC with `--severity-all --severity-exclusions`: **0 errors, 0 warnings, 1 excluded** (U3 pin 2 / #FLG202, with comment).
+
+## Items still pending (hardware / decisions)
+- T1 VBOOST ≤ 13.2 V at 70 °C (relay max-coil-voltage derating).
+- T2 measured start-up peak vs 1.5 A ISW abs max.
+- T5 C6 ripple current and temperature.
+- T6 hot-restart relay pull-in.
+- T7 thermal.
+- A vendor 3D model for CDRH104R, if a STEP assembly is required.
+- The fab's 2 oz minimum track/space confirmation at order time.
+
+## Note on the KiCad project file
+- To keep KiCad from writing stale settings over the new ERC exclusion, I closed the PCB and schematic editors (both with no unsaved changes) before editing `.kicad_pro`.
+- The KiCad project manager window was left open; it was running before the change.
+- If the exclusion is missing after KiCad is closed, re-apply it in the ERC dialog (right-click → Exclude) or restore `.kicad_pro` from this revision's file.

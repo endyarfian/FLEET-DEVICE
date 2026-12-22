@@ -1,26 +1,32 @@
 # Fleet Device Carrier SMD — Fabrication / Manufacturing Audit
 
-## Rev 1.2D update (2026-12-22)
+## Rev 1.2D update (2026-12-22, revision 2: 2 oz copper, L3 = CDRH104R)
 
 KiCad 10.0.8 DRC with `--schematic-parity --severity-all` on the Rev 1.2D board: **0 violations, 0 unconnected pads, 0 parity issues**
-(`DRC_Report_Rev1.2D_2026-12-22.rpt`). The fab-rule numbers in the 2026-12-19 table below are unchanged (no copper, pad, via or zone geometry was modified in Rev 1.2D).
+(`DRC_Report_Rev1.2D_2026-12-22_L3-CDRH104R.rpt`). The fab-rule numbers in the 2026-12-19 table below still apply. The only copper change since then is L3: CDRH127 pads → CDRH104R pads (3.2 × 1.6 mm), L3 moved +0.25 mm in X, and three short boost-net segments re-terminated with 45° bends; zones refilled.
 
-### Copper thickness — PENDING VERIFICATION (designer decision required)
-- The `.kicad_pcb` contains **no board stackup section**, so no copper weight is specified anywhere in the fabrication data. Fab houses will use their default (commonly 1 oz / 35 µm outer) unless told otherwise.
-- Rev 1.2D adds a note on layer **Cmts.User** below the board outline: *"FAB NOTE (Rev 1.2D): COPPER THICKNESS NOT YET SPECIFIED. Designer must select and document outer-layer copper weight (e.g. 1 oz / 2 oz) before ordering."* The note is not on a copper, mask or silkscreen layer and does not affect fabrication output.
-- Action before ordering: choose the copper weight, enter it in Board Setup → Physical Stackup, and state it on the order.
+### Copper thickness — DECIDED: 2 oz outer copper (updated 2026-12-22, revision 2)
+- **Agreed external copper weight: 2 oz (70 µm) on F.Cu and B.Cu.** This replaces the earlier undecided / 1 oz assumption.
+- The board file now contains a **physical stackup**: F.Mask 0.01 mm, F.Cu 0.070 mm, FR-4 core 1.44 mm (εr 4.5), B.Cu 0.070 mm, B.Mask 0.01 mm → 1.60 mm total. KiCad reloads it as a 1.6 mm board with a stackup.
+- The Cmts.User fabrication note now reads: *"FAB NOTE (Rev 1.2D): OUTER COPPER 2 oz (70 um) BOTH LAYERS - AGREED, see board stackup. 1.6 mm FR-4, 2 layers. Order with 2 oz finished outer copper; confirm the fab's minimum track/space for 2 oz (board min 0.30/0.30 mm)."*
+- **Action when ordering:**
+  - Select 2 oz outer copper.
+  - Confirm the fab's 2 oz minimum track/space and annular ring. Many fabs require ≥ 0.2–0.25 mm at 2 oz; this board's minimum is 0.30/0.30 mm.
+  - Confirm 2 oz is available with 0.8 mm vias.
+- KiCad's DRC does not check the fab's 2 oz process limits.
 
 ### Current-carrying paths (measured from the board; capacities are estimates)
-Capacities below are **IPC-2221 external-layer estimates for 1 oz copper and 10 °C rise**, per layer. They are estimates only; a wide track or zone does not by itself prove adequate current capacity — the copper weight above, the connector/terminal ratings and the actual load current must also be confirmed.
+- Capacities are **IPC-2221 external-layer estimates for 2 oz copper and a 10 °C rise**, per layer. The 1 oz figures are shown for reference.
+- A wide track or zone alone does not prove capacity. Connector/terminal ratings and the actual load current still govern.
 
-| Path | Net(s) | Copper on board | Est. capacity (1 oz, ΔT 10 °C) | Load current | Status |
+| Path | Net(s) | Copper on board | Est. capacity 2 oz (1 oz) | Load current | Status |
 |---|---|---|---|---|---|
-| 18650 / BMS / battery link | VBAT_RAW, BAT_NEG, BMS_P+ | 2.5 mm tracks | ≈ 4.6 A per layer | LTE TX bursts 1.5–2 A (LilyGO; per schematic note, not measured here) | Plausible; PENDING copper weight |
-| Battery to loads | VBAT_PROT | 2.5 / 2.0 / 1.5 / 1.0 mm main path; 0.6 / 0.4 mm branches | 0.4 mm ≈ 1.2 A, 1.0 mm ≈ 2.4 A | per branch — PENDING branch-by-branch review | PENDING |
-| MC34063A inductor / sense | Net-(U3-Ipk) | 1.5 mm (L3 ↔ Rsc bank); 0.4 mm only to U3 pin 7 sense input (no load current) | ≈ 3.2 A | ≤ 1.41 A peak (current-limit max), ≈ 0.6 A rms (estimate) | OK by estimate |
-| MC34063A switch node | Net-(D8-A) | 1.0 / 1.5 mm, ≈ 21 mm | ≈ 2.4 A | same pulses as above | OK by estimate |
-| Boost output | VBOOST_12V6 | 1.5 mm | ≈ 3.2 A | K1 coil ≈ 46 mA | OK |
-| Starter control | STARTER_COM, STARTER_NO | zones on F.Cu + B.Cu, ≈ 5 mm minimum neck, tinned mask openings, 23 + 35 stitching vias 1.6/0.8 mm; THT pads J10/J11 2.7 mm / 1.7 mm drill, K1 3.0 / 1.3 mm | ≈ 7.7 A per layer | **OEM starter relay coil current — PENDING measurement** (the board does not carry solenoid current) | Capacity margin expected to be large but unproven |
+| 18650 / BMS / battery link | VBAT_RAW, BAT_NEG, BMS_P+ | 2.5 mm tracks | ≈ 7.7 A (4.6 A) | LTE TX bursts 1.5–2 A (LilyGO, per schematic note; not measured) | Margin by estimate |
+| Battery to loads | VBAT_PROT | 2.5 / 2.0 / 1.5 / 1.0 mm main path; 0.6 / 0.4 mm branches | 0.4 mm ≈ 2.0 A (1.2 A); 1.0 mm ≈ 3.9 A (2.4 A) | per branch — PENDING branch-by-branch review | PENDING |
+| MC34063A inductor / sense | Net-(U3-Ipk) | 1.5 mm (L3 ↔ Rsc); 0.4 mm only to U3 pin 7 sense input | ≈ 5.3 A (3.2 A) | ≤ 1.45 A peak start-up [model], ≤ 0.4 A rms | OK by estimate |
+| MC34063A switch node | Net-(D8-A) | 1.0 / 1.5 mm | ≈ 3.9 A (2.4 A) | same pulses | OK by estimate |
+| Boost output | VBOOST_12V6 | 1.5 mm | ≈ 5.3 A (3.2 A) | K1 coil 32–59 mA | OK |
+| Starter control | STARTER_COM, STARTER_NO | zones on F.Cu + B.Cu, ≈ 5 mm min neck, tinned mask openings, 23 + 35 stitching vias 1.6/0.8 mm; THT pads J10/J11 2.7/1.7 mm, K1 3.0/1.3 mm | ≈ 12.7 A per layer (7.7 A) | OEM starter-relay coil current — PENDING measurement (board does not carry solenoid current) | Margin expected, unproven |
 
 ### Ignored checks (project settings) and relevance
 | Check (DRC) | Effect | Matters for manufacturing? |
