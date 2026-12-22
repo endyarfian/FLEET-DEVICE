@@ -1,16 +1,16 @@
-# 3D model alignment audit — Fleet_Device_Carrier_SMD_2Layer (Rev 1.2D, updated 2026-12-22 rev. 2: L3 = CDRH104R)
+# 3D model alignment audit — Fleet_Device_Carrier_SMD_2Layer (Rev 1.2D, updated 2026-12-22 rev. 3: L3 footprint = L_Changjiang_FXL1040, part = Sumida CDRH104RNP-101NC)
 
 Regenerated 2026-12-22 from the current `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb` (KiCad 10.0.8). Supersedes all earlier versions of this audit.
 
 - Footprints: 76; model entries: 75; **missing model files: 0** (every path resolves; `${KIPRJMOD}/3D/...` files are tracked in this repository).
 - Footprints without a model: H1–H4 (M3 mounting holes, intentional).
-- No footprint, pad or model offset was changed in this revision.
+- Rev. 3 changes: L3 footprint → `Inductor_SMD:L_Changjiang_FXL1040` at (52.25, 65.95, 270°), model rotation set so the placeholder body sits on the new pad axis; the library's Changjiang STEP was not used (it models a different part). D8 moved to (56, 74.75). No other footprint, pad or model offset changed.
 
 ## Models that need actual-component verification
 
 | Ref | Issue | Evidence needed to close |
 |---|---|---|
-| L3 | Footprint now matches the confirmed part (CDRH104R land pattern). 3D model is a dimensioned WRL placeholder: not a vendor model, not exported to STEP | Sumida STEP/IGES for CDRH104R, if a STEP assembly is needed |
+| L3 | Footprint is the geometrically compatible Changjiang FXL1040 land pattern (user-verified against the Sumida terminals). 3D model is the dimensioned CDRH104R WRL placeholder: not a vendor model, not exported to STEP | Sumida STEP/IGES for CDRH104R, if a STEP assembly is needed |
 | K1 | PLACEHOLDER WRL for Omron G2R-1; not exported to STEP | Confirm fitted relay (G2R-1 vs G2RL), then Omron STEP |
 | U2 | PLACEHOLDER WRL for the unbranded 30 × 3.7 mm BMS strip | Measured module dimensions / supplier drawing |
 | BT2 | Holder STEP lead pitch 20.2 mm vs PCB pads 20.0 mm (0.10 mm per side); third-party model; holder MPN unknown | Manufacturer drawing of the purchased holder (pitch, lead section, height) |
@@ -44,7 +44,7 @@ BT2 note: 0.10 mm per-side offset leaves the leads inside the Ø1.5 mm drills (t
 | D1 | Diode_SMD:D_SOD-123 | 112, 74, 0 | ${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step | yes | 0 0 0 | 0 0 0 |  |
 | D2 | Diode_SMD:D_SMA | 152.6, 72, 0 | ${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step | yes | 0 0 0 | 0 0 0 |  |
 | D5 | Diode_SMD:D_SMA | 142.5, 72, 0 | ${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step | yes | 0 0 0 | 0 0 0 |  |
-| D8 | Diode_SMD:D_SMA | 56, 74.5, 180 | ${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step | yes | 0 0 0 | 0 0 0 |  |
+| D8 | Diode_SMD:D_SMA | 56, 74.75, 180 | ${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step | yes | 0 0 0 | 0 0 0 |  |
 | D9 | Diode_SMD:D_SMA | 121, 97.5, 90 | ${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step | yes | 0 0 0 | 0 0 0 |  |
 | F1 | Fuse:Fuse_Littelfuse_395Series | 157.9, 68, 90 | ${KIPRJMOD}/3D/litlefuse-radial-lead-fuses-te5-1.snapshot.4/Fuse 508 v1.step | yes | 0 0 0 | 2.54 0 0 | Littelfuse TE5 radial (395 series, 5.08 mm) third-party STEP. |
 | F2 | Fuse:Fuse_Littelfuse_395Series | 167.5, 95, 90 | ${KIPRJMOD}/3D/litlefuse-radial-lead-fuses-te5-1.snapshot.4/Fuse 508 v1.step | yes | 0 0 0 | 2.54 0 0 | Littelfuse TE5 radial (395 series, 5.08 mm) third-party STEP. |
@@ -68,7 +68,7 @@ BT2 note: 0.10 mm per-side offset leaves the leads inside the Ø1.5 mm drills (t
 | J8 | Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical | 25.5, 60, -90 | ${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical.step | yes | 0 0 0 | 0 0 0 |  |
 | J9 | Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical | 24, 90, -90 | ${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step | yes | 0 0 0 | 0 0 0 |  |
 | K1 | Fleet_Device:Relay_SPDT_Omron_G2R-1 | 127, 101, 180 | ${KIPRJMOD}/Fleet_Device.3dshapes/Relay_SPDT_Omron_G2R-1.wrl | yes | 0 0 0 | 0 0 0 | PLACEHOLDER WRL for Omron G2R-1. Not exported to STEP. Footprint pin pattern also needs confirmation of which relay (G2R-1 vs G2RL) is fitted. |
-| L3 | Fleet_Device:L_Sumida_CDRH104R | 52.25, 66, 0 | ${KIPRJMOD}/Fleet_Device.3dshapes/L_Sumida_CDRH104R.wrl | yes | 0 0 0 | 0 0 0 | Sumida CDRH104RNP-101NC (user-confirmed). Dimensioned WRL placeholder (octagonal 10.0 x 10.2 mm body at 45 deg, 4.0 mm high, two electrode tabs); not a vendor model, not exported to STEP |
+| L3 | Inductor_SMD:L_Changjiang_FXL1040 | 52.25, 65.95, 270 | ${KIPRJMOD}/Fleet_Device.3dshapes/L_Sumida_CDRH104R.wrl | yes | 0 0 90 | 0 0 0 | Sumida CDRH104RNP-101NC fitted (user-confirmed) on the compatible Changjiang FXL1040 land pattern. Dimensioned WRL placeholder (octagonal 10.0 x 10.2 mm body at 45 deg, 4.0 mm high, two electrode tabs); not a vendor model, not exported to STEP |
 | Q1 | Package_TO_SOT_SMD:SOT-23 | 112, 66, 90 | ${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step | yes | 0 0 0 | 0 0 0 |  |
 | Q2 | Package_TO_SOT_SMD:SOT-23 | 121, 104.5, 0 | ${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step | yes | 0 0 0 | 0 0 0 |  |
 | R1 | Resistor_SMD:R_1206_3216Metric | 112, 61.5, 0 | ${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step | yes | 0 0 0 | 0 0 0 |  |

@@ -1,6 +1,6 @@
 # MC34063A Boost Converter Validation — FLEET DEVICE Rev 1.2D (revision 2)
 
-Date: 2026-12-22 (revision 2 supersedes revision 1 of the same day). Scope: validation of the existing converter. **No topology or component value was changed.** Not committed, not pushed.
+Date: 2026-12-22 (revision 2 supersedes revision 1 of the same day). Scope: validation of the existing converter. **No topology or component value was changed.** Revision 2 was committed in ad06add (branch `main`); §10 was updated on 2026-12-22 for the L3 footprint change to `Inductor_SMD:L_Changjiang_FXL1040` (analysis unchanged).
 
 **Classification: CONDITIONAL PASS.** Calculations and a behavioural model show adequate margin in every analysed corner, but **no hardware measurement exists**. The result stays CONDITIONAL PASS until start-up current, C6 ripple/temperature, relay pull-in margin and thermal behaviour are measured (§8). **Not production-ready.**
 
@@ -237,16 +237,17 @@ Corner definitions:
 
 ![MC34063A boost behavioural model](plots/MC34063A_boost_validation_sim.png)
 
-## 10. Documentation synchronisation (finding 5) — done in this revision
-- L3 in the schematic and on the PCB is now **Sumida CDRH104RNP-101NC, 100 µH** (Manufacturer, MPN, Datasheet, Description).
-- Footprint `Fleet_Device:L_Sumida_CDRH104R`:
-  - Pads 3.2 × 1.6 mm with a 7.3 mm inner gap, the pad axis on the body diagonal, exactly as in Sumida's land-pattern drawing.
-  - Courtyard drawn around the 10.0 × 10.2 mm body (13.5 mm max diagonal) + 0.25 mm.
-  - Dimensioned placeholder 3D model.
-- L3 moved +0.25 mm in X to clear C3's courtyard. Net-(U3-Ipk) and Net-(D8-A) were re-terminated at the new pad centres with 45° segments; no other net was touched.
-- Note: the CDRH104R is a **ferrite drum-core** inductor, not the metal-composite part assumed earlier. The schematic description now says so.
-- KiCad 10.0.8 DRC (schematic parity, all severities): **0 violations, 0 unconnected, 0 parity issues** (`DRC_Report_Rev1.2D_2026-12-22_L3-CDRH104R.rpt`).
-- ERC: **0 errors, 0 warnings**. The single U3 pin 2 / #FLG202 pin-type marker is excluded with a comment (`ERC_Report_Rev1.2D_2026-12-22_L3-CDRH104R.rpt`).
+## 10. Documentation synchronisation (finding 5) — current state (updated 2026-12-22)
+- L3 in the schematic and on the PCB is **Sumida CDRH104RNP-101NC, 100 µH ±30 %** (Manufacturer, MPN, Datasheet, Description). The fitted part and all values used in this report are unchanged.
+- Current footprint: **`Inductor_SMD:L_Changjiang_FXL1040`** (KiCad stock library). It is used only as a geometrically compatible land pattern; the user verified that it fits the Sumida terminals, and the check in `REV_1.2D_REVIEW.md` confirms it: the CDRH104R electrodes (3.70–5.35 mm from centre, 3.1 mm wide) lie fully on the 4.1 × 4.1 mm FXL1040 pads (2.70–6.80 mm from centre).
+  - Previous footprint `Fleet_Device:L_Sumida_CDRH104R` (Sumida land pattern, 3.2 × 1.6 mm pads) is superseded; the file stays in the project library, unused.
+  - The FXL1040 pads are about 3× the Sumida land area: use a reduced paste aperture and check for part float/skew at the first assembly.
+  - The real 45°-mounted CDRH104R body (13.5 mm diagonal) extends ~1.5 mm beyond the FXL1040 courtyard; real-body clearance to neighbours: C3 0.33 mm, C5 0.91 mm, D8 1.97 mm.
+  - 3D model: the dimensioned WRL placeholder `L_Sumida_CDRH104R.wrl` (rotated to the new orientation); not a vendor model.
+- L3 at (52.25, 65.95), rotation 270°; pad 1 = Net-(U3-Ipk), pad 2 = Net-(D8-A). Only the L3 pad terminations of these two nets were re-routed (45° segments). D8 was moved +0.25 mm in Y (56, 74.75) for courtyard clearance; its two track ends followed. No other net was touched; netlist connectivity identical (66 nets).
+- KiCad 10.0.8 DRC (schematic parity, all severities): **0 violations, 0 unconnected, 0 parity issues** (`DRC_Report_Rev1.2D_2026-12-22_L3-FXL1040.rpt`).
+- ERC: **0 errors, 0 warnings, 1 excluded** (U3 pin 2 / #FLG202, documented exclusion in `Fleet_Device_Carrier_SMD_2Layer.kicad_pro`) (`ERC_Report_Rev1.2D_2026-12-22_L3-FXL1040.rpt`).
+- Earlier reports `*_L3-CDRH104R.rpt` are kept as history of the previous footprint.
 
 ## 11. Conclusion
 **CONDITIONAL PASS.** By datasheet limits and calculation, the converter supplies the G2R-1-12VDC coil across 3.0–4.2 V with positive margins. The remaining limitations are:

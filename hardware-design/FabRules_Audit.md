@@ -1,9 +1,39 @@
 # Fleet Device Carrier SMD — Fabrication / Manufacturing Audit
 
-## Rev 1.2D update (2026-12-22, revision 2: 2 oz copper, L3 = CDRH104R)
+## Rev 1.2D update (2026-12-22, revision 3: L3 footprint → Inductor_SMD:L_Changjiang_FXL1040)
 
-KiCad 10.0.8 DRC with `--schematic-parity --severity-all` on the Rev 1.2D board: **0 violations, 0 unconnected pads, 0 parity issues**
-(`DRC_Report_Rev1.2D_2026-12-22_L3-CDRH104R.rpt`). The fab-rule numbers in the 2026-12-19 table below still apply. The only copper change since then is L3: CDRH127 pads → CDRH104R pads (3.2 × 1.6 mm), L3 moved +0.25 mm in X, and three short boost-net segments re-terminated with 45° bends; zones refilled.
+- **DRC result.** KiCad 10.0.8 DRC with `--schematic-parity --severity-all` on the final board: **0 violations, 0 unconnected pads, 0 parity issues** (`DRC_Report_Rev1.2D_2026-12-22_L3-FXL1040.rpt`).
+- **Fab-rule table.** The numbers in the 2026-12-19 table below still apply.
+- **Copper changes since then:**
+  - Rev. 2: L3 CDRH127 pads → Sumida CDRH104R pads.
+  - **Rev. 3:**
+    - L3 → `Inductor_SMD:L_Changjiang_FXL1040`: two 4.1 × 4.1 mm roundrect pads, 9.5 mm pitch, footprint rotation 270°, centre (52.25, 65.95).
+    - Six short L3 pad re-terminations with 45° bends.
+    - **D8 moved +0.25 mm in Y**, its two vertical tracks following.
+    - Zones refilled.
+  - The fitted part remains the Sumida CDRH104RNP-101NC; see `REV_1.2D_REVIEW.md` §2.
+- **Tightest margins after the change:**
+  - L3 pad 1 ↔ VBAT_PROT track: 0.40 mm (rule 0.40, Battery/Power12).
+  - L3 pad 2 ↔ GND via: 0.40 mm (rule 0.40).
+  - L3 ↔ D8 courtyards: 0.005 mm; D8 ↔ C6 courtyards: 0.01 mm.
+
+### Fabrication capability check — JLCPCB (assumed manufacturer; confirm)
+No manufacturer is named for this board. JLCPCB was used for the parts check earlier in the project, so its published capabilities page (jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-22) was used:
+
+| Item | JLCPCB 2-layer limit | This board | Result |
+|---|---|---|---|
+| Outer copper options | 1 / 2 / 2.5 / 3.5 / 4.5 oz | 2 oz | OK |
+| Min. track width / spacing at 2 oz | 0.16 / 0.16 mm (6.5 / 6.5 mil) | 0.30 / 0.30 mm min (project rules) | OK |
+| PTH annular ring at 2 oz | ≥ 0.254 mm | vias 1.5 / 0.8 mm → 0.35 mm; smallest THT ring 0.35 mm | OK |
+| Min. via hole / diameter | 0.15 / 0.25 mm | 0.8 / 1.5 mm (Starter 0.8 / 1.6) | OK |
+| Via hole-to-hole | 0.2 mm | ≥ 0.5 mm (rule) | OK |
+| Pad hole-to-hole | 0.45 mm | ≥ 0.5 mm (rule) | OK |
+| Soldermask bridge at 2 oz | min. pad spacing 0.20 mm | smallest SMD pad gap 0.656 mm (SOT-23) | OK |
+| Board thickness | 1.6 mm standard (±10 % for ≥ 1.0 mm) | 1.60 mm nominal | OK |
+| Average hole plating | 18 µm | — | used for via current estimates |
+
+- The KiCad stackup (1.44 mm core, 2 × 0.070 mm copper, 2 × 0.010 mm mask) is a **nominal design stackup**. JLCPCB builds its own 1.6 mm 2 oz stackup, which is acceptable because no impedance control is required.
+- **Fab compatibility is confirmed only for JLCPCB's published limits.** If a different manufacturer is used, repeat this check against its capability sheet.
 
 ### Copper thickness — DECIDED: 2 oz outer copper (updated 2026-12-22, revision 2)
 - **Agreed external copper weight: 2 oz (70 µm) on F.Cu and B.Cu.** This replaces the earlier undecided / 1 oz assumption.
@@ -42,7 +72,7 @@ KiCad 10.0.8 DRC with `--schematic-parity --severity-all` on the Rev 1.2D board:
 |---|---|
 | single_global_label, four_way_junction, simulation_model_issue, footprint_filter | No for manufacturing (readability / simulation / library hygiene). |
 
-No DRC or ERC **exclusions** are stored in the project (both lists empty).
+**Exclusions:** DRC exclusions — none stored. ERC exclusions — **exactly one**, stored in `Fleet_Device_Carrier_SMD_2Layer.kicad_pro` → `erc.erc_exclusions`. It covers the `pin_to_pin` marker U3 pin 2 (SwE, open emitter) / `#FLG202` pin 1 (power output) on sheet 2, with an engineering comment. It is scoped to that single marker by its sheet path and pin UUIDs. The global symbol pin type and the ERC pin matrix are unchanged. Confirmed present in the project file and reported as "excluded" in `ERC_Report_Rev1.2D_2026-12-22_L3-FXL1040.rpt`.
 
 ---
 

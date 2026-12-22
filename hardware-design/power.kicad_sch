@@ -10731,7 +10731,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Fleet_Device:L_Sumida_CDRH104R"
+		(property "Footprint" "Inductor_SMD:L_Changjiang_FXL1040"
 			(at 322.58 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -10753,7 +10753,7 @@
 				)
 			)
 		)
-		(property "Description" "Sumida CDRH104RNP-101NC SMD power inductor (ferrite drum, shielded), 100 uH +-30 %, DCR 304 mOhm max, Isat 1.33 A (L -35 %), 10.0 x 10.2 x 4.0 mm"
+		(property "Description" "Sumida CDRH104RNP-101NC SMD power inductor (ferrite drum, shielded), 100 uH +-30 %, DCR 304 mOhm max, Isat 1.33 A (L -35 %), 10.0 x 10.2 x 4.0 mm. PCB land pattern: Inductor_SMD:L_Changjiang_FXL1040 (geometrically compatible, user-verified); part fitted is the Sumida"
 			(at 322.58 67.31 0)
 			(hide yes)
 			(show_name no)
