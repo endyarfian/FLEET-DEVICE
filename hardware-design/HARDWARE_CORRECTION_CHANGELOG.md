@@ -155,3 +155,61 @@ Starting point: git HEAD ad06add on `main` (working tree clean). Backup of every
 - Vendor 3D model for CDRH104R.
 - Paste-stencil decision for L3.
 - Fab confirmation of 2 oz capabilities at order time.
+
+---
+
+## Contact pads — MAINT / DIAG test points (2026-12-22, branch `hw/maintenance-diag-contact-pads`)
+
+Base: `main` @ 00a3d05. Scope: diagnostic and maintenance access only. **No frozen circuit was changed** (MC34063A boost and values, L3 Sumida CDRH104RNP-101NC on `L_Changjiang_FXL1040`, IGN/STARTER sensing Rev B.1, J11 latching bypass, K1 Omron G2R-1 12 V, battery/BMS, connector pin assignments, 2 oz copper, existing track widths/clearances).
+
+| File | Change |
+|---|---|
+| `mcu.kicad_sch` | MAINT block: TP101 (VBAT_PROT), TP102 (GND), TP103 (VCC_3V3), `Connector:TestPoint`, footprint `TestPoint:TestPoint_Pad_D2.0mm`, excluded from BOM/POS; note on why TX/RX/EN/BOOT are not exposed. J1 pin 9 (IO0) stays DNC. |
+| `sense_relay.kicad_sch` | DIAG block: TP201 (RELAY_CTRL), TP202 (IGN_SENSE), TP203 (BYPASS_SENSE), TP204 (VBAT_PROT), TP205 (GND), TP206 (VBOOST_12V6); notes. |
+| `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb` | 9 test pads at x 107.80 / 112.88 / 117.96, y 78.90 / 85.00 / 92.20; PCB groups `MAINTENANCE` / `DIAGNOSTIC` with silkscreen labels and frames. New copper: VBAT_PROT 0.6 mm stub + TP101→TP204 link; VCC_3V3 0.5 mm from its existing diagonal; IGN_SENSE 0.35 mm from C14.1 (between the R15/C15 pads); BYPASS_SENSE 0.35 mm from C15.1; VBOOST_12V6 0.6 mm from D9.1; RELAY_CTRL 0.35 mm stub + **1 new via** at (107.8, 89.8) on its existing B.Cu track. No existing track, via, pad or footprint was moved, cut or narrowed. Zones refilled. |
+| `Fleet_Device_Carrier_SMD_2Layer.net` | Re-exported from the schematic (66 nets, 85 components). |
+| `CONTACT_PAD_PINOUT.md` (new) | Technician pinout, levels, safety, procedure, unavailable signals. |
+| `renders/contact_pads_*.png` (new) | KiCad 2D plot (plain + refs annotated), 3D top / close-up / iso. |
+| `ERC_Report_Rev1.2D_2026-12-22_ContactPads.rpt`, `DRC_Report_Rev1.2D_2026-12-22_ContactPads.rpt` (new) | ERC 0 errors (1 pre-existing excluded warning); DRC 0 violations, 0 unconnected, parity clean. |
+
+Side effect recorded: C14.2 (IGN debounce cap GND) now reaches GND through the adjacent existing GND via at (119.5, 65.0) into the B.Cu plane instead of through the F.Cu pour (its F.Cu pour piece is 20 mm²). Electrically connected (DRC); noted for review.
+
+Not exposed (see `CONTACT_PAD_PINOUT.md` §5): UART TX/RX (IO43/IO44 used by TFT_MISO / FP_WAKE), EN (not on the LilyGO headers), BOOT/IO0 (on J1-9, but no short route to an accessible spot; use the module's BOOT button).
+
+
+---
+
+## L3 land pattern → Würth HCI-1040 and corrected L3 3D model (2026-12-23, branch `hw/maintenance-diag-contact-pads`)
+
+User request: "use L_Wuerth_HCI-1040 and fix the 3D image".
+
+| File | Change |
+|---|---|
+| `power.kicad_sch` | L3 Footprint field `Inductor_SMD:L_Changjiang_FXL1040` → `Inductor_SMD:L_Wuerth_HCI-1040`; Description updated (fitted part still Sumida CDRH104RNP-101NC). Value/MPN/Manufacturer unchanged. |
+| `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb` | L3 footprint swapped in place (same centre (52.25, 65.95), rotation 270°, reference, symbol link, pad nets). Model → `${KIPRJMOD}/Fleet_Device.3dshapes/L_Sumida_CDRH104R.step`. GND stitching via (50.0, 67.5) → (50.0, 66.8) for pad-2 clearance. Zones refilled. No track changed. |
+| `Fleet_Device.3dshapes/L_Sumida_CDRH104R.step`, `L_Sumida_CDRH104R.FCStd` (new) | Coloured dimensioned CDRH104R model from the Sumida drawing (electrodes on the body diagonal, 13.5 mm max diagonal, 4.0 mm max height), in the HCI-1040 footprint frame. |
+| `Fleet_Device_Carrier_SMD_2Layer.net` | Re-exported (L3 footprint field). |
+| `REV_1.2D_REVIEW.md`, `3D_model_alignment_audit.md`, `FabRules_Audit.md` | Revision-4 notes; §2 of the review updated with the HCI-1040 compatibility check. |
+| `renders/L3_HCI1040_closeup_iso.png`, `renders/L3_HCI1040_closeup_top.png` (new); `renders/contact_pads_3d_top.png`, `renders/contact_pads_3d_iso.png` (regenerated) | KiCad 3D renders with the new L3 model. |
+| `DRC_Report_Rev1.2D_2026-12-23_L3-HCI1040.rpt`, `ERC_Report_Rev1.2D_2026-12-23_L3-HCI1040.rpt` (new) | DRC 0 violations / 0 unconnected / parity clean; ERC 0 errors (1 pre-existing excluded warning). |
+
+Notes: The Würth WE-HCI 1040 size tops out at a few µH (design kit 744355: max 5.6 µH), so no Würth HCI-1040 part can be the 100 µH L3. The footprint is used only as a land pattern. HCI-1040 pads cover the Sumida electrodes at every tolerance extreme: ≥ 1.45 mm on the inner side, ≥ 0.40 mm beyond the outer electrode edge, ≥ 0.45 mm at the sides. Pad area is 2.7× Sumida's recommended land, so a reduced paste aperture is still recommended.
+
+
+### Revision 5 (2026-12-23): L3 fitted part = 100 µH 1040-package inductor on HCI-1040 (user-specified)
+- `power.kicad_sch` L3: Value 100uH, Footprint `Inductor_SMD:L_Wuerth_HCI-1040` (unchanged), Manufacturer/MPN → PENDING VERIFICATION, Datasheet cleared, Description lists the boost requirements (Isat ≥ 1.5 A, Irms ≥ 0.4 A, DCR ≤ 0.30 Ω, shielded). Boost note on the sheet: "L3 CDRH104RNP-101NC" → "L3 100 uH 1040 on HCI-1040 pads, Isat >= 1.5 A".
+- PCB L3: fields mirrored; 3D model → stock `L_Wuerth_HCI-1040.step`. No pad, track, via or zone change versus revision 4.
+- DRC 0 violations / 0 unconnected / parity clean; ERC 0 errors (reports `*_2026-12-23_L3-HCI1040.rpt` regenerated). Netlist re-exported. Renders regenerated.
+- Open item: purchased part MPN and datasheet (Isat, DCR, terminal geometry vs HCI-1040 pads).
+
+### LilyGO module 3D colour (2026-12-23)
+- New `3D/T-A7670X-S3-Standard/T-A7670X-S3-Standard_no_18650_holder_black.step`: copy of the LilyGO STEP with the module PCB recoloured green → black solder mask, and pad metal yellow → ENIG gold. No geometry change.
+- `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb`: J1 3D model path → the `_black.step` copy. Offset/rotation unchanged. No copper change. DRC 0 violations / 0 unconnected / parity clean.
+- Render: `renders/lilygo_black_iso.png`.
+- Superseded the same day by `T-A7670X-S3-Standard_no_18650_holder_real.step`, a per-part recolour of the LilyGO STEP matching the real product photo (see `3D_model_alignment_audit.md`). J1 now points to it. The intermediate `_black.step` was removed. Render: `renders/lilygo_real_iso.png` (replaces `lilygo_black_iso.png`). DRC 0 / 0 / parity clean.
+
+
+### K1 relay 3D model (2026-12-23)
+- New `Fleet_Device.3dshapes/Relay_Omron_G2R-1.step` (FreeCAD source `Relay_Omron_G2R-1.FCStd`): detailed Omron G2R-1 12 VDC model, black case with OMRON / G2R-1 / 12VDC / ratings print, terminal diagram on top, blade pins on the pad centres.
+- `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb` K1 and `Fleet_Device.pretty/Relay_SPDT_Omron_G2R-1.kicad_mod`: 3D model → the new STEP (was the placeholder WRL). No footprint, pad, copper or schematic change.
+- DRC 0 violations / 0 unconnected / parity clean (`DRC_Report_Rev1.2D_2026-12-23_K1-G2R1-3D.rpt`). Render: `renders/relay_g2r1_board_iso.png`.

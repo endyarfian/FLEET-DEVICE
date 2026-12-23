@@ -1,5 +1,7 @@
 # Fleet Device Carrier SMD — Fabrication / Manufacturing Audit
 
+> **Update 2026-12-23 (rev. 4):** L3 → `Inductor_SMD:L_Wuerth_HCI-1040`: two 3.5 × 4.0 mm roundrect pads, 8.0 mm pitch, rotation 270°, centre (52.25, 65.95). GND via (50.0, 67.5) moved to (50.0, 66.8). DRC `DRC_Report_Rev1.2D_2026-12-23_L3-HCI1040.rpt`: 0 violations, 0 unconnected, parity clean. L3 pad 1 ↔ VBAT_PROT trunk margin now 1.45 mm (was 0.40 mm).
+
 ## Rev 1.2D update (2026-12-22, revision 3: L3 footprint → Inductor_SMD:L_Changjiang_FXL1040)
 
 - **DRC result.** KiCad 10.0.8 DRC with `--schematic-parity --severity-all` on the final board: **0 violations, 0 unconnected pads, 0 parity issues** (`DRC_Report_Rev1.2D_2026-12-22_L3-FXL1040.rpt`).

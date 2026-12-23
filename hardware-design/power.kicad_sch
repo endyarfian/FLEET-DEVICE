@@ -3377,7 +3377,7 @@
 		)
 		(uuid "9d0870a3-7a88-4a68-ba16-0f7845de1b74")
 	)
-	(text "Vout = 1.25 V x (1 + R6/(R7+R20)) = 1.25 x (1 + 10k/1k1) = 12.61 V\nR7 1k + R20 100R in series = 1k1 (common 1 % values)\nIpk(limit) = 0.30 V / 0.25 R = 1.20 A\n(VIpk 0.25-0.35 V -> 1.0-1.41 A; ISW max 1.5 A; L3 CDRH104RNP-101NC)\nRsc = R4 || R21 || R22 || R23 = 4 x 1R 0.25 W = 0.25 R\n(<= 0.3 A peak each -> < 0.09 W per resistor)\nCT 470 pF -> ton ~ 11.8 us\nK1 G2R-1 coil 275 R -> 43.6 mA; L3 >= 49 uH"
+	(text "Vout = 1.25 V x (1 + R6/(R7+R20)) = 1.25 x (1 + 10k/1k1) = 12.61 V\nR7 1k + R20 100R in series = 1k1 (common 1 % values)\nIpk(limit) = 0.30 V / 0.25 R = 1.20 A\n(VIpk 0.25-0.35 V -> 1.0-1.41 A; ISW max 1.5 A; L3 100 uH 1040 on HCI-1040 pads, Isat >= 1.5 A)\nRsc = R4 || R21 || R22 || R23 = 4 x 1R 0.25 W = 0.25 R\n(<= 0.3 A peak each -> < 0.09 W per resistor)\nCT 470 pF -> ton ~ 11.8 us\nK1 G2R-1 coil 275 R -> 43.6 mA; L3 >= 49 uH"
 		(exclude_from_sim no)
 		(at 330.2 101.6 0)
 		(effects
@@ -10731,7 +10731,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Changjiang_FXL1040"
+		(property "Footprint" "Inductor_SMD:L_Wuerth_HCI-1040"
 			(at 322.58 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -10742,7 +10742,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://products.sumida.com/products/pdf/CDRH104R.pdf"
+		(property "Datasheet" ""
 			(at 322.58 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -10753,7 +10753,7 @@
 				)
 			)
 		)
-		(property "Description" "Sumida CDRH104RNP-101NC SMD power inductor (ferrite drum, shielded), 100 uH +-30 %, DCR 304 mOhm max, Isat 1.33 A (L -35 %), 10.0 x 10.2 x 4.0 mm. PCB land pattern: Inductor_SMD:L_Changjiang_FXL1040 (geometrically compatible, user-verified); part fitted is the Sumida"
+		(property "Description" "L3 boost inductor 100 uH, 1040 package (10 x 10 x 4 mm), fitted on land pattern Inductor_SMD:L_Wuerth_HCI-1040 (user-specified). Exact maker/MPN PENDING. Requirements from MC34063A_BOOST_VALIDATION.md: L 100 uH (+-30 % acceptable), Isat >= 1.5 A (start-up peak model 1.45 A), Irms >= 0.4 A, DCR <= 0.30 Ohm, magnetically shielded. Note: the Wuerth WE-HCI 1040 series itself has no 100 uH value."
 			(at 322.58 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -10764,7 +10764,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Sumida"
+		(property "Manufacturer" "PENDING VERIFICATION"
 			(at 322.58 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -10775,7 +10775,7 @@
 				)
 			)
 		)
-		(property "MPN" "CDRH104RNP-101NC"
+		(property "MPN" "PENDING VERIFICATION - 100 uH shielded SMD power inductor, 1040 package (10 x 10 x 4 mm), Wuerth HCI-1040 land pattern"
 			(at 322.58 62.23 0)
 			(hide yes)
 			(show_name no)

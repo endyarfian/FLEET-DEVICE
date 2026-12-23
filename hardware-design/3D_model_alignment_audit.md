@@ -1,5 +1,23 @@
 # 3D model alignment audit — Fleet_Device_Carrier_SMD_2Layer (Rev 1.2D, updated 2026-12-22 rev. 3: L3 footprint = L_Changjiang_FXL1040, part = Sumida CDRH104RNP-101NC)
 
+> **Update 2026-12-23 (LilyGO colours, final):** J1's module model → `${KIPRJMOD}/3D/T-A7670X-S3-Standard/T-A7670X-S3-Standard_no_18650_holder_real.step`. This is the LilyGO STEP recoloured part by part in FreeCAD to match LilyGO's product photo:
+> - black PCB;
+> - ESP32-S3-WROOM-1: silver shield with dark marking, black module PCB, gold pins;
+> - A7670: white label, gold pads, dark substrate (was blue);
+> - black IC/diode bodies;
+> - yellow-orange tantalum caps with a brown polarity band;
+> - silver USB-C/SIM/TF shells with black inserts;
+> - black slide switch and side SH connectors (were orange);
+> - cream JST-PH and SH1.0 housings;
+> - off-white camera FPC body with gold contacts;
+> - gold header pins.
+>
+> Geometry and assembly placement are unchanged (same J1 offset). The original LilyGO STEP is kept unmodified. Silkscreen, the red SIMCom label stripe and the antenna sticker are not modelled.
+
+> **Update 2026-12-23 (rev. 5):** L3 model → stock `${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Wuerth_HCI-1040.step` (offset/rotation 0), matching the user's 100 µH 1040-package part. The rev. 4 Sumida STEP below is no longer referenced.
+>
+> **Update 2026-12-23 (rev. 4):** L3 footprint → `Inductor_SMD:L_Wuerth_HCI-1040` at (52.25, 65.95, 270°). Model → `${KIPRJMOD}/Fleet_Device.3dshapes/L_Sumida_CDRH104R.step` (new coloured STEP built from the Sumida CDRH104R drawing in the footprint frame, rotation 0 0 0, offset 0 0 0; source `L_Sumida_CDRH104R.FCStd`). It now appears in STEP exports. The WRL placeholder is no longer referenced. Still not a vendor model. Rows below describing L3 refer to rev. 3.
+
 Regenerated 2026-12-22 from the current `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb` (KiCad 10.0.8). Supersedes all earlier versions of this audit.
 
 - Footprints: 76; model entries: 75; **missing model files: 0** (every path resolves; `${KIPRJMOD}/3D/...` files are tracked in this repository).
@@ -11,7 +29,7 @@ Regenerated 2026-12-22 from the current `Fleet_Device_Carrier_SMD_2Layer.kicad_p
 | Ref | Issue | Evidence needed to close |
 |---|---|---|
 | L3 | Footprint is the geometrically compatible Changjiang FXL1040 land pattern (user-verified against the Sumida terminals). 3D model is the dimensioned CDRH104R WRL placeholder: not a vendor model, not exported to STEP | Sumida STEP/IGES for CDRH104R, if a STEP assembly is needed |
-| K1 | PLACEHOLDER WRL for Omron G2R-1; not exported to STEP | Confirm fitted relay (G2R-1 vs G2RL), then Omron STEP |
+| K1 | Fleet_Device:Relay_SPDT_Omron_G2R-1 | 127, 101, 180 | ${KIPRJMOD}/Fleet_Device.3dshapes/Relay_Omron_G2R-1.step | yes | 0 0 0 | 0 0 0 | Detailed G2R-1 model (FreeCAD source `Relay_Omron_G2R-1.FCStd`): 29.0 x 13.0 x 25.4 mm black case + base, 0.4 mm standoffs, 5 tinned 0.5 x 1.0 mm blade pins on the exact pad centres (3.5 mm below board), white side print OMRON / G2R-1 / 12VDC / 10A 250VAC / 10A 30VDC and top terminal diagram. Replaces placeholder WRL. |
 | U2 | PLACEHOLDER WRL for the unbranded 30 × 3.7 mm BMS strip | Measured module dimensions / supplier drawing |
 | BT2 | Holder STEP lead pitch 20.2 mm vs PCB pads 20.0 mm (0.10 mm per side); third-party model; holder MPN unknown | Manufacturer drawing of the purchased holder (pitch, lead section, height) |
 | BT1, J1 (LilyGO), J10, J11, F1, F2, H5–H8 | Third-party / snapshot STEP files, alignment previously checked against pads but not against manufacturer drawings | Manufacturer STEP or drawing for each, if exact mechanical fit matters |
@@ -101,3 +119,10 @@ BT2 note: 0.10 mm per-side offset leaves the leads inside the Ø1.5 mm drills (t
 | U6 | Package_DIP:SMDIP-4_W9.53mm | 131.5, 63.5, 180 | ${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step | yes | 0 0 0 | 0 0 0 |  |
 | U7 | Package_DIP:SMDIP-4_W9.53mm | 131.5, 70.5, 180 | ${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step | yes | 0 0 0 | 0 0 0 |  |
 | U8 | Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm | 90, 66, 0 | ${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-16W_7.5x10.3mm_P1.27mm.step | yes | 0 0 0 | 0 0 0 |  |
+
+
+## K1 Omron G2R-1 detailed model (2026-12-23)
+- New `Fleet_Device.3dshapes/Relay_Omron_G2R-1.step` (+ FreeCAD source `Relay_Omron_G2R-1.FCStd`) replaces the grey/blue placeholder `Relay_SPDT_Omron_G2R-1.wrl` (file kept, unused).
+- Dimensions from the Omron G2R datasheet: 29 x 13 x 25.5 mm max outline (modelled 29.0 x 13.0 x 25.4 incl. 0.4 mm standoffs), Ø1.3 mm holes, pins 1/5 coil, 4 COM, 2 NC, 3 NO at the footprint pad positions.
+- Appearance: black opaque case (the standard G2R-1 version), dark-grey base, tinned pins, white printing. Printing is representative, not a copy of a specific production lot; transparent-cover variants exist.
+- Model built in the footprint frame (model Y = -footprint Y), offset/rotation 0. Library footprint `Fleet_Device.pretty/Relay_SPDT_Omron_G2R-1.kicad_mod` updated to the same model.

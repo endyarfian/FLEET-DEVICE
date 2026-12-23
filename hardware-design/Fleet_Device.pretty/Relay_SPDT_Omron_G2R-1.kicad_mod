@@ -31,5 +31,5 @@
   (pad "3" thru_hole circle (at -23.5 0.0) (size 3.0 3.0) (drill 1.3) (layers "*.Cu" "*.Mask") (uuid "2c9ce96b-3fc2-468a-9180-3b79e0ea8e17"))
   (pad "4" thru_hole circle (at -20.0 7.5) (size 3.0 3.0) (drill 1.3) (layers "*.Cu" "*.Mask") (uuid "49cb8f98-03d4-4fe8-ad1d-b328ce610f68"))
   (pad "5" thru_hole circle (at 0.0 7.5) (size 2.2 2.2) (drill 1.3) (layers "*.Cu" "*.Mask") (uuid "0ab41e4a-fca2-4020-90d8-5d04425fd12c"))
-  (model "${KIPRJMOD}/Fleet_Device.3dshapes/Relay_SPDT_Omron_G2R-1.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+  (model "${KIPRJMOD}/Fleet_Device.3dshapes/Relay_Omron_G2R-1.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

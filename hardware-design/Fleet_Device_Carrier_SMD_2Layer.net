@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "D:\\DIY PROJECT\\Fleet Device Rev 1.2 SMD\\Fleet_Device_Carrier_SMD_2Layer.kicad_sch")
-		(date "2026-12-18T11:13:52")
+		(source "D:\\DIY PROJECT\\A.T.O.M\\FLEET-DEVICE\\hardware-design\\Fleet_Device_Carrier_SMD_2Layer.kicad_sch")
+		(date "2026-12-23T22:44:18")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "Fleet Telematics Carrier - Rev 1.2 SMD")
 				(company "Fleet Telematics Carrier - SMD 2-Layer")
-				(rev "1.2B")
+				(rev "1.2D")
 				(date "2026-12-18")
 				(source "Fleet_Device_Carrier_SMD_2Layer.kicad_sch")
 				(comment
@@ -20,7 +20,7 @@
 				)
 				(comment
 					(number "2")
-					(value "Keypad sub-PCB: Sheet 4 (separate PCB project Keypad_SubPCB)")
+					(value "Keypad sub-PCB: separate project Keypad_SubPCB/Fleet_Keypad_SubPCB")
 				)
 				(comment
 					(number "3")
@@ -59,7 +59,7 @@
 			(title_block
 				(title "Sheet 1 - MCU (LilyGO) & peripherals")
 				(company "Fleet Telematics Carrier - SMD 2-Layer")
-				(rev "1.2B")
+				(rev "1.2D")
 				(date "2026-12-18")
 				(source "mcu.kicad_sch")
 				(comment
@@ -107,7 +107,7 @@
 			(title_block
 				(title "Sheet 2 - Battery, BMS & converters")
 				(company "Fleet Telematics Carrier - SMD 2-Layer")
-				(rev "1.2B")
+				(rev "1.2D")
 				(date "2026-12-18")
 				(source "power.kicad_sch")
 				(comment
@@ -155,7 +155,7 @@
 			(title_block
 				(title "Sheet 3 - Sensing, relay & bypass")
 				(company "Fleet Telematics Carrier - SMD 2-Layer")
-				(rev "1.2B")
+				(rev "1.2D")
 				(date "2026-12-18")
 				(source "sense_relay.kicad_sch")
 				(comment
@@ -196,69 +196,20 @@
 				)
 			)
 		)
-		(sheet
-			(number "5")
-			(name "/Sheet 4 - Navigation Keypad Sub-PCB/")
-			(tstamps "/375e4953-6591-4d0c-8411-7028e450d92a/")
-			(title_block
-				(title "Sheet 4 - Navigation keypad sub-PCB (2x2 Cherry MX)")
-				(company "Fleet Telematics Carrier - SMD 2-Layer")
-				(rev "1.2")
-				(date "2026-12-18")
-				(source "keypad.kicad_sch")
-				(comment
-					(number "1")
-					(value "Separate PCB: project Keypad_SubPCB; links to carrier J4 1:1")
-				)
-				(comment
-					(number "2")
-					(value "KP_ parts are excluded from the carrier board and BOM")
-				)
-				(comment
-					(number "3")
-					(value "")
-				)
-				(comment
-					(number "4")
-					(value "")
-				)
-				(comment
-					(number "5")
-					(value "")
-				)
-				(comment
-					(number "6")
-					(value "")
-				)
-				(comment
-					(number "7")
-					(value "")
-				)
-				(comment
-					(number "8")
-					(value "")
-				)
-				(comment
-					(number "9")
-					(value "")
-				)
-			)
-		)
 	)
 	(components
 		(comp
 			(ref "BT2")
-			(value "CR1220 holder BS-1220-2")
-			(footprint "Fleet_Device:BatteryHolder_Lianxin_BS-1220-2_CR1220_SMD")
-			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/340e3b6799e1fe53bde9921a00bf1e9d.pdf")
+			(value "CR2032 holder THT P20mm")
+			(footprint "Fleet_Device:BatteryHolder_CR2032_Generic_P20.0mm")
 			(description "Single-cell battery")
 			(fields
 				(field
 					(name "Note") "Outside LilyGO outline (cell replaceable without removing module)")
 				(field
-					(name "Manufacturer") "Shenzhen Lianxin Technology")
+					(name "Manufacturer") "Generic")
 				(field
-					(name "MPN") "XDCR-1220-006 (BS-1220-2 SMD) + CR1220 3 V cell")
+					(name "MPN") "PENDING VERIFICATION - CR2032 THT holder (generic BS-1 type, 20.0 mm pin pitch assumed) + CR2032 3 V cell")
 				(field
 					(name "Sim.Device") "V")
 				(field
@@ -266,11 +217,13 @@
 				(field
 					(name "Sim.Pins") "1=+ 2=-")
 				(field
-					(name "LCSC") "C7498147")
+					(name "LCSC")
+				)
 				(field
-					(name "Footprint") "Fleet_Device:BatteryHolder_Lianxin_BS-1220-2_CR1220_SMD")
+					(name "Footprint") "Fleet_Device:BatteryHolder_CR2032_Generic_P20.0mm")
 				(field
-					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/340e3b6799e1fe53bde9921a00bf1e9d.pdf")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description") "Single-cell battery")
 			)
@@ -285,11 +238,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "Shenzhen Lianxin Technology")
+				(value "Generic")
 			)
 			(property
 				(name "MPN")
-				(value "XDCR-1220-006 (BS-1220-2 SMD) + CR1220 3 V cell")
+				(value "PENDING VERIFICATION - CR2032 THT holder (generic BS-1 type, 20.0 mm pin pitch assumed) + CR2032 3 V cell")
 			)
 			(property
 				(name "Sim.Device")
@@ -305,7 +258,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C7498147")
+				(value "")
 			)
 			(property
 				(name "Sheetname")
@@ -2188,6 +2141,204 @@
 			)
 		)
 		(comp
+			(ref "TP101")
+			(value "MAINT_BAT")
+			(footprint "TestPoint:TestPoint_Pad_D2.0mm")
+			(description "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Protected battery 3.0-4.2 V (BMS output, after power switch)")
+			(fields
+				(field
+					(name "Purpose") "Protected battery 3.0-4.2 V (BMS output, after power switch)")
+				(field
+					(name "Group") "MAINTENANCE")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D2.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Protected battery 3.0-4.2 V (BMS output, after power switch)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Purpose")
+				(value "Protected battery 3.0-4.2 V (BMS output, after power switch)")
+			)
+			(property
+				(name "Group")
+				(value "MAINTENANCE")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "b7d64c48-fbf9-4ea8-b9cc-5c05b0715845")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP102")
+			(value "MAINT_GND")
+			(footprint "TestPoint:TestPoint_Pad_D2.0mm")
+			(description "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Logic/battery GND reference (NOT vehicle GND_VEH)")
+			(fields
+				(field
+					(name "Purpose") "Logic/battery GND reference (NOT vehicle GND_VEH)")
+				(field
+					(name "Group") "MAINTENANCE")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D2.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Logic/battery GND reference (NOT vehicle GND_VEH)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Purpose")
+				(value "Logic/battery GND reference (NOT vehicle GND_VEH)")
+			)
+			(property
+				(name "Group")
+				(value "MAINTENANCE")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "5de88004-f368-4aa6-9457-00bdedf0b221")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP103")
+			(value "MAINT_3V3")
+			(footprint "TestPoint:TestPoint_Pad_D2.0mm")
+			(description "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. LilyGO 3.3 V output (logic supply)")
+			(fields
+				(field
+					(name "Purpose") "LilyGO 3.3 V output (logic supply)")
+				(field
+					(name "Group") "MAINTENANCE")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D2.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. LilyGO 3.3 V output (logic supply)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Purpose")
+				(value "LilyGO 3.3 V output (logic supply)")
+			)
+			(property
+				(name "Group")
+				(value "MAINTENANCE")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 1 - MCU & Peripherals")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Sheet 1 - MCU & Peripherals/")
+				(tstamps "/a1d13d89-f547-4e8f-9269-db261206baed/")
+			)
+			(tstamps "e74ccf9c-1dbb-4186-aa18-9be009b5c369")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "U8")
 			(value "DS3231SN")
 			(footprint "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm")
@@ -2314,6 +2465,8 @@
 				(field
 					(name "MPN") "1042")
 				(field
+					(name "Cell") "18650 Li-ion 3.7 V (e.g. TrustFire TR18650), fitted at assembly, not on BOM")
+				(field
 					(name "Sim.Device") "V")
 				(field
 					(name "Sim.Type") "DC")
@@ -2345,6 +2498,10 @@
 			(property
 				(name "MPN")
 				(value "1042")
+			)
+			(property
+				(name "Cell")
+				(value "18650 Li-ion 3.7 V (e.g. TrustFire TR18650), fitted at assembly, not on BOM")
 			)
 			(property
 				(name "Sim.Device")
@@ -2545,18 +2702,20 @@
 		)
 		(comp
 			(ref "C3")
-			(value "100u/25V")
-			(footprint "Capacitor_SMD:CP_Elec_6.3x7.7")
+			(value "220u/25V")
+			(footprint "Capacitor_SMD:CP_Elec_8x10.5")
 			(description "Polarized capacitor")
 			(fields
 				(field
-					(name "LCSC") "C48587228")
+					(name "Note") "Boost input bulk, low-ESR 8x10.5 (same part as C6)")
 				(field
-					(name "MPN") "100UF25V6.3x7.7VT")
+					(name "LCSC") "C3353")
 				(field
-					(name "Manufacturer") "Econd")
+					(name "MPN") "RVT1E221M0810")
 				(field
-					(name "Footprint") "Capacitor_SMD:CP_Elec_6.3x7.7")
+					(name "Manufacturer") "Honor Elec")
+				(field
+					(name "Footprint") "Capacitor_SMD:CP_Elec_8x10.5")
 				(field
 					(name "Datasheet")
 				)
@@ -2569,16 +2728,20 @@
 				(description "Polarized capacitor")
 			)
 			(property
+				(name "Note")
+				(value "Boost input bulk, low-ESR 8x10.5 (same part as C6)")
+			)
+			(property
 				(name "LCSC")
-				(value "C48587228")
+				(value "C3353")
 			)
 			(property
 				(name "MPN")
-				(value "100UF25V6.3x7.7VT")
+				(value "RVT1E221M0810")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Econd")
+				(value "Honor Elec")
 			)
 			(property
 				(name "Sheetname")
@@ -3151,21 +3314,21 @@
 		)
 		(comp
 			(ref "F1")
-			(value "T2A")
-			(footprint "Fleet_Device:Fuse_Littelfuse_PICO_473_Axial_P10.16mm_Horizontal")
+			(value "T2A 392")
+			(footprint "Fuse:Fuse_Littelfuse_395Series")
+			(datasheet "https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/axial-radial-thru-hole-fuses/te5-fuses/392/39212000440")
 			(description "Fuse")
 			(fields
 				(field
-					(name "LCSC") "C187620")
+					(name "LCSC") "C3157355")
 				(field
 					(name "Manufacturer") "Littelfuse")
 				(field
-					(name "MPN") "0473002.YRT1L (PICO II 473, 2 A time-lag)")
+					(name "MPN") "39212000440 (TE5 392, 2 A time-lag, 250 VAC, radial 5.08 mm)")
 				(field
-					(name "Footprint") "Fleet_Device:Fuse_Littelfuse_PICO_473_Axial_P10.16mm_Horizontal")
+					(name "Footprint") "Fuse:Fuse_Littelfuse_395Series")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/axial-radial-thru-hole-fuses/te5-fuses/392/39212000440")
 				(field
 					(name "Description") "Fuse")
 			)
@@ -3176,7 +3339,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C187620")
+				(value "C3157355")
 			)
 			(property
 				(name "Manufacturer")
@@ -3184,7 +3347,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "0473002.YRT1L (PICO II 473, 2 A time-lag)")
+				(value "39212000440 (TE5 392, 2 A time-lag, 250 VAC, radial 5.08 mm)")
 			)
 			(property
 				(name "Sheetname")
@@ -3223,21 +3386,21 @@
 		)
 		(comp
 			(ref "F2")
-			(value "T2A")
-			(footprint "Fleet_Device:Fuse_Littelfuse_PICO_473_Axial_P10.16mm_Horizontal")
+			(value "T2A 392")
+			(footprint "Fuse:Fuse_Littelfuse_395Series")
+			(datasheet "https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/axial-radial-thru-hole-fuses/te5-fuses/392/39212000440")
 			(description "Fuse")
 			(fields
 				(field
-					(name "LCSC") "C187620")
+					(name "LCSC") "C3157355")
 				(field
 					(name "Manufacturer") "Littelfuse")
 				(field
-					(name "MPN") "0473002.YRT1L (PICO II 473, 2 A time-lag)")
+					(name "MPN") "39212000440 (TE5 392, 2 A time-lag, 250 VAC, radial 5.08 mm)")
 				(field
-					(name "Footprint") "Fleet_Device:Fuse_Littelfuse_PICO_473_Axial_P10.16mm_Horizontal")
+					(name "Footprint") "Fuse:Fuse_Littelfuse_395Series")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/axial-radial-thru-hole-fuses/te5-fuses/392/39212000440")
 				(field
 					(name "Description") "Fuse")
 			)
@@ -3248,7 +3411,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C187620")
+				(value "C3157355")
 			)
 			(property
 				(name "Manufacturer")
@@ -3256,7 +3419,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "0473002.YRT1L (PICO II 473, 2 A time-lag)")
+				(value "39212000440 (TE5 392, 2 A time-lag, 250 VAC, radial 5.08 mm)")
 			)
 			(property
 				(name "Sheetname")
@@ -3295,23 +3458,23 @@
 		)
 		(comp
 			(ref "J8")
-			(value "PWR_BTN_VH4")
-			(footprint "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical")
-			(description "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(value "PWR_BTN_XH4")
+			(footprint "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical")
+			(description "JST XH 4-pin vertical header, 2.50 mm pitch, 3 A per contact (AWG22)")
 			(fields
 				(field
 					(name "Manufacturer") "JST")
 				(field
-					(name "MPN") "B4P-VH(LF)(SN)")
+					(name "MPN") "B4B-XH-A(LF)(SN)")
 				(field
-					(name "LCSC") "C160317")
+					(name "LCSC") "C144395")
 				(field
-					(name "Footprint") "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical")
+					(name "Footprint") "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+					(name "Description") "JST XH 4-pin vertical header, 2.50 mm pitch, 3 A per contact (AWG22)")
 			)
 			(libsource
 				(lib "Connector_Generic")
@@ -3324,11 +3487,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "B4P-VH(LF)(SN)")
+				(value "B4B-XH-A(LF)(SN)")
 			)
 			(property
 				(name "LCSC")
-				(value "C160317")
+				(value "C144395")
 			)
 			(property
 				(name "Sheetname")
@@ -3524,22 +3687,23 @@
 		(comp
 			(ref "L3")
 			(value "100uH")
-			(footprint "Fleet_Device:L_Sumida_CDRH127")
-			(description "Inductor")
+			(footprint "Inductor_SMD:L_Wuerth_HCI-1040")
+			(description "L3 boost inductor 100 uH, 1040 package (10 x 10 x 4 mm), fitted on land pattern Inductor_SMD:L_Wuerth_HCI-1040 (user-specified). Exact maker/MPN PENDING. Requirements from MC34063A_BOOST_VALIDATION.md: L 100 uH (+-30 % acceptable), Isat >= 1.5 A (start-up peak model 1.45 A), Irms >= 0.4 A, DCR <= 0.30 Ohm, magnetically shielded. Note: the Wuerth WE-HCI 1040 series itself has no 100 uH value.")
 			(fields
 				(field
-					(name "Manufacturer") "Sumida")
+					(name "Manufacturer") "PENDING VERIFICATION")
 				(field
-					(name "MPN") "CDRH127/LDNP-101MC")
+					(name "MPN") "PENDING VERIFICATION - 100 uH shielded SMD power inductor, 1040 package (10 x 10 x 4 mm), Wuerth HCI-1040 land pattern")
 				(field
-					(name "LCSC") "C278371")
+					(name "LCSC")
+				)
 				(field
-					(name "Footprint") "Fleet_Device:L_Sumida_CDRH127")
+					(name "Footprint") "Inductor_SMD:L_Wuerth_HCI-1040")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Inductor")
+					(name "Description") "L3 boost inductor 100 uH, 1040 package (10 x 10 x 4 mm), fitted on land pattern Inductor_SMD:L_Wuerth_HCI-1040 (user-specified). Exact maker/MPN PENDING. Requirements from MC34063A_BOOST_VALIDATION.md: L 100 uH (+-30 % acceptable), Isat >= 1.5 A (start-up peak model 1.45 A), Irms >= 0.4 A, DCR <= 0.30 Ohm, magnetically shielded. Note: the Wuerth WE-HCI 1040 series itself has no 100 uH value.")
 			)
 			(libsource
 				(lib "Device")
@@ -3548,15 +3712,15 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "Sumida")
+				(value "PENDING VERIFICATION")
 			)
 			(property
 				(name "MPN")
-				(value "CDRH127/LDNP-101MC")
+				(value "PENDING VERIFICATION - 100 uH shielded SMD power inductor, 1040 package (10 x 10 x 4 mm), Wuerth HCI-1040 land pattern")
 			)
 			(property
 				(name "LCSC")
-				(value "C278371")
+				(value "")
 			)
 			(property
 				(name "Sheetname")
@@ -4267,28 +4431,27 @@
 		)
 		(comp
 			(ref "R24")
-			(value "680R 0.75W")
-			(footprint "Resistor_SMD:R_2010_5025Metric")
-			(description "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			(value "330R 1W")
+			(footprint "Fleet_Device:R_2512_6332Metric_UniRoyal")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+			(description "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
 			(fields
 				(field
-					(name "LCSC")
-				)
+					(name "LCSC") "C19866")
 				(field
-					(name "Alt_LCSC") "C621250")
+					(name "Alt_LCSC") "C309614")
 				(field
-					(name "Alt_MPN") "UNI-ROYAL 201007J0681T4E")
+					(name "Alt_MPN") "YAGEO RC2512JK-07330RL")
 				(field
-					(name "MPN") "RM20JEN681")
+					(name "MPN") "25121WJ0331T4E")
 				(field
-					(name "Manufacturer") "TA-I")
+					(name "Manufacturer") "UNI-ROYAL")
 				(field
-					(name "Footprint") "Resistor_SMD:R_2010_5025Metric")
+					(name "Footprint") "Fleet_Device:R_2512_6332Metric_UniRoyal")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
 				(field
-					(name "Description") "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+					(name "Description") "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
 			)
 			(libsource
 				(lib "Device")
@@ -4297,23 +4460,23 @@
 			)
 			(property
 				(name "LCSC")
-				(value "")
+				(value "C19866")
 			)
 			(property
 				(name "Alt_LCSC")
-				(value "C621250")
+				(value "C309614")
 			)
 			(property
 				(name "Alt_MPN")
-				(value "UNI-ROYAL 201007J0681T4E")
+				(value "YAGEO RC2512JK-07330RL")
 			)
 			(property
 				(name "MPN")
-				(value "RM20JEN681")
+				(value "25121WJ0331T4E")
 			)
 			(property
 				(name "Manufacturer")
-				(value "TA-I")
+				(value "UNI-ROYAL")
 			)
 			(property
 				(name "Sheetname")
@@ -4352,28 +4515,27 @@
 		)
 		(comp
 			(ref "R25")
-			(value "680R 0.75W")
-			(footprint "Resistor_SMD:R_2010_5025Metric")
-			(description "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			(value "330R 1W")
+			(footprint "Fleet_Device:R_2512_6332Metric_UniRoyal")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+			(description "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
 			(fields
 				(field
-					(name "LCSC")
-				)
+					(name "LCSC") "C19866")
 				(field
-					(name "Alt_LCSC") "C621250")
+					(name "Alt_LCSC") "C309614")
 				(field
-					(name "Alt_MPN") "UNI-ROYAL 201007J0681T4E")
+					(name "Alt_MPN") "YAGEO RC2512JK-07330RL")
 				(field
-					(name "MPN") "RM20JEN681")
+					(name "MPN") "25121WJ0331T4E")
 				(field
-					(name "Manufacturer") "TA-I")
+					(name "Manufacturer") "UNI-ROYAL")
 				(field
-					(name "Footprint") "Resistor_SMD:R_2010_5025Metric")
+					(name "Footprint") "Fleet_Device:R_2512_6332Metric_UniRoyal")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
 				(field
-					(name "Description") "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+					(name "Description") "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
 			)
 			(libsource
 				(lib "Device")
@@ -4382,23 +4544,23 @@
 			)
 			(property
 				(name "LCSC")
-				(value "")
+				(value "C19866")
 			)
 			(property
 				(name "Alt_LCSC")
-				(value "C621250")
+				(value "C309614")
 			)
 			(property
 				(name "Alt_MPN")
-				(value "UNI-ROYAL 201007J0681T4E")
+				(value "YAGEO RC2512JK-07330RL")
 			)
 			(property
 				(name "MPN")
-				(value "RM20JEN681")
+				(value "25121WJ0331T4E")
 			)
 			(property
 				(name "Manufacturer")
-				(value "TA-I")
+				(value "UNI-ROYAL")
 			)
 			(property
 				(name "Sheetname")
@@ -4437,28 +4599,27 @@
 		)
 		(comp
 			(ref "R26")
-			(value "680R 0.75W")
-			(footprint "Resistor_SMD:R_2010_5025Metric")
-			(description "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			(value "330R 1W")
+			(footprint "Fleet_Device:R_2512_6332Metric_UniRoyal")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+			(description "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
 			(fields
 				(field
-					(name "LCSC")
-				)
+					(name "LCSC") "C19866")
 				(field
-					(name "Alt_LCSC") "C621250")
+					(name "Alt_LCSC") "C309614")
 				(field
-					(name "Alt_MPN") "UNI-ROYAL 201007J0681T4E")
+					(name "Alt_MPN") "YAGEO RC2512JK-07330RL")
 				(field
-					(name "MPN") "RM20JEN681")
+					(name "MPN") "25121WJ0331T4E")
 				(field
-					(name "Manufacturer") "TA-I")
+					(name "Manufacturer") "UNI-ROYAL")
 				(field
-					(name "Footprint") "Resistor_SMD:R_2010_5025Metric")
+					(name "Footprint") "Fleet_Device:R_2512_6332Metric_UniRoyal")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
 				(field
-					(name "Description") "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+					(name "Description") "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
 			)
 			(libsource
 				(lib "Device")
@@ -4467,23 +4628,23 @@
 			)
 			(property
 				(name "LCSC")
-				(value "")
+				(value "C19866")
 			)
 			(property
 				(name "Alt_LCSC")
-				(value "C621250")
+				(value "C309614")
 			)
 			(property
 				(name "Alt_MPN")
-				(value "UNI-ROYAL 201007J0681T4E")
+				(value "YAGEO RC2512JK-07330RL")
 			)
 			(property
 				(name "MPN")
-				(value "RM20JEN681")
+				(value "25121WJ0331T4E")
 			)
 			(property
 				(name "Manufacturer")
-				(value "TA-I")
+				(value "UNI-ROYAL")
 			)
 			(property
 				(name "Sheetname")
@@ -4522,28 +4683,27 @@
 		)
 		(comp
 			(ref "R27")
-			(value "680R 0.75W")
-			(footprint "Resistor_SMD:R_2010_5025Metric")
-			(description "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+			(value "330R 1W")
+			(footprint "Fleet_Device:R_2512_6332Metric_UniRoyal")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+			(description "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
 			(fields
 				(field
-					(name "LCSC")
-				)
+					(name "LCSC") "C19866")
 				(field
-					(name "Alt_LCSC") "C621250")
+					(name "Alt_LCSC") "C309614")
 				(field
-					(name "Alt_MPN") "UNI-ROYAL 201007J0681T4E")
+					(name "Alt_MPN") "YAGEO RC2512JK-07330RL")
 				(field
-					(name "MPN") "RM20JEN681")
+					(name "MPN") "25121WJ0331T4E")
 				(field
-					(name "Manufacturer") "TA-I")
+					(name "Manufacturer") "UNI-ROYAL")
 				(field
-					(name "Footprint") "Resistor_SMD:R_2010_5025Metric")
+					(name "Footprint") "Fleet_Device:R_2512_6332Metric_UniRoyal")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
 				(field
-					(name "Description") "Thick film 680R +-5% 0.75W 2010 (5025), 200V max working")
+					(name "Description") "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
 			)
 			(libsource
 				(lib "Device")
@@ -4552,23 +4712,23 @@
 			)
 			(property
 				(name "LCSC")
-				(value "")
+				(value "C19866")
 			)
 			(property
 				(name "Alt_LCSC")
-				(value "C621250")
+				(value "C309614")
 			)
 			(property
 				(name "Alt_MPN")
-				(value "UNI-ROYAL 201007J0681T4E")
+				(value "YAGEO RC2512JK-07330RL")
 			)
 			(property
 				(name "MPN")
-				(value "RM20JEN681")
+				(value "25121WJ0331T4E")
 			)
 			(property
 				(name "Manufacturer")
-				(value "TA-I")
+				(value "UNI-ROYAL")
 			)
 			(property
 				(name "Sheetname")
@@ -4591,6 +4751,342 @@
 				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
 			)
 			(tstamps "5d8ff44b-781d-4a74-8058-44274b2fd154")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R28")
+			(value "330R 1W")
+			(footprint "Fleet_Device:R_2512_6332Metric_UniRoyal")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+			(description "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
+			(fields
+				(field
+					(name "LCSC") "C19866")
+				(field
+					(name "Alt_LCSC") "C309614")
+				(field
+					(name "Alt_MPN") "YAGEO RC2512JK-07330RL")
+				(field
+					(name "MPN") "25121WJ0331T4E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Fleet_Device:R_2512_6332Metric_UniRoyal")
+				(field
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+				(field
+					(name "Description") "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C19866")
+			)
+			(property
+				(name "Alt_LCSC")
+				(value "C309614")
+			)
+			(property
+				(name "Alt_MPN")
+				(value "YAGEO RC2512JK-07330RL")
+			)
+			(property
+				(name "MPN")
+				(value "25121WJ0331T4E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "50a9c831-e2e5-4404-b2f8-90d164c4ab2b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R29")
+			(value "330R 1W")
+			(footprint "Fleet_Device:R_2512_6332Metric_UniRoyal")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+			(description "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
+			(fields
+				(field
+					(name "LCSC") "C19866")
+				(field
+					(name "Alt_LCSC") "C309614")
+				(field
+					(name "Alt_MPN") "YAGEO RC2512JK-07330RL")
+				(field
+					(name "MPN") "25121WJ0331T4E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Fleet_Device:R_2512_6332Metric_UniRoyal")
+				(field
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+				(field
+					(name "Description") "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C19866")
+			)
+			(property
+				(name "Alt_LCSC")
+				(value "C309614")
+			)
+			(property
+				(name "Alt_MPN")
+				(value "YAGEO RC2512JK-07330RL")
+			)
+			(property
+				(name "MPN")
+				(value "25121WJ0331T4E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "163b228a-ea3f-45de-938a-f6533838bb8b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R30")
+			(value "330R 1W")
+			(footprint "Fleet_Device:R_2512_6332Metric_UniRoyal")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+			(description "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
+			(fields
+				(field
+					(name "LCSC") "C19866")
+				(field
+					(name "Alt_LCSC") "C309614")
+				(field
+					(name "Alt_MPN") "YAGEO RC2512JK-07330RL")
+				(field
+					(name "MPN") "25121WJ0331T4E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Fleet_Device:R_2512_6332Metric_UniRoyal")
+				(field
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+				(field
+					(name "Description") "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C19866")
+			)
+			(property
+				(name "Alt_LCSC")
+				(value "C309614")
+			)
+			(property
+				(name "Alt_MPN")
+				(value "YAGEO RC2512JK-07330RL")
+			)
+			(property
+				(name "MPN")
+				(value "25121WJ0331T4E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "3308dc07-071c-494b-b3ee-a970f3dc4536")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R31")
+			(value "330R 1W")
+			(footprint "Fleet_Device:R_2512_6332Metric_UniRoyal")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+			(description "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
+			(fields
+				(field
+					(name "LCSC") "C19866")
+				(field
+					(name "Alt_LCSC") "C309614")
+				(field
+					(name "Alt_MPN") "YAGEO RC2512JK-07330RL")
+				(field
+					(name "MPN") "25121WJ0331T4E")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "Footprint") "Fleet_Device:R_2512_6332Metric_UniRoyal")
+				(field
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf")
+				(field
+					(name "Description") "Thick film 330R +-5% 1W 2512 (6332), 200V max working, 1W to 70C")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C19866")
+			)
+			(property
+				(name "Alt_LCSC")
+				(value "C309614")
+			)
+			(property
+				(name "Alt_MPN")
+				(value "YAGEO RC2512JK-07330RL")
+			)
+			(property
+				(name "MPN")
+				(value "25121WJ0331T4E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 2 - Battery, BMS & Power Converters")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Sheet 2 - Battery, BMS & Power Converters/")
+				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
+			)
+			(tstamps "11369bec-5dd5-400d-860a-1e550d73584a")
 			(units
 				(unit
 					(name "A")
@@ -5073,7 +5569,7 @@
 			(description "Omron G2R-1 SPDT power relay, 10 A, 12 VDC coil")
 			(fields
 				(field
-					(name "Note") "Coil 12 V / 275 R / 43.6 mA (530 mW); contacts 10 A @ 30 VDC")
+					(name "Note") "Coil 12 V / 275 R / 43.6 mA (530 mW); contacts 10 A @ 30 VDC resistive, 5 A @ 30 VDC inductive L/R=7 ms (Omron G2R datasheet)")
 				(field
 					(name "Manufacturer") "Omron")
 				(field
@@ -5094,7 +5590,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Coil 12 V / 275 R / 43.6 mA (530 mW); contacts 10 A @ 30 VDC")
+				(value "Coil 12 V / 275 R / 43.6 mA (530 mW); contacts 10 A @ 30 VDC resistive, 5 A @ 30 VDC inductive L/R=7 ms (Omron G2R datasheet)")
 			)
 			(property
 				(name "Manufacturer")
@@ -5534,6 +6030,402 @@
 			)
 		)
 		(comp
+			(ref "TP201")
+			(value "DIAG_RELAY")
+			(footprint "TestPoint:TestPoint_Pad_D2.0mm")
+			(description "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. IO21 relay command, logic side of R16 (0 V off / 3.3 V on)")
+			(fields
+				(field
+					(name "Purpose") "IO21 relay command, logic side of R16 (0 V off / 3.3 V on)")
+				(field
+					(name "Group") "DIAGNOSTIC")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D2.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. IO21 relay command, logic side of R16 (0 V off / 3.3 V on)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Purpose")
+				(value "IO21 relay command, logic side of R16 (0 V off / 3.3 V on)")
+			)
+			(property
+				(name "Group")
+				(value "DIAGNOSTIC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "0f541e3c-e935-4a82-833f-18084593d0a1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP202")
+			(value "DIAG_IGN")
+			(footprint "TestPoint:TestPoint_Pad_D2.0mm")
+			(description "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. U6 collector / IO1, 10k pull-up: 3.3 V = IGN off, <0.4 V = IGN on")
+			(fields
+				(field
+					(name "Purpose") "U6 collector / IO1, 10k pull-up: 3.3 V = IGN off, <0.4 V = IGN on")
+				(field
+					(name "Group") "DIAGNOSTIC")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D2.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. U6 collector / IO1, 10k pull-up: 3.3 V = IGN off, <0.4 V = IGN on")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Purpose")
+				(value "U6 collector / IO1, 10k pull-up: 3.3 V = IGN off, <0.4 V = IGN on")
+			)
+			(property
+				(name "Group")
+				(value "DIAGNOSTIC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "d5b892c9-d15a-422b-8359-bc0da537a2e4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP203")
+			(value "DIAG_START")
+			(footprint "TestPoint:TestPoint_Pad_D2.0mm")
+			(description "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. U7 collector / IO41, 10k pull-up: 3.3 V = STARTER_NO dead, <0.4 V = STARTER_NO live")
+			(fields
+				(field
+					(name "Purpose") "U7 collector / IO41, 10k pull-up: 3.3 V = STARTER_NO dead, <0.4 V = STARTER_NO live")
+				(field
+					(name "Group") "DIAGNOSTIC")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D2.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. U7 collector / IO41, 10k pull-up: 3.3 V = STARTER_NO dead, <0.4 V = STARTER_NO live")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Purpose")
+				(value "U7 collector / IO41, 10k pull-up: 3.3 V = STARTER_NO dead, <0.4 V = STARTER_NO live")
+			)
+			(property
+				(name "Group")
+				(value "DIAGNOSTIC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "e9ef28fc-6ccc-4b0a-a7d8-0fca76e8f679")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP204")
+			(value "DIAG_BAT")
+			(footprint "TestPoint:TestPoint_Pad_D2.0mm")
+			(description "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Protected battery 3.0-4.2 V")
+			(fields
+				(field
+					(name "Purpose") "Protected battery 3.0-4.2 V")
+				(field
+					(name "Group") "DIAGNOSTIC")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D2.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Protected battery 3.0-4.2 V")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Purpose")
+				(value "Protected battery 3.0-4.2 V")
+			)
+			(property
+				(name "Group")
+				(value "DIAGNOSTIC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "df4a20fc-1dba-4db0-90a6-add115459412")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP205")
+			(value "DIAG_GND")
+			(footprint "TestPoint:TestPoint_Pad_D2.0mm")
+			(description "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Logic/battery GND reference (NOT vehicle GND_VEH)")
+			(fields
+				(field
+					(name "Purpose") "Logic/battery GND reference (NOT vehicle GND_VEH)")
+				(field
+					(name "Group") "DIAGNOSTIC")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D2.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Logic/battery GND reference (NOT vehicle GND_VEH)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Purpose")
+				(value "Logic/battery GND reference (NOT vehicle GND_VEH)")
+			)
+			(property
+				(name "Group")
+				(value "DIAGNOSTIC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "7705e5aa-a8aa-4055-ae01-cc0ba015d32b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP206")
+			(value "DIAG_12V")
+			(footprint "TestPoint:TestPoint_Pad_D2.0mm")
+			(description "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. MC34063A boost output = K1 coil supply, ~12.6 V vs GND")
+			(fields
+				(field
+					(name "Purpose") "MC34063A boost output = K1 coil supply, ~12.6 V vs GND")
+				(field
+					(name "Group") "DIAGNOSTIC")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D2.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. MC34063A boost output = K1 coil supply, ~12.6 V vs GND")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Purpose")
+				(value "MC34063A boost output = K1 coil supply, ~12.6 V vs GND")
+			)
+			(property
+				(name "Group")
+				(value "DIAGNOSTIC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Sheet 3 - Opto Sensing, Relay & Keypad Link")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sense_relay.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Sheet 3 - Opto Sensing, Relay & Keypad Link/")
+				(tstamps "/f1061a1e-1481-46ec-b66c-5b42807502e5/")
+			)
+			(tstamps "befb4228-7e84-43b3-8da8-3b16eb8cad76")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "U6")
 			(value "LTV-817S")
 			(footprint "Package_DIP:SMDIP-4_W9.53mm")
@@ -5793,6 +6685,36 @@
 				(pin
 					(num "16")
 					(name "Pin_16")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
+			(part "TestPoint")
+			(description "test point")
+			(footprints
+				(fp "Pin*")
+				(fp "Test*")
+			)
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TestPoint")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "test point")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
 					(type "passive")
 				)
 			)
@@ -6615,37 +7537,6 @@
 			)
 		)
 		(libpart
-			(lib "Switch")
-			(part "SW_Push")
-			(description "Push button switch, generic, two pins")
-			(fields
-				(field
-					(name "Reference") "SW")
-				(field
-					(name "Value") "SW_Push")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Push button switch, generic, two pins")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "2")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
 			(lib "Timer_RTC")
 			(part "DS3231M")
 			(description "Extremely Accurate I2C-Integrated RTC/TCXO/Crystal SOIC-16")
@@ -6823,10 +7714,6 @@
 		(library
 			(logical "Regulator_Switching")
 			(uri "${KICAD10_SYMBOL_DIR}/Regulator_Switching.kicad_sym")
-		)
-		(library
-			(logical "Switch")
-			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
 		)
 		(library
 			(logical "Timer_RTC")
@@ -7273,7 +8160,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "25")
 			(name "BYPASS_SENSE")
 			(class "Default")
 			(node
@@ -7293,17 +8180,23 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP203")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U7")
 				(pin "4")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "30")
+			(code "26")
 			(name "BYP_OPTO_A")
 			(class "Default")
 			(node
-				(ref "R27")
+				(ref "R31")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -7314,7 +8207,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "27")
 			(name "GND")
 			(class "Ground,Default")
 			(node
@@ -7475,6 +8368,18 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP102")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP205")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U2")
 				(pin "3")
 				(pinfunction "P-_3")
@@ -7558,7 +8463,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "28")
 			(name "GND_VEH")
 			(class "Ground,Default")
 			(node
@@ -7579,11 +8484,11 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "29")
 			(name "IGN_OPTO_A")
 			(class "Default")
 			(node
-				(ref "R25")
+				(ref "R29")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -7594,7 +8499,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "30")
 			(name "IGN_SENSE")
 			(class "Default")
 			(node
@@ -7614,13 +8519,19 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP202")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U6")
 				(pin "4")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "35")
+			(code "31")
 			(name "Net-(BZ1--)")
 			(class "Default")
 			(node
@@ -7643,7 +8554,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "32")
 			(name "Net-(D2-K)")
 			(class "Power12,Default")
 			(node
@@ -7659,7 +8570,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "33")
 			(name "Net-(D5-K)")
 			(class "Power12,Default")
 			(node
@@ -7675,7 +8586,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "34")
 			(name "Net-(D8-A)")
 			(class "Power12,Default")
 			(node
@@ -7698,7 +8609,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "35")
 			(name "Net-(D9-A)")
 			(class "Power12,Default")
 			(node
@@ -7721,7 +8632,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "36")
 			(name "Net-(J8-Pin_3)")
 			(class "Default")
 			(node
@@ -7737,7 +8648,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "37")
 			(name "Net-(Q1-B)")
 			(class "Default")
 			(node
@@ -7758,7 +8669,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "38")
 			(name "Net-(Q2-B)")
 			(class "Default")
 			(node
@@ -7779,7 +8690,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "39")
 			(name "Net-(R20-Pad1)")
 			(class "Default")
 			(node
@@ -7794,7 +8705,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "40")
 			(name "Net-(R24-Pad2)")
 			(class "Default")
 			(node
@@ -7809,7 +8720,22 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "41")
+			(name "Net-(R25-Pad2)")
+			(class "Default")
+			(node
+				(ref "R25")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R28")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
 			(name "Net-(R26-Pad2)")
 			(class "Default")
 			(node
@@ -7819,6 +8745,51 @@
 			)
 			(node
 				(ref "R27")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "Net-(R27-Pad2)")
+			(class "Default")
+			(node
+				(ref "R27")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R30")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "Net-(R28-Pad2)")
+			(class "Default")
+			(node
+				(ref "R28")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R29")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "Net-(R30-Pad2)")
+			(class "Default")
+			(node
+				(ref "R30")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R31")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -7931,6 +8902,12 @@
 			(node
 				(ref "R16")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP201")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 		)
@@ -8059,6 +9036,18 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP101")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP204")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U3")
 				(pin "6")
 				(pinfunction "Vin_6")
@@ -8119,6 +9108,12 @@
 				(pin "2")
 				(pintype "passive")
 			)
+			(node
+				(ref "TP206")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
 		)
 		(net
 			(code "56")
@@ -8177,6 +9172,12 @@
 			(node
 				(ref "R19")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP103")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
