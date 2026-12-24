@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Fleet_Keypad")(type "KiCad")(uri "${KIPRJMOD}/Fleet_Keypad.pretty")(options "")(descr "Fleet keypad project footprints"))
+)

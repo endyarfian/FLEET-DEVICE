@@ -322,3 +322,22 @@ Starting point: `main` @ 714eae5. Backup of the keypad files: `drafts/backup-bef
 
 Electrical interface: KP_J1 pad n = XHP-5 pin n = carrier J4 pin n (1 BTN_1_UP, 2 BTN_2_DOWN, 3 BTN_3_OK, 4 BTN_4_BACK, 5 GND) — identical to Rev 1.2.
 Pending: enclosure fit (no enclosure model), cable length/exit direction, physical switch/keycap check. Carrier schematic notes still say "KP_J1 JST XH 5P" (text only, main board intentionally not edited).
+
+
+# Revision 10 — 2026-12-25 (Fleet Keypad sub-PCB Rev 1.3 → 1.4, fitted to svg/DESAIN-KEYPAD.svg)
+
+Starting point: `main` @ 9a292bf (Rev 1.3 committed). Backup: `drafts/backup-before-keypad-rev1.4-20261225/`. Scope: `Keypad_SubPCB/` only — **no main-board file changed**. Details: `Keypad_SubPCB/KEYPAD_README.md`.
+
+Reason: Rev 1.3 (38 × 49.5 mm) left no room for the case wall, seal and corner screws drawn in `svg/DESAIN-KEYPAD.svg`, and its Ø3.0 tie holes would have sat under the seal. The SVG was scaled to the 18.2 mm DSA keycap model and used for proportions only (not its canvas or PCB square).
+
+| File | Change |
+|---|---|
+| `Keypad_SubPCB/Fleet_Keypad_SubPCB.kicad_pcb` | Outline 38 × 49.5 → **50 × 50 mm**. Switches kept 2 × 2 at 19.05 mm, re-centred (45, 45). M2.5 Ø2.7 NPTH holes moved to the case-wall corners, **43.0 × 43.0 mm** pattern. KP_J1 wire pads moved between the key rows (y 45). KP_TIE1/2 → 3.0 × 1.4 mm NPTH slots at (40/50, 68.2), outside the seal. Case-wall outline (opening 39.25 mm, wall 1.75 mm) on Dwgs.User, seal centreline on Cmts.User, 4 F.Cu keep-out rule areas under the wall (no tracks/vias/pads). All 4 signals rerouted, 0.5 mm, no vias; GND pours re-outlined and refilled. Silkscreen rev 1.4 and rear wiring legend. KP_J1 3D model turned to the rear. Mounting-hole/tie Description fields synced |
+| `Keypad_SubPCB/Fleet_Keypad_SubPCB.kicad_sch` | Rev 1.4; layout note; KP_H1–H4 and KP_TIE1/2 Description; KP_TIE1/2 footprint → `Fleet_Keypad:CableTie_Slot_NPTH_1.4x3.0mm`. Nets and pin assignment unchanged |
+| `Keypad_SubPCB/Fleet_Keypad.pretty/CableTie_Slot_NPTH_1.4x3.0mm.kicad_mod` (new) | Oval NPTH tie slot. `CableTie_Hole_NPTH_3.0mm` kept in the library (no longer used) |
+| `Keypad_SubPCB/KEYPAD_README.md` | Rewritten for Rev 1.4 (SVG interpretation, pinout diagram, cable, assembly, clearances, models, validation, pending) |
+| `Keypad_SubPCB/ERC_Report_Keypad_Rev1.4_2026-12-25.rpt`, `Keypad_SubPCB/DRC_Report_Keypad_Rev1.4_2026-12-25.rpt` (new) | ERC 0; DRC 0 violations / 0 unconnected / 0 parity. Rev 1.3 reports kept |
+| `Keypad_SubPCB/renders/keypad_rev1.4_*.png` (new) | iso / top / bottom / side renders and plan-view clearance figure. Rev 1.3 renders kept |
+
+Electrical interface unchanged: KP_J1 pad n = XHP-5 pin n = carrier J4 pin n (1 BTN_1_UP, 2 BTN_2_DOWN, 3 BTN_3_OK, 4 BTN_4_BACK, 5 GND).
+Pending: enclosure dimensions (wall, seal, boss, wall height), keycap corner radius, cable length, physical switch/keycap fit; no IP rating claimed.

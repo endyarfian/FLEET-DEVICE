@@ -179,4 +179,4 @@ Details: `BATTERY_POWER_ARCHITECTURE.md`.
 - TP203 silkscreen "START" (2026-12-22) → **"BYPASS"** (2026-12-24), footprint/symbol value `DIAG_START` → `DIAG_BYPASS`. Same net (BYPASS_SENSE).
 - "≈ 5 mm" starter neck → ≈ 3.1 mm after the connector reposition (§3.2).
 - External 1S BMS U2 (DW01A + FS8205A) removed 2026-12-25 (§10). All earlier statements about "BMS P+ / P−" and the U2 keep-out are superseded.
-- Keypad sub-PCB revised separately to **Rev 1.3** (2026-12-25): soldered wire harness to J4 (XHP-5 cable end), 38 × 49.5 mm, M2.5 holes. Carrier J4 and the main board are unchanged. See `Keypad_SubPCB/KEYPAD_README.md`.
+- Keypad sub-PCB revised separately to **Rev 1.4** (2026-12-25; Rev 1.3 superseded): soldered wire harness to J4 (XHP-5 cable end), 50 × 50 mm fitted to `svg/DESAIN-KEYPAD.svg` (case wall + seal), 4 × M2.5 at 43.0 × 43.0 mm. Carrier J4 and the main board are unchanged. See `Keypad_SubPCB/KEYPAD_README.md`.
