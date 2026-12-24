@@ -6,11 +6,11 @@
 	(paper "A4")
 	(title_block
 		(title "Fleet Navigation Keypad Sub-PCB (2x2 Cherry MX)")
-		(date "2026-12-18")
-		(rev "1.2")
+		(date "2026-12-25")
+		(rev "1.3")
 		(company "Fleet Telematics Carrier - SMD 2-Layer")
-		(comment 1 "Separate PCB project; KP_J1 harness to carrier J4 (pin 1:1)")
-		(comment 2 "Pairs with Fleet_Device_Carrier_SMD_2Layer Rev 1.2 SMD")
+		(comment 1 "Separate PCB project; KP_J1 = soldered AWG26 wires, cable end JST XHP-5 to carrier J4 (pin 1:1)")
+		(comment 2 "Pairs with Fleet_Device_Carrier_SMD_2Layer Rev 1.2D (main board unchanged)")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x05"
@@ -788,7 +788,7 @@
 		)
 		(uuid "9d19fb0b-5dfd-4cda-8a56-c32fe5f72112")
 	)
-	(text "LINK TO CARRIER J4 (Sheet 1)  -  KP_J1"
+	(text "LINK TO CARRIER J4 (Sheet 1)  -  KP_J1 = soldered wire pads, cable end JST XHP-5"
 		(exclude_from_sim no)
 		(at 17.24 21.92 0)
 		(effects
@@ -800,7 +800,7 @@
 		)
 		(uuid "13a61334-b1f2-46c0-8688-d2e0fec9cdfc")
 	)
-	(text "4x M3 (3.2 mm) holes at the board corners.  Rev 1.2: switches + KP_J1 + holes ONLY (no passives).\n2 layers, 1.6 mm FR-4, GND pour on B.Cu. Signal tracks 0.4 mm; KP_J1 at the bottom edge facing the main board."
+	(text "Rev 1.3 (prototype RC): 38 x 49.5 mm, 4x M2.5 (NPTH 2.7 mm) holes outside the keycap outline, 2x NPTH 3.0 mm cable-tie holes.\nSwitches + KP_J1 wire pads + holes ONLY (no passives). 2 layers, 1.6 mm FR-4, GND pour F.Cu + B.Cu, signal tracks 0.5 mm.\nKP_J1 = 5 soldered AWG26 wires (no onboard header), bottom edge; far end JST XHP-5 into main-board J4."
 		(exclude_from_sim no)
 		(at 106.68 142.24 0)
 		(effects
@@ -845,7 +845,7 @@
 		)
 		(uuid "8da3cd1a-47bf-4ffc-9f6b-a27382ca4a70")
 	)
-	(text "Carrier J4 / keypad KP_J1 pinout (1:1):\n1 BTN_1 UP/PREV  -> IO38\n2 BTN_2 DOWN/NEXT -> IO39\n3 BTN_3 OK/ENTER -> IO40\n4 BTN_4 BACK/CANCEL -> IO47\n5 GND"
+	(text "Carrier J4 / keypad KP_J1 wire / XHP-5 pin (1:1):\n1 BTN_1 UP/PREV  -> IO38\n2 BTN_2 DOWN/NEXT -> IO39\n3 BTN_3 OK/ENTER -> IO40\n4 BTN_4 BACK/CANCEL -> IO47\n5 GND"
 		(exclude_from_sim no)
 		(at 20.32 88.9 0)
 		(effects
@@ -1149,7 +1149,7 @@
 				)
 			)
 		)
-		(property "Value" "M3"
+		(property "Value" "M2.5"
 			(at 50.8 144.145 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1159,7 +1159,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
 			(at 50.8 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -1181,7 +1181,7 @@
 				)
 			)
 		)
-		(property "Description" "Mounting Hole without connection"
+		(property "Description" "M2.5 mounting hole, NPTH 2.7 mm, outside the keycap outline"
 			(at 50.8 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -1376,7 +1376,7 @@
 				)
 			)
 		)
-		(property "Value" "M3"
+		(property "Value" "M2.5"
 			(at 30.48 144.145 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1386,7 +1386,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
 			(at 30.48 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -1408,7 +1408,7 @@
 				)
 			)
 		)
-		(property "Description" "Mounting Hole without connection"
+		(property "Description" "M2.5 mounting hole, NPTH 2.7 mm, outside the keycap outline"
 			(at 30.48 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -1449,7 +1449,7 @@
 				)
 			)
 		)
-		(property "Value" "M3"
+		(property "Value" "M2.5"
 			(at 91.44 144.145 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1459,7 +1459,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
 			(at 91.44 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -1481,7 +1481,7 @@
 				)
 			)
 		)
-		(property "Description" "Mounting Hole without connection"
+		(property "Description" "M2.5 mounting hole, NPTH 2.7 mm, outside the keycap outline"
 			(at 91.44 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -1496,6 +1496,152 @@
 			(project "Fleet_Keypad_SubPCB"
 				(path "/375e4953-6591-4d0c-8411-7028e450d92a"
 					(reference "KP_H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 111.76 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e4f8e91c-e1c2-4121-804c-6cda9a295690")
+		(property "Reference" "KP_TIE1"
+			(at 111.76 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CABLE_TIE"
+			(at 111.76 144.145 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fleet_Keypad:CableTie_Hole_NPTH_3.0mm"
+			(at 111.76 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "NPTH 3.0 mm cable-tie hole: strain relief for the KP_J1 wire bundle (2.5 mm tie on the PCB rear)"
+			(at 111.76 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "Fleet_Keypad_SubPCB"
+				(path "/375e4953-6591-4d0c-8411-7028e450d92a"
+					(reference "KP_TIE1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 132.08 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "12f561f5-5604-4c95-9658-95d72ef236fb")
+		(property "Reference" "KP_TIE2"
+			(at 132.08 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CABLE_TIE"
+			(at 132.08 144.145 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fleet_Keypad:CableTie_Hole_NPTH_3.0mm"
+			(at 132.08 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "NPTH 3.0 mm cable-tie hole: strain relief for the KP_J1 wire bundle (2.5 mm tie on the PCB rear)"
+			(at 132.08 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "Fleet_Keypad_SubPCB"
+				(path "/375e4953-6591-4d0c-8411-7028e450d92a"
+					(reference "KP_TIE2")
 					(unit 1)
 				)
 			)
@@ -1523,7 +1669,7 @@
 				)
 			)
 		)
-		(property "Value" "KEYPAD_JST_XH_5P"
+		(property "Value" "KEYPAD_WIRE_5P"
 			(at 40.64 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1533,7 +1679,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
+		(property "Footprint" "Connector_Wire:SolderWire-0.15sqmm_1x05_P4mm_D0.5mm_OD1.5mm"
 			(at 40.64 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -1555,7 +1701,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "5 soldered wires (AWG26, 0.15 mm2, insulation OD <= 1.5 mm) replacing the onboard JST header. Far end: JST XHP-5 housing + SXH-001T-P0.6 contacts, plugs into main-board J4 (B5B-XH-A). Pin n = XHP pin n = J4 pin n. Wires tied to the board through KP_TIE1/KP_TIE2."
 			(at 40.64 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -1566,7 +1712,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "JST"
+		(property "Manufacturer" "JST (cable end)"
 			(at 40.64 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -1577,7 +1723,7 @@
 				)
 			)
 		)
-		(property "MPN" "B5B-XH-A"
+		(property "MPN" "Cable: XHP-5 + 5x SXH-001T-P0.6, AWG26; board end soldered"
 			(at 40.64 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -1676,7 +1822,7 @@
 				)
 			)
 		)
-		(property "Note" "PCB-mount 2-pin MX switch, 1u XDA keycap"
+		(property "Note" "PCB-mount 2-pin MX switch, 1u DSA keycap"
 			(at 223.52 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -1777,7 +1923,7 @@
 				)
 			)
 		)
-		(property "Note" "PCB-mount 2-pin MX switch, 1u XDA keycap"
+		(property "Note" "PCB-mount 2-pin MX switch, 1u DSA keycap"
 			(at 142.24 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -1878,7 +2024,7 @@
 				)
 			)
 		)
-		(property "Note" "PCB-mount 2-pin MX switch, 1u XDA keycap"
+		(property "Note" "PCB-mount 2-pin MX switch, 1u DSA keycap"
 			(at 142.24 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -1936,7 +2082,7 @@
 				)
 			)
 		)
-		(property "Value" "M3"
+		(property "Value" "M2.5"
 			(at 71.12 144.145 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1946,7 +2092,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
 			(at 71.12 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -1968,7 +2114,7 @@
 				)
 			)
 		)
-		(property "Description" "Mounting Hole without connection"
+		(property "Description" "M2.5 mounting hole, NPTH 2.7 mm, outside the keycap outline"
 			(at 71.12 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -2206,7 +2352,7 @@
 				)
 			)
 		)
-		(property "Note" "PCB-mount 2-pin MX switch, 1u XDA keycap"
+		(property "Note" "PCB-mount 2-pin MX switch, 1u DSA keycap"
 			(at 223.52 91.44 0)
 			(hide yes)
 			(show_name no)

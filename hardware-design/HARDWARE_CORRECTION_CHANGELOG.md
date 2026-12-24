@@ -304,3 +304,21 @@ Starting point: `main` @ 0d9c2c2, working tree clean apart from `.history`. Back
 
 Unchanged: LilyGO charger (CN3165) and protector (SGM41101) — on the module; IGN/STARTER sensing; MC34063A boost; L3; K1; J11; LilyGO pinout; board outline.
 Pending (bench): LilyGO ship-mode activation; C1 inrush through U7 at J8 ON; total load vs U7 trip; J9 polarity at the LilyGO pads; SGM41101 thresholds (datasheet not checked).
+
+
+# Revision 9 — 2026-12-25 (Fleet Keypad sub-PCB Rev 1.2 → 1.3, prototype release candidate)
+
+Starting point: `main` @ 714eae5. Backup of the keypad files: `drafts/backup-before-keypad-rc-20261225/`. Scope: `Keypad_SubPCB/` only — **no main-board file changed**. Full description: `Keypad_SubPCB/KEYPAD_README.md`.
+
+| File | Change |
+|---|---|
+| `Keypad_SubPCB/Fleet_Keypad_SubPCB.kicad_sch` | KP_J1: B5B-XH-A header → `Connector_Wire:SolderWire-0.15sqmm_1x05_P4mm_D0.5mm_OD1.5mm` (Value KEYPAD_WIRE_5P; cable = XHP-5 + 5 × SXH-001T-P0.6, AWG26). KP_H1–H4: M3 → M2.5 (`MountingHole:MountingHole_2.7mm_M2.5`). New KP_TIE1/KP_TIE2 (cable-tie NPTH, no net, excluded from BOM). Switch note XDA → DSA keycap. Notes and title block → rev 1.3, 2026-12-25. Nets and pin assignment unchanged |
+| `Keypad_SubPCB/Fleet_Keypad_SubPCB.kicad_pcb` | Outline 67 × 58 → 38 × 49.5 mm. Switches re-placed at 19.05 mm pitch around (39, 44.75). M2.5 holes at (23.25/54.75, 23.0/66.5). Tie holes at (29.6, 66.5), (48.4, 66.5). KP_J1 wire pads at y 62.75. All 4 signal nets rerouted at 0.5 mm (UP/DOWN on B.Cu, OK/BACK on F.Cu), via removed; GND pours on both layers re-outlined and refilled. Silkscreen rev 1.3 + wire legends. 3D: placeholder XDA WRL → repository Outemu MX STEP + DSA 1u STEP. Footprint fields synchronised with the schematic |
+| `Keypad_SubPCB/Fleet_Keypad.pretty/CableTie_Hole_NPTH_3.0mm.kicad_mod`, `Keypad_SubPCB/fp-lib-table` (new) | Project footprint library `Fleet_Keypad` with the cable-tie hole |
+| `Keypad_SubPCB/KEYPAD_README.md` (new) | Wiring/pinout, cable spec, assembly and strain relief, dimensions, M2.5 hole data, 3D models and heights, validation, limitations |
+| `Keypad_SubPCB/ERC_Report_Keypad_Rev1.3_2026-12-25.rpt`, `Keypad_SubPCB/DRC_Report_Keypad_Rev1.3_2026-12-25.rpt` (new) | ERC 0; DRC 0 violations / 0 unconnected / 0 parity (Rev 1.2: 9 parity field warnings) |
+| `Keypad_SubPCB/renders/keypad_rev1.3_*.png` (new) | iso / top / bottom / side renders |
+| `3D/Keycaps DSA/` (existing, previously untracked) | Referenced by the keypad board; must be added to git with this revision |
+
+Electrical interface: KP_J1 pad n = XHP-5 pin n = carrier J4 pin n (1 BTN_1_UP, 2 BTN_2_DOWN, 3 BTN_3_OK, 4 BTN_4_BACK, 5 GND) — identical to Rev 1.2.
+Pending: enclosure fit (no enclosure model), cable length/exit direction, physical switch/keycap check. Carrier schematic notes still say "KP_J1 JST XH 5P" (text only, main board intentionally not edited).
