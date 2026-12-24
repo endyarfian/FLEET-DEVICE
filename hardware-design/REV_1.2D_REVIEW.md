@@ -94,12 +94,38 @@ None of these has been tested on hardware yet.
 
 ## 8. Validation (actual runs, KiCad 10.0.8, files of 2026-12-24)
 - **ERC** (`ERC_Report_Rev1.2D_2026-12-24_FinalCorrections.rpt`, `--severity-all --severity-exclusions`): **0 errors; 1 warning, which is the excluded U3 pin 2 / #FLG202 marker** (§5). KiCad's summary line counts it as "Errors 0, Warnings 1".
-- **DRC** (`DRC_Report_Rev1.2D_2026-12-24_FinalCorrections.rpt`, `--schematic-parity --severity-all`): **5 findings, 0 unconnected pads, 0 schematic-parity issues.** None of them comes from the 2026-12-24 corrections; they were present before (baseline run on the same board):
-  1. **Error — courtyards overlap J6 / J3.** Both JST-XH connectors are on the **bottom side**; courtyards overlap by ≈ 0.94 mm in X along J3 pins 1–3 (y ≈ 48.6–55.4 mm). This placement was committed in f257227 ("replace conn. position"). **REQUIRES DESIGN DECISION:** move J3 or J6 (this changes routing), or confirm with the real housings and mating plugs that they fit.
-  2. Warning ×3 — B.Silkscreen outlines of J3 and J6 overlap (same cause).
-  3. Warning — footprint library `logo` is not in the project library table (logo footprint G***, a board-only graphic). Not a manufacturing issue. Register the library or ignore.
+- **DRC — current** (`DRC_Report_Rev1.2D_2026-12-24_J3J6-Clearance.rpt`, `--schematic-parity --severity-all`, after the J3/J6 fix in §8a): **0 errors, 0 unconnected pads, 0 footprint/schematic-parity errors, 1 warning**:
+  - `lib_footprint_issues`: the `logo` footprint library is not in the project library table (logo footprint G***, a board-only graphic). Not a manufacturing issue. Register the library or ignore it.
+- DRC before the J3/J6 fix (`DRC_Report_Rev1.2D_2026-12-24_FinalCorrections.rpt`) had 5 findings: the J6/J3 courtyard overlap error, 3 J3/J6 B.Silkscreen overlaps, and the `logo` warning. The first four are resolved (§8a).
 - Netlist connectivity is identical to the previous netlist: 66 nets, same nodes. Only field text changed.
 - 3D: L3 model path resolves; L3 body inside its courtyard.
+
+## 8a. J3 / J6 connector clearance — FIXED 2026-12-24 (physical verification still required)
+- **Problem:** the bottom-side JST-XH headers J6 (R503, B6B-XH-A) and J3 (TFT, B9B-XH-A) had overlapping courtyards (≈ 0.94 mm, along J3 pins 1–3). The J6 pin-6 end wall sat ≈ 0.1 mm from J3's long side.
+- **Fix:** J6 moved **−1.75 mm in X**: (146.5, 52.5) → **(144.75, 52.5)**, 0°, bottom side. **J3 unchanged** at (165.0, 55.0), 90°, bottom side. Footprints, MPNs, orientation, pinout and nets are unchanged.
+- **Why only 1.75 mm:** the move left is bounded by two existing constraints:
+  - the `NO_COMPONENTS_UNDER_LILYGO` keepout (x ≤ 141.692 mm). J6's courtyard is now 0.063 mm inside the allowed side.
+  - the H8 M2.5 standoff screw head on the bottom side. The J6 body is 3.26 mm from the H8 centre, i.e. ≈ 0.76 mm from a Ø5.0 pan head.
+
+  J3 cannot move: the board edge is 2.6 mm from its body, with a VCC_3V3 track beside it.
+- **Result (measured on the board):**
+  - J6 ↔ J3 courtyard gap: **0.81 mm** (was −0.94 mm overlap).
+  - Header body gap: ≈ **1.81 mm** between the J6 pin-6 end wall and J3's long side (was ≈ 0.1 mm).
+  - J6 courtyard to the LilyGO keepout: 0.063 mm.
+  - DRC: no courtyard or silkscreen findings.
+- **Routing changed (minimal, all 45°, widths kept):**
+  - VBAT_PROT (B.Cu, 1.0 mm): the vertical run moved from x = 143.8 to **x = 142.7** between y = 47.0 and 56.3, to clear the J6 pin-1 pad. It runs outside the H8 copper keepout (≥ 0.2 mm).
+  - VCC_3V3 (F.Cu): pin-1 drop (0.8 mm), pin-1 ↔ pin-6 link at y = 54.3 (0.6 mm), and pin-6 → J3.1 feed (0.6 mm) re-terminated on the new pads.
+  - FP_TXD_IO11 (B.Cu), FP_RXD_IO12 (B.Cu), FP_WAKE_IO44 (F.Cu): last segments re-terminated (0.35 mm).
+  - Zones refilled.
+  - No other part or net was touched.
+- **Silkscreen:** the J6 pin labels ("1 3V3" … "6 3V3"), "J6 FP R503" (B.Silkscreen) and "R503 FP (XH 6P)" (F.Silkscreen) moved −1.75 mm with the connector. J3 labels unchanged. No silkscreen DRC findings.
+- **Cable-housing access (assessment, not proven):** JST XH: header 7.0 mm high; mated height 9.8 mm; the XHP housing sits inside the header shroud, so ≈ 2.8 mm of housing stands above the header for gripping.
+  - **J6** can be gripped on both long sides, which are free on the bottom side, and removed without touching J3.
+  - **J3** can be gripped along its inner long side at pins 4–9 (y ≈ 32.6–49.1, no bottom-side neighbour) and at its two short ends. Only the pin 1–3 stretch of that side faces J6, 1.8 mm away. The outer side is 2.6 mm from the board edge.
+  - The ≈ 1.8 mm gap between J6's end and J3 is enough for a fingernail or tweezer tip, not for fingers.
+  - **PENDING physical verification:** fit both mating housings (XHP-6, XHP-9) on an assembled board and unplug each with the other in place. Check the enclosure clearance below the bottom side (no enclosure model exists), cable bend radius and the H8 screw head.
+- Render: `renders/J3_J6_bottom_3d_Rev1.2D.png`.
 
 ## 9. Superseded statements (history)
 - **L3 history:**

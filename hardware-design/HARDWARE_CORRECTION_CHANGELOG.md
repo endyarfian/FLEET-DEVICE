@@ -253,3 +253,34 @@ Starting point: `main` @ f257227 **plus the user's uncommitted board edits prese
 - J6/J3 courtyard overlap — design decision.
 - Prototype tests: boost ≈ 12 V, K1 pull-in at 3.0 V, hold without release, temperature; bypass function; enclosure fit.
 - BT2 holder drawing.
+
+---
+
+# Revision 7 — 2026-12-24 (fix(pcb): resolve J3 J6 connector clearance)
+
+Starting point: `main` @ 080c6e8, working tree clean apart from `.history`.
+
+| Item | Before | After |
+|---|---|---|
+| J6 (R503, B6B-XH-A, bottom) | (146.5, 52.5), 0° | **(144.75, 52.5), 0°** |
+| J3 (TFT, B9B-XH-A, bottom) | (165.0, 55.0), 90° | unchanged |
+| J6 ↔ J3 courtyard | −0.94 mm (overlap) | **+0.81 mm** |
+| J6 ↔ J3 header body gap | ≈ 0.1 mm | ≈ 1.81 mm |
+| DRC | 1 error, 4 warnings | **0 errors, 1 warning (`logo` library)**, 0 unconnected, parity clean |
+
+- **Limits of the move:** the J6 courtyard must stay outside the `NO_COMPONENTS_UNDER_LILYGO` keepout (0.063 mm margin) and the J6 body must clear the H8 M2.5 screw head (≈ 0.76 mm to a Ø5.0 head). J3 is bounded by the board edge.
+- **Routing (minimal, 45°, widths unchanged):**
+  - VBAT_PROT B.Cu 1.0 mm: the vertical run moved x 143.8 → 142.7 (y 47.0–56.3), clear of the H8 copper keepout.
+  - VCC_3V3 F.Cu: J6.1 drop, J6.1–J6.6 link and the J6.6 → J3.1 feed re-terminated.
+  - FP_TXD_IO11 / FP_RXD_IO12 (B.Cu) and FP_WAKE_IO44 (F.Cu) end segments re-terminated.
+  - Zones refilled.
+- **Silkscreen:** the J6 pin labels and "J6 FP R503" (B.Silk) and "R503 FP (XH 6P)" (F.Silk) moved with the connector.
+- **Unchanged:** nets, pinouts, footprints and MPNs of J3/J6; schematic; every other part; stackup; outline.
+- **Files:**
+  - `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb`
+  - `DRC_Report_Rev1.2D_2026-12-24_J3J6-Clearance.rpt` (new)
+  - `renders/J3_J6_bottom_3d_Rev1.2D.png` (new)
+  - `REV_1.2D_REVIEW.md` (§8, new §8a)
+  - `FabRules_Audit.md`
+  - this changelog
+- **Pending:** physical plug/unplug test of the XHP-6 and XHP-9 housings with the other connector mated; enclosure clearance below the bottom side; H8 screw-head clearance with the real screw.

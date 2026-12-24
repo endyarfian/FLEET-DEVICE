@@ -2,12 +2,8 @@
 
 > **Current state (2026-12-24):**
 > - **No copper, pad, via or zone was changed** by the 2026-12-24 corrections (L3 fields, TP203 silkscreen "START" → "BYPASS", J10/J11 descriptions).
-> - DRC `DRC_Report_Rev1.2D_2026-12-24_FinalCorrections.rpt`: 0 unconnected, schematic parity clean, **5 findings that predate these corrections**:
->   - courtyard overlap of the bottom-side connectors J6/J3 (error, ≈ 0.94 mm, placement from commit f257227);
->   - 3 J3/J6 B.Silkscreen overlaps;
->   - the `logo` footprint library is not registered.
->
->   The J3/J6 overlap **requires a design decision** before fabrication (see `REV_1.2D_REVIEW.md` §8).
+> - **J3/J6 clearance fixed (2026-12-24):** J6 moved −1.75 mm in X, and VBAT_PROT/VCC_3V3/FP_* tracks re-terminated (see `REV_1.2D_REVIEW.md` §8a).
+> - DRC `DRC_Report_Rev1.2D_2026-12-24_J3J6-Clearance.rpt`: **0 errors, 0 unconnected, parity clean, 1 warning** (`logo` library not registered).
 > - Starter-path copper re-measured: the narrowest STARTER_COM neck is ≈ 3.1 mm per layer (J10.3 → K1.4), not ≈ 5 mm (table below updated).
 > - L3 = `Inductor_SMD:L_Wuerth_HCI-1040`; the FXL1040 / Sumida sections below are history.
 
