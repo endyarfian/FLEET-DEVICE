@@ -1,8 +1,21 @@
 # MC34063A Boost Converter Validation — FLEET DEVICE Rev 1.2D (revision 2)
 
-Date: 2026-12-22 (revision 2 supersedes revision 1 of the same day). Scope: validation of the existing converter. **No topology or component value was changed.** Revision 2 was committed in ad06add (branch `main`); §10 was updated on 2026-12-22 for the L3 footprint change to `Inductor_SMD:L_Changjiang_FXL1040` (analysis unchanged).
+Date: 2026-12-22 (revision 2 supersedes revision 1 of the same day). Scope: validation of the existing converter. **No topology or component value was changed.** Revision 2 was committed in ad06add (branch `main`). The L3 status and §10 were updated on 2026-12-24 (the analysis itself is unchanged).
 
 **Classification: CONDITIONAL PASS.** Calculations and a behavioural model show adequate margin in every analysed corner, but **no hardware measurement exists**. The result stays CONDITIONAL PASS until start-up current, C6 ripple/temperature, relay pull-in margin and thermal behaviour are measured (§8). **Not production-ready.**
+
+### Current L3 status (2026-12-24) — read this first
+- **Current L3:** 100 µH nominal, 1040 package, on the WE-HCI 1040 compatible footprint `Inductor_SMD:L_Wuerth_HCI-1040`. **Manufacturer and MPN: pending confirmation.** No datasheet is on file for the fitted part.
+- The L3 numbers below are **historical reference values** from the Sumida CDRH104RNP-101NC datasheet, the part assumed when this analysis was written: DCR 304 mΩ, Isat 1.33 A, the L(I) curve, the ΔT40 current. They show that a typical shielded 100 µH 10 × 10 mm inductor is adequate. **They are not verified for the fitted part.**
+- Nothing in the converter was changed: topology, Rsc 4 × 1 Ω = 0.25 Ω, R5 56 Ω, C3/C6 220 µF/25 V, C4/C7 100 nF, output target ≈ 12.6 V.
+- **Functional acceptance (practical criteria for prototype bring-up):**
+  1. VBOOST_12V6 reaches ≈ 12 V (12.61 V design; window 11.99–13.2 V at TP206).
+  2. K1 Omron G2R-1-12VDC pulls in consistently at the lowest battery voltage (3.0 V).
+  3. K1 stays energised without unintended release.
+  4. No abnormal heating of L3, U3, D8 or C6.
+
+  These criteria map to tests T1–T7 in §8. **None has been tested on hardware yet.**
+- If the purchased L3's datasheet becomes available, check two values against the analysis: saturation current (start-up peak ≤ ≈ 1.45 A [MODEL], ≤ 1.5 A ISW abs max) and DCR. A part with a much lower Isat or a much higher DCR than the Sumida reference would need the T2/T7 measurements before acceptance.
 
 ### Evidence classes used in this document
 | Tag | Meaning |
@@ -37,7 +50,7 @@ VBOOST_12V6 ─┬─ C6 220µ/25V, C7 100n ─ GND
 | Ref | Part (schematic) | Values used | Source |
 |---|---|---|---|
 | U3 | onsemi MC34063ADR2G (SOIC-8) | [DS] VIpk(sense) 250 / 300 / 350 mV **at TA = 25 °C, Ichg = Idischg** (no temperature or response-time limit given); Ichg 24–42 µA; Idischg 140–260 µA; ratio 5.2–7.5; Vth 1.21–1.29 V (full range); VCE(sat) 0.7 V max at ISW 1 A, forced β ≈ 20; hFE ≥ 50 at 1 A; **ISW 1.5 A abs max**; IC(driver) 100 mA abs max; ICC ≤ 4 mA; VCC ≥ 3.0 V; RθJA 160 °C/W (SOIC); **TA 0…+70 °C**; design table: CT = 4·10⁻⁵·ton, Ipk = 2·Iout·(ton/toff + 1) | onsemi MC34063A/D |
-| L3 | **Sumida CDRH104RNP-101NC** | [DS] 100 µH ±30 %; DCR 304 mΩ max (225 typ); Isat 1.33 A (L −35 %, Ta 20 °C); ΔT40 current 1.42 A; −40…+100 °C incl. self-heating. [DS-typ] L(I) and ΔT(I) curves (graph 18) | Sumida CDRH104R datasheet (rev. 6-Jan-17; land pattern identical in the 2024-03 issue) |
+| L3 | **Current part: 100 µH 1040-package, maker/MPN pending.** Values in this row are the **historical Sumida CDRH104RNP-101NC reference** used by the model | [DS] 100 µH ±30 %; DCR 304 mΩ max (225 typ); Isat 1.33 A (L −35 %, Ta 20 °C); ΔT40 current 1.42 A; −40…+100 °C incl. self-heating. [DS-typ] L(I) and ΔT(I) curves (graph 18) | Sumida CDRH104R datasheet (rev. 6-Jan-17; land pattern identical in the 2024-03 issue) |
 | R4, R21–R23 | 1 Ω 1 % 1206 (UNI-ROYAL 1206W4F100KT5E) | Rsc 0.2475–0.2525 Ω; 0.25 W each | schematic |
 | R5 / R6 / R7 / R20 / C5 | 56 Ω / 10 k / 1 k / 100 Ω (1 %) / 470 pF C0G | as schematic | schematic |
 | D8 | MDD SS14 | [DS] 40 V; 1 A avg; IFSM 25 A; VF 0.55 V max at 1 A; IR 0.3 mA (25 °C) / 10 mA (100 °C) at 40 V | MDD datasheet (via LCSC) |
@@ -237,17 +250,23 @@ Corner definitions:
 
 ![MC34063A boost behavioural model](plots/MC34063A_boost_validation_sim.png)
 
-## 10. Documentation synchronisation (finding 5) — current state (updated 2026-12-22)
-- L3 in the schematic and on the PCB is **Sumida CDRH104RNP-101NC, 100 µH ±30 %** (Manufacturer, MPN, Datasheet, Description). The fitted part and all values used in this report are unchanged.
-- Current footprint: **`Inductor_SMD:L_Changjiang_FXL1040`** (KiCad stock library). It is used only as a geometrically compatible land pattern; the user verified that it fits the Sumida terminals, and the check in `REV_1.2D_REVIEW.md` confirms it: the CDRH104R electrodes (3.70–5.35 mm from centre, 3.1 mm wide) lie fully on the 4.1 × 4.1 mm FXL1040 pads (2.70–6.80 mm from centre).
-  - Previous footprint `Fleet_Device:L_Sumida_CDRH104R` (Sumida land pattern, 3.2 × 1.6 mm pads) is superseded; the file stays in the project library, unused.
-  - The FXL1040 pads are about 3× the Sumida land area: use a reduced paste aperture and check for part float/skew at the first assembly.
-  - The real 45°-mounted CDRH104R body (13.5 mm diagonal) extends ~1.5 mm beyond the FXL1040 courtyard; real-body clearance to neighbours: C3 0.33 mm, C5 0.91 mm, D8 1.97 mm.
-  - 3D model: the dimensioned WRL placeholder `L_Sumida_CDRH104R.wrl` (rotated to the new orientation); not a vendor model.
-- L3 at (52.25, 65.95), rotation 270°; pad 1 = Net-(U3-Ipk), pad 2 = Net-(D8-A). Only the L3 pad terminations of these two nets were re-routed (45° segments). D8 was moved +0.25 mm in Y (56, 74.75) for courtyard clearance; its two track ends followed. No other net was touched; netlist connectivity identical (66 nets).
-- KiCad 10.0.8 DRC (schematic parity, all severities): **0 violations, 0 unconnected, 0 parity issues** (`DRC_Report_Rev1.2D_2026-12-22_L3-FXL1040.rpt`).
-- ERC: **0 errors, 0 warnings, 1 excluded** (U3 pin 2 / #FLG202, documented exclusion in `Fleet_Device_Carrier_SMD_2Layer.kicad_pro`) (`ERC_Report_Rev1.2D_2026-12-22_L3-FXL1040.rpt`).
-- Earlier reports `*_L3-CDRH104R.rpt` are kept as history of the previous footprint.
+## 10. Documentation synchronisation — current state (updated 2026-12-24)
+- **L3 in the schematic and on the PCB:**
+  - Value 100uH.
+  - Footprint `Inductor_SMD:L_Wuerth_HCI-1040`: two 3.5 × 4.0 mm pads at ±4.0 mm, centre (52.25, 65.95), 270°.
+  - Manufacturer / MPN = "Pending confirmation".
+  - 3D model: stock `L_Wuerth_HCI-1040.step`.
+- Pad 1 = Net-(U3-Ipk), pad 2 = Net-(D8-A); netlist connectivity unchanged (66 nets).
+- **No Würth part number is assigned.** Würth's WE-HCI design kit 744355 lists 1040-size values only up to 5.6 µH, so a 100 µH WE-HCI 1040 could not be confirmed. Compare the purchased part's land pattern with the HCI-1040 pads before ordering.
+- L3 history:
+  1. CDRH127 placeholder.
+  2. Sumida CDRH104RNP-101NC on `Fleet_Device:L_Sumida_CDRH104R`, then on `L_Changjiang_FXL1040` (commit 00a3d05), then on `L_Wuerth_HCI-1040`.
+  3. Current 100 µH 1040-package part, maker pending.
+
+  The earlier `*_L3-CDRH104R.rpt`, `*_L3-FXL1040.rpt` and `*_L3-HCI1040.rpt` reports are kept as history.
+- **Current validation:**
+  - ERC: 0 errors; 1 warning, which is the excluded U3 pin 2 / #FLG202 marker, `ERC_Report_Rev1.2D_2026-12-24_FinalCorrections.rpt`.
+  - DRC: 0 unconnected and parity clean, `DRC_Report_Rev1.2D_2026-12-24_FinalCorrections.rpt`. Its 5 findings concern the J3/J6 connectors and the logo library, not the converter.
 
 ## 11. Conclusion
 **CONDITIONAL PASS.** By datasheet limits and calculation, the converter supplies the G2R-1-12VDC coil across 3.0–4.2 V with positive margins. The remaining limitations are:

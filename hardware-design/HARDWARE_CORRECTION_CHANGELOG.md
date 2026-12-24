@@ -213,3 +213,43 @@ Notes: The Würth WE-HCI 1040 size tops out at a few µH (design kit 744355: max
 - New `Fleet_Device.3dshapes/Relay_Omron_G2R-1.step` (FreeCAD source `Relay_Omron_G2R-1.FCStd`): detailed Omron G2R-1 12 VDC model, black case with OMRON / G2R-1 / 12VDC / ratings print, terminal diagram on top, blade pins on the pad centres.
 - `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb` K1 and `Fleet_Device.pretty/Relay_SPDT_Omron_G2R-1.kicad_mod`: 3D model → the new STEP (was the placeholder WRL). No footprint, pad, copper or schematic change.
 - DRC 0 violations / 0 unconnected / parity clean (`DRC_Report_Rev1.2D_2026-12-23_K1-G2R1-3D.rpt`). Render: `renders/relay_g2r1_board_iso.png`.
+
+---
+
+# Revision 6 — 2026-12-24 (final Rev 1.2D corrections: L3 documentation, TP203 label, starter-path review)
+
+Starting point: `main` @ f257227 **plus the user's uncommitted board edits present at 23:28**: a second logo footprint (`logo:logo_ruby_5x5`); the existing logo moved (145 → 152, 115.5); five GND stitching vias removed near (157–167, 112–117) (GND vias 325 → 320). Track geometry is unchanged: per-net track lengths are identical, and the file diff there is only item reordering. These edits are kept as found; they are not part of this revision's work. Backup of every file edited here: `drafts/backup-before-final-corrections-20261224/`.
+
+## Files modified
+
+| File | Exact change | Reason |
+|---|---|---|
+| `power.kicad_sch` | L3: Manufacturer "PENDING VERIFICATION" → "Pending confirmation"; MPN → "Pending confirmation"; Description → "100 uH nominal, 1040 package, WE-HCI 1040 compatible footprint (Inductor_SMD:L_Wuerth_HCI-1040), maker/MPN pending". J10 Description "Generic screw terminal, 01x02" → JST VH 4-pin header with pin functions | Task 1 wording; wrong connector description |
+| `sense_relay.kicad_sch` | TP203 Value `DIAG_START` → `DIAG_BYPASS`; J11 Description "Generic screw terminal, 01x04" → JST VH 2-pin, latching bypass in parallel with K1 COM–NO | Task 2; wrong connector description |
+| `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb` | Same field changes mirrored on L3, J10, J11, TP203; F.Silkscreen text at (117.96, 86.85) `START` → `BYPASS`. **No copper, pad, via, zone, footprint position or 3D model changed.** | Tasks 1–2; schematic/PCB parity |
+| `Fleet_Device_Carrier_SMD_2Layer.net` | Re-exported (field text only; 66 nets, connectivity identical) | Sync |
+| `CONTACT_PAD_PINOUT.md` | TP203 label BYPASS in all tables, notes and procedure; bypass check procedure; branch/report references | Task 2 |
+| `REV_1.2D_REVIEW.md` | Rewritten as document revision 6: current L3 state, functional boost acceptance, starter-path trace and copper review (§3), DRC findings, history | Tasks 1–3 |
+| `MC34063A_BOOST_VALIDATION.md` | "Current L3 status" block; Sumida values labelled as the historical reference; functional acceptance criteria; §10 rewritten. Analysis and CONDITIONAL PASS unchanged | Task 1 |
+| `3D_model_alignment_audit.md` | Current-L3 header; L3 rows → HCI-1040 STEP; malformed K1 row in the verification table and the stale K1 WRL row corrected | Task 1 / sync |
+| `FabRules_Audit.md` | Current-state block; starter row re-measured (≈ 3.1 mm STARTER_COM neck, ≈ 9.0 A/layer estimate, K1 5 A DC inductive as the governing limit) | Task 3 |
+| `renders/contact_pads_pcb_2d.png`, `renders/contact_pads_pcb_2d_refs.png`, `renders/contact_pads_3d_closeup.png`, `renders/contact_pads_3d_top.png` | Regenerated from the current board (show BYPASS) | Task 2 |
+| `renders/starter_path_FCu_Rev1.2D.png` (new) | F.Cu/F.Mask plot of the starter zones | Task 3 |
+| `DRC_Report_Rev1.2D_2026-12-24_FinalCorrections.rpt`, `ERC_Report_Rev1.2D_2026-12-24_FinalCorrections.rpt` (new) | Fresh reports | Validation |
+
+## Validation (KiCad 10.0.8 CLI, actual runs)
+- ERC: 0 errors; 1 warning = the excluded U3 pin 2 / #FLG202 marker.
+- DRC (`--schematic-parity --severity-all`): 0 unconnected, 0 parity/footprint errors, **5 findings, identical to the baseline run before any edit**:
+  - courtyard overlap J6/J3 (error; bottom-side connectors, ≈ 0.94 mm; placement from f257227);
+  - 3 J3/J6 bottom-silk overlaps;
+  - `logo` library not in the project table.
+
+  **The J6/J3 overlap needs a design decision before fabrication.**
+- Netlist: 66 nets, identical nodes. STARTER_COM = J10.3/J11.2/K1.4; STARTER_NO = J10.4/J11.1/K1.3/F2.1; BYPASS_SENSE includes TP203.
+
+## Items still pending
+- L3 maker/MPN and datasheet; compare its land pattern with the HCI-1040 pads.
+- OEM starter relay coil current (steady and inrush) at the system voltage, its L/R and suppression; bypass-switch DC rating; harness gauge and VH terminal part number.
+- J6/J3 courtyard overlap — design decision.
+- Prototype tests: boost ≈ 12 V, K1 pull-in at 3.0 V, hold without release, temperature; bypass function; enclosure fit.
+- BT2 holder drawing.

@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "D:\\DIY PROJECT\\A.T.O.M\\FLEET-DEVICE\\hardware-design\\Fleet_Device_Carrier_SMD_2Layer.kicad_sch")
-		(date "2026-12-23T22:44:18")
+		(source "D:\\DIY PROJECT\\FLEET-DEVICE\\hardware-design\\Fleet_Device_Carrier_SMD_2Layer.kicad_sch")
+		(date "2026-12-24T23:58:04")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -3610,7 +3610,7 @@
 			(ref "J10")
 			(value "VEH_IO_VH4")
 			(footprint "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical")
-			(description "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(description "JST VH 4-pin vertical header, 3.96 mm pitch (B4P-VH): 1 IGN_IN, 2 GND_VEH, 3 STARTER_COM (start feed), 4 STARTER_NO (to OEM starter relay coil)")
 			(fields
 				(field
 					(name "Manufacturer") "JST")
@@ -3624,7 +3624,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+					(name "Description") "JST VH 4-pin vertical header, 3.96 mm pitch (B4P-VH): 1 IGN_IN, 2 GND_VEH, 3 STARTER_COM (start feed), 4 STARTER_NO (to OEM starter relay coil)")
 			)
 			(libsource
 				(lib "Connector_Generic")
@@ -3688,12 +3688,12 @@
 			(ref "L3")
 			(value "100uH")
 			(footprint "Inductor_SMD:L_Wuerth_HCI-1040")
-			(description "L3 boost inductor 100 uH, 1040 package (10 x 10 x 4 mm), fitted on land pattern Inductor_SMD:L_Wuerth_HCI-1040 (user-specified). Exact maker/MPN PENDING. Requirements from MC34063A_BOOST_VALIDATION.md: L 100 uH (+-30 % acceptable), Isat >= 1.5 A (start-up peak model 1.45 A), Irms >= 0.4 A, DCR <= 0.30 Ohm, magnetically shielded. Note: the Wuerth WE-HCI 1040 series itself has no 100 uH value.")
+			(description "L3 boost inductor, 100 uH nominal, 1040 package (approx. 10 x 10 x 4 mm) on a WE-HCI 1040 compatible footprint (Inductor_SMD:L_Wuerth_HCI-1040). Manufacturer and MPN pending confirmation: compare the purchased part's recommended land pattern with the HCI-1040 pads before ordering. Functional acceptance: MC34063A_BOOST_VALIDATION.md.")
 			(fields
 				(field
-					(name "Manufacturer") "PENDING VERIFICATION")
+					(name "Manufacturer") "Pending confirmation")
 				(field
-					(name "MPN") "PENDING VERIFICATION - 100 uH shielded SMD power inductor, 1040 package (10 x 10 x 4 mm), Wuerth HCI-1040 land pattern")
+					(name "MPN") "Pending confirmation")
 				(field
 					(name "LCSC")
 				)
@@ -3703,7 +3703,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "L3 boost inductor 100 uH, 1040 package (10 x 10 x 4 mm), fitted on land pattern Inductor_SMD:L_Wuerth_HCI-1040 (user-specified). Exact maker/MPN PENDING. Requirements from MC34063A_BOOST_VALIDATION.md: L 100 uH (+-30 % acceptable), Isat >= 1.5 A (start-up peak model 1.45 A), Irms >= 0.4 A, DCR <= 0.30 Ohm, magnetically shielded. Note: the Wuerth WE-HCI 1040 series itself has no 100 uH value.")
+					(name "Description") "L3 boost inductor, 100 uH nominal, 1040 package (approx. 10 x 10 x 4 mm) on a WE-HCI 1040 compatible footprint (Inductor_SMD:L_Wuerth_HCI-1040). Manufacturer and MPN pending confirmation: compare the purchased part's recommended land pattern with the HCI-1040 pads before ordering. Functional acceptance: MC34063A_BOOST_VALIDATION.md.")
 			)
 			(libsource
 				(lib "Device")
@@ -3712,11 +3712,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "PENDING VERIFICATION")
+				(value "Pending confirmation")
 			)
 			(property
 				(name "MPN")
-				(value "PENDING VERIFICATION - 100 uH shielded SMD power inductor, 1040 package (10 x 10 x 4 mm), Wuerth HCI-1040 land pattern")
+				(value "Pending confirmation")
 			)
 			(property
 				(name "LCSC")
@@ -5493,7 +5493,7 @@
 			(ref "J11")
 			(value "EMERG_BYPASS_VH2")
 			(footprint "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical")
-			(description "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(description "JST VH 2-pin vertical header, 3.96 mm pitch (B2P-VH): 1 STARTER_NO, 2 STARTER_COM; external latching emergency bypass switch, in parallel with K1 COM-NO")
 			(fields
 				(field
 					(name "Manufacturer") "JST")
@@ -5507,7 +5507,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+					(name "Description") "JST VH 2-pin vertical header, 3.96 mm pitch (B2P-VH): 1 STARTER_NO, 2 STARTER_COM; external latching emergency bypass switch, in parallel with K1 COM-NO")
 			)
 			(libsource
 				(lib "Connector_Generic")
@@ -6163,7 +6163,7 @@
 		)
 		(comp
 			(ref "TP203")
-			(value "DIAG_START")
+			(value "DIAG_BYPASS")
 			(footprint "TestPoint:TestPoint_Pad_D2.0mm")
 			(description "DIAGNOSTIC contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. U7 collector / IO41, 10k pull-up: 3.3 V = STARTER_NO dead, <0.4 V = STARTER_NO live")
 			(fields

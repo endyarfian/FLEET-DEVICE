@@ -1,5 +1,16 @@
 # Fleet Device Carrier SMD — Fabrication / Manufacturing Audit
 
+> **Current state (2026-12-24):**
+> - **No copper, pad, via or zone was changed** by the 2026-12-24 corrections (L3 fields, TP203 silkscreen "START" → "BYPASS", J10/J11 descriptions).
+> - DRC `DRC_Report_Rev1.2D_2026-12-24_FinalCorrections.rpt`: 0 unconnected, schematic parity clean, **5 findings that predate these corrections**:
+>   - courtyard overlap of the bottom-side connectors J6/J3 (error, ≈ 0.94 mm, placement from commit f257227);
+>   - 3 J3/J6 B.Silkscreen overlaps;
+>   - the `logo` footprint library is not registered.
+>
+>   The J3/J6 overlap **requires a design decision** before fabrication (see `REV_1.2D_REVIEW.md` §8).
+> - Starter-path copper re-measured: the narrowest STARTER_COM neck is ≈ 3.1 mm per layer (J10.3 → K1.4), not ≈ 5 mm (table below updated).
+> - L3 = `Inductor_SMD:L_Wuerth_HCI-1040`; the FXL1040 / Sumida sections below are history.
+
 > **Update 2026-12-23 (rev. 4):** L3 → `Inductor_SMD:L_Wuerth_HCI-1040`: two 3.5 × 4.0 mm roundrect pads, 8.0 mm pitch, rotation 270°, centre (52.25, 65.95). GND via (50.0, 67.5) moved to (50.0, 66.8). DRC `DRC_Report_Rev1.2D_2026-12-23_L3-HCI1040.rpt`: 0 violations, 0 unconnected, parity clean. L3 pad 1 ↔ VBAT_PROT trunk margin now 1.45 mm (was 0.40 mm).
 
 ## Rev 1.2D update (2026-12-22, revision 3: L3 footprint → Inductor_SMD:L_Changjiang_FXL1040)
@@ -58,7 +69,7 @@ No manufacturer is named for this board. JLCPCB was used for the parts check ear
 | MC34063A inductor / sense | Net-(U3-Ipk) | 1.5 mm (L3 ↔ Rsc); 0.4 mm only to U3 pin 7 sense input | ≈ 5.3 A (3.2 A) | ≤ 1.45 A peak start-up [model], ≤ 0.4 A rms | OK by estimate |
 | MC34063A switch node | Net-(D8-A) | 1.0 / 1.5 mm | ≈ 3.9 A (2.4 A) | same pulses | OK by estimate |
 | Boost output | VBOOST_12V6 | 1.5 mm | ≈ 5.3 A (3.2 A) | K1 coil 32–59 mA | OK |
-| Starter control | STARTER_COM, STARTER_NO | zones on F.Cu + B.Cu, ≈ 5 mm min neck, tinned mask openings, 23 + 35 stitching vias 1.6/0.8 mm; THT pads J10/J11 2.7/1.7 mm, K1 3.0/1.3 mm | ≈ 12.7 A per layer (7.7 A) | OEM starter-relay coil current — PENDING measurement (board does not carry solenoid current) | Margin expected, unproven |
+| Starter control | STARTER_COM, STARTER_NO | zones on F.Cu + B.Cu (solid pad connection), min neck ≈ 3.1 mm STARTER_COM (J10.3→K1.4), ≈ 12 mm STARTER_NO; tinned mask openings, 23 + 35 stitching vias 1.6/0.8 mm; THT pads J10/J11 2.7/1.7 mm, K1 3.0/1.3 mm (re-measured 2026-12-24) | ≈ 9.0 A per layer (5.4 A) at the 3.1 mm neck | OEM starter-relay coil current — PENDING measurement (board does not carry solenoid current). Governing limit is K1: 5 A at 30 VDC inductive (L/R 7 ms); JST VH ≤ 10 A (AWG 16) | Margin expected, unproven |
 
 ### Ignored checks (project settings) and relevance
 | Check (DRC) | Effect | Matters for manufacturing? |

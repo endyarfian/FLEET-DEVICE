@@ -5180,7 +5180,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "JST VH 2-pin vertical header, 3.96 mm pitch (B2P-VH): 1 STARTER_NO, 2 STARTER_COM; external latching emergency bypass switch, in parallel with K1 COM-NO"
 			(at 342.9 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -5600,7 +5600,7 @@
 				)
 			)
 		)
-		(property "Value" "DIAG_START"
+		(property "Value" "DIAG_BYPASS"
 			(at 81.28 175.26 0)
 			(effects
 				(font

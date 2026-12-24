@@ -1,4 +1,12 @@
-# 3D model alignment audit — Fleet_Device_Carrier_SMD_2Layer (Rev 1.2D, updated 2026-12-22 rev. 3: L3 footprint = L_Changjiang_FXL1040, part = Sumida CDRH104RNP-101NC)
+# 3D model alignment audit — Fleet_Device_Carrier_SMD_2Layer (Rev 1.2D, updated 2026-12-24: L3 = 100 µH 1040-package part on `L_Wuerth_HCI-1040`, maker/MPN pending)
+
+> **Current L3 (2026-12-24):**
+> - Footprint `Inductor_SMD:L_Wuerth_HCI-1040` at (52.25, 65.95, 270°).
+> - Model: stock `${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Wuerth_HCI-1040.step`, rotation 0 0 0, offset 0 0 0; the file is present in the KiCad 10 installation.
+> - The 10.2 × 10.2 × 4.0 mm body sits inside the courtyard, and DRC shows no courtyard conflict at L3.
+> - This is a generic package model, not a model of the purchased part (maker/MPN pending).
+> - Statements below that describe L3 as a Sumida CDRH104R (WRL/STEP placeholders, FXL1040 land pattern, 45° body) are **historical**.
+> - `Fleet_Device.3dshapes/L_Sumida_CDRH104R.*` remain in the repository, unreferenced.
 
 > **Update 2026-12-23 (LilyGO colours, final):** J1's module model → `${KIPRJMOD}/3D/T-A7670X-S3-Standard/T-A7670X-S3-Standard_no_18650_holder_real.step`. This is the LilyGO STEP recoloured part by part in FreeCAD to match LilyGO's product photo:
 > - black PCB;
@@ -28,8 +36,8 @@ Regenerated 2026-12-22 from the current `Fleet_Device_Carrier_SMD_2Layer.kicad_p
 
 | Ref | Issue | Evidence needed to close |
 |---|---|---|
-| L3 | Footprint is the geometrically compatible Changjiang FXL1040 land pattern (user-verified against the Sumida terminals). 3D model is the dimensioned CDRH104R WRL placeholder: not a vendor model, not exported to STEP | Sumida STEP/IGES for CDRH104R, if a STEP assembly is needed |
-| K1 | Fleet_Device:Relay_SPDT_Omron_G2R-1 | 127, 101, 180 | ${KIPRJMOD}/Fleet_Device.3dshapes/Relay_Omron_G2R-1.step | yes | 0 0 0 | 0 0 0 | Detailed G2R-1 model (FreeCAD source `Relay_Omron_G2R-1.FCStd`): 29.0 x 13.0 x 25.4 mm black case + base, 0.4 mm standoffs, 5 tinned 0.5 x 1.0 mm blade pins on the exact pad centres (3.5 mm below board), white side print OMRON / G2R-1 / 12VDC / 10A 250VAC / 10A 30VDC and top terminal diagram. Replaces placeholder WRL. |
+| L3 | 100 µH 1040-package part on `L_Wuerth_HCI-1040`; model = stock HCI-1040 package STEP (generic 10.2 × 10.2 × 4.0 mm body), not a model of the purchased part | Maker/MPN and drawing of the purchased inductor; if its body or terminals differ, a matching model/footprint |
+| K1 | Detailed Omron G2R-1 STEP drawn from the datasheet (not an Omron-supplied model); pins on the pad centres | Omron STEP or a check against the purchased relay |
 | U2 | PLACEHOLDER WRL for the unbranded 30 × 3.7 mm BMS strip | Measured module dimensions / supplier drawing |
 | BT2 | Holder STEP lead pitch 20.2 mm vs PCB pads 20.0 mm (0.10 mm per side); third-party model; holder MPN unknown | Manufacturer drawing of the purchased holder (pitch, lead section, height) |
 | BT1, J1 (LilyGO), J10, J11, F1, F2, H5–H8 | Third-party / snapshot STEP files, alignment previously checked against pads but not against manufacturer drawings | Manufacturer STEP or drawing for each, if exact mechanical fit matters |
@@ -85,8 +93,8 @@ BT2 note: 0.10 mm per-side offset leaves the leads inside the Ø1.5 mm drills (t
 | J7 | Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical | 24, 80, -90 | ${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step | yes | 0 0 0 | 0 0 0 |  |
 | J8 | Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical | 25.5, 60, -90 | ${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical.step | yes | 0 0 0 | 0 0 0 |  |
 | J9 | Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical | 24, 90, -90 | ${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step | yes | 0 0 0 | 0 0 0 |  |
-| K1 | Fleet_Device:Relay_SPDT_Omron_G2R-1 | 127, 101, 180 | ${KIPRJMOD}/Fleet_Device.3dshapes/Relay_SPDT_Omron_G2R-1.wrl | yes | 0 0 0 | 0 0 0 | PLACEHOLDER WRL for Omron G2R-1. Not exported to STEP. Footprint pin pattern also needs confirmation of which relay (G2R-1 vs G2RL) is fitted. |
-| L3 | Inductor_SMD:L_Changjiang_FXL1040 | 52.25, 65.95, 270 | ${KIPRJMOD}/Fleet_Device.3dshapes/L_Sumida_CDRH104R.wrl | yes | 0 0 90 | 0 0 0 | Sumida CDRH104RNP-101NC fitted (user-confirmed) on the compatible Changjiang FXL1040 land pattern. Dimensioned WRL placeholder (octagonal 10.0 x 10.2 mm body at 45 deg, 4.0 mm high, two electrode tabs); not a vendor model, not exported to STEP |
+| K1 | Fleet_Device:Relay_SPDT_Omron_G2R-1 | 127, 101, 180 | ${KIPRJMOD}/Fleet_Device.3dshapes/Relay_Omron_G2R-1.step | yes | 0 0 0 | 0 0 0 | Detailed G2R-1 model (2026-12-23, see section below); replaced the placeholder WRL. |
+| L3 | Inductor_SMD:L_Wuerth_HCI-1040 | 52.25, 65.95, 270 | ${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Wuerth_HCI-1040.step | yes | 0 0 0 | 0 0 0 | 100 µH 1040-package inductor, maker/MPN pending confirmation. Stock package model (10.2 x 10.2 x 4.0 mm), inside the courtyard. Updated 2026-12-24 (was the rev. 3 Sumida WRL row). |
 | Q1 | Package_TO_SOT_SMD:SOT-23 | 112, 66, 90 | ${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step | yes | 0 0 0 | 0 0 0 |  |
 | Q2 | Package_TO_SOT_SMD:SOT-23 | 121, 104.5, 0 | ${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step | yes | 0 0 0 | 0 0 0 |  |
 | R1 | Resistor_SMD:R_1206_3216Metric | 112, 61.5, 0 | ${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step | yes | 0 0 0 | 0 0 0 |  |

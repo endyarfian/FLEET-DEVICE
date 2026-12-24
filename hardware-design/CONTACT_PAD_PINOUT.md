@@ -1,8 +1,8 @@
 # Fleet Device carrier — Maintenance & Diagnostic contact pads
 
 **Board:** `Fleet_Device_Carrier_SMD_2Layer` (Rev 1.2D baseline + contact pads), KiCad 10.0.8
-**Branch:** `hw/maintenance-diag-contact-pads` (from `main` @ 00a3d05)
-**Date:** 2026-12-22
+**Branch:** `main` (pads added on `hw/maintenance-diag-contact-pads` from 00a3d05, since merged)
+**Date:** 2026-12-22, label update 2026-12-24 (TP203 `START` → `BYPASS`)
 
 Status keys: **KiCad-verified** = checked by ERC/DRC/netlist in KiCad. **3D-checked** = clearance judged from the KiCad 3D model only. **NOT hardware-verified** = no measurement on an assembled board has been made yet.
 
@@ -52,13 +52,13 @@ Coordinates are KiCad board coordinates (mm). The board outline runs from (20, 2
 |---|---|---|---|---|---|---|
 | RELAY | TP201 | `RELAY_CTRL` | 0 V = relay command OFF (or IO21 high-Z), ≈3.3 V = relay command ON | ESP32 IO21 relay command, **logic side of R16 470 Ω** (before Q2 base) | (107.80, 85.00) | (87.80, 65.00) |
 | IGN | TP202 | `IGN_SENSE` | ≈3.3 V = ignition OFF · ≤0.4 V = ignition ON (active-low) | U6 (LTV-817S) collector, R13 10 kΩ pull-up, C14 100 nF, ESP32 IO1 | (112.88, 85.00) | (92.88, 65.00) |
-| START | TP203 | `BYPASS_SENSE` | ≈3.3 V = STARTER_NO dead · ≤0.4 V = STARTER_NO live (active-low) | U7 (LTV-817S) collector, R15 10 kΩ pull-up, C15 100 nF, ESP32 IO41 | (117.96, 85.00) | (97.96, 65.00) |
+| BYPASS | TP203 | `BYPASS_SENSE` | ≈3.3 V = STARTER_NO dead · ≤0.4 V = STARTER_NO live (active-low) | U7 (LTV-817S) collector, R15 10 kΩ pull-up, C15 100 nF, ESP32 IO41 | (117.96, 85.00) | (97.96, 65.00) |
 | BAT | TP204 | `VBAT_PROT` | 3.0–4.2 V while ON | Protected battery rail (same net as TP101) | (107.80, 92.20) | (87.80, 72.20) |
 | GND | TP205 | `GND` | 0 V | Measurement reference for the DIAG group | (112.88, 92.20) | (92.88, 72.20) |
 | 12V | TP206 | `VBOOST_12V6` | 12.61 V nominal. The design analysis gives 11.99 V minimum, and test T1 requires ≤ 13.2 V | MC34063A boost output = Omron G2R-1 (K1) coil supply (D9 cathode / K1 pin A1) | (117.96, 92.20) | (97.96, 72.20) |
 
 Notes on the signal meaning:
-- **TP203 "START" is the BYPASS_SENSE output.** U7 senses **STARTER_NO**, the OEM-starter-relay-coil side of K1 and J11. It goes LOW whenever STARTER_NO is energised: key START held with K1 closed, **or** the emergency bypass J11 closed. It does **not** see the key-START request upstream of K1 (STARTER_COM); this board has no sensor on STARTER_COM.
+- **TP203 "BYPASS" is the BYPASS_SENSE output** (silkscreen was "START" until 2026-12-24; renamed because it could be read as the key-START request). U7 senses **STARTER_NO**, the OEM-starter-relay-coil side of K1 and J11. It goes LOW whenever STARTER_NO is energised: key START held with K1 closed, **or** the emergency bypass J11 closed. It does **not** see the key-START request upstream of K1 (STARTER_COM); this board has no sensor on STARTER_COM. Firmware reads it as **bypass active** when STARTER_NO is live while K1 is **not** commanded (TP201 ≈ 0 V); with K1 commanded ON, a LOW on TP203 only means the starter feed is live through K1.
 - **TP201 "RELAY"** is the logic command, not the coil node. The coil switching node (Q2 collector / K1 pin A2 / D9 anode, net `Net-(D9-A)`) was deliberately **not** exposed: it swings 0 V ↔ 12.6 V plus the flyback clamp and has no diagnostic need beyond TP201 + TP206.
 - With IO21 in high-Z (reset/boot), TP201 reads ≈0 V because R17 10 kΩ pulls the base node to GND through R16.
 
@@ -83,7 +83,7 @@ Notes on the signal meaning:
 - **TP202 / TP203:** read-only. Shorting one to GND simulates "ignition ON" / "starter feed live" to the firmware.
 - **TP206 12V:** a short to GND overloads the MC34063A switch (cycle-by-cycle current limit ≈ 1.0–1.4 A peak). Never bridge TP206 to TP205.
 - **TP101/TP204 BAT:** a short to GND is a short of the 18650 cell through the BMS. The BMS short-circuit protection should trip, but avoid it. TP101 is 3.08 mm from TP102 GND, so place probes deliberately.
-- **ESP32 GPIO absolute maximum is 3.6 V.** Never bridge BAT (4.2 V) or 12V to RELAY / IGN / START / 3V3. The layout keeps the 12V pad 5.2 mm (copper gap) from every 3.3 V logic pad. BAT is never next to 12V or 3V3.
+- **ESP32 GPIO absolute maximum is 3.6 V.** Never bridge BAT (4.2 V) or 12V to RELAY / IGN / BYPASS / 3V3. The layout keeps the 12V pad 5.2 mm (copper gap) from every 3.3 V logic pad. BAT is never next to 12V or 3V3.
 - ESD: these pads go directly to ESP32 GPIOs (IO1, IO41, IO21) with only the existing 100 nF (IO1/IO41) or 470 Ω (IO21) in the path. Use ESD precautions (wrist strap) when probing.
 
 ### 3.4 Correct probe connection procedure
@@ -99,7 +99,7 @@ Notes on the signal meaning:
 | Logic supply | TP103 → TP102 | ≈3.3 V |
 | K1 coil supply | TP206 → TP205 | ≈12.6 V (11.99–13.2 V window) |
 | Ignition sensing | TP202 → TP205 | key OFF ≈3.3 V; key ON ≤0.4 V |
-| Starter-feed sensing | TP203 → TP205 | STARTER_NO dead ≈3.3 V; live ≤0.4 V |
+| Bypass / starter-feed sensing | TP203 (BYPASS) → TP205 | STARTER_NO dead ≈3.3 V; live ≤0.4 V. Bypass check: K1 OFF (TP201 ≈0 V), bypass latched ON, key START held → ≤0.4 V |
 | Relay command | TP201 → TP205 | OFF ≈0 V; ON ≈3.3 V (firmware command) |
 
 ---
@@ -161,11 +161,11 @@ Notes on the signal meaning:
 | DIAG | BAT | VBAT_PROT | TP204 | Yes | Yes (model only) | **No** |
 | DIAG | 12V | VBOOST_12V6 | TP206 | Yes | Yes (model only) | **No** |
 | DIAG | IGN | IGN_SENSE | TP202 | Yes | Yes (model only) | **No** |
-| DIAG | START | BYPASS_SENSE | TP203 | Yes | Yes (model only) | **No** |
+| DIAG | BYPASS | BYPASS_SENSE | TP203 | Yes | Yes (model only) | **No** |
 | DIAG | RELAY | RELAY_CTRL | TP201 | Yes | Yes (model only) | **No** |
 
 Reports:
-- ERC: `ERC_Report_Rev1.2D_2026-12-22_ContactPads.rpt`. 0 errors; 1 warning, which is the pre-existing excluded U3/#FLG202 marker.
-- DRC: `DRC_Report_Rev1.2D_2026-12-22_ContactPads.rpt`. 0 violations, 0 unconnected pads, 0 footprint errors; schematic parity was checked and is clean.
+- Original pad addition (2026-12-22): `ERC_Report_Rev1.2D_2026-12-22_ContactPads.rpt`, `DRC_Report_Rev1.2D_2026-12-22_ContactPads.rpt` (ERC 0 errors, 1 excluded; DRC 0 / 0 / parity clean at that time).
+- Label update (2026-12-24): `ERC_Report_Rev1.2D_2026-12-24_FinalCorrections.rpt` (0 errors; 1 warning = the excluded U3/#FLG202 marker) and `DRC_Report_Rev1.2D_2026-12-24_FinalCorrections.rpt` (0 unconnected, parity clean; 5 findings, all from the J3/J6 bottom-side connector placement and the unregistered `logo` library, none at the test pads; see `REV_1.2D_REVIEW.md` §8). The `BYPASS` text raises no silkscreen finding.
 
 **Hardware bring-up checklist (to do on the first assembled board):** measure each row of the table in §3.4, toggle ignition and the starter feed, and command the relay from firmware. Record the readings here.

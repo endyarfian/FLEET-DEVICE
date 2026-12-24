@@ -5152,7 +5152,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "JST VH 4-pin vertical header, 3.96 mm pitch (B4P-VH): 1 IGN_IN, 2 GND_VEH, 3 STARTER_COM (start feed), 4 STARTER_NO (to OEM starter relay coil)"
 			(at 30.48 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -10753,7 +10753,7 @@
 				)
 			)
 		)
-		(property "Description" "L3 boost inductor 100 uH, 1040 package (10 x 10 x 4 mm), fitted on land pattern Inductor_SMD:L_Wuerth_HCI-1040 (user-specified). Exact maker/MPN PENDING. Requirements from MC34063A_BOOST_VALIDATION.md: L 100 uH (+-30 % acceptable), Isat >= 1.5 A (start-up peak model 1.45 A), Irms >= 0.4 A, DCR <= 0.30 Ohm, magnetically shielded. Note: the Wuerth WE-HCI 1040 series itself has no 100 uH value."
+		(property "Description" "L3 boost inductor, 100 uH nominal, 1040 package (approx. 10 x 10 x 4 mm) on a WE-HCI 1040 compatible footprint (Inductor_SMD:L_Wuerth_HCI-1040). Manufacturer and MPN pending confirmation: compare the purchased part's recommended land pattern with the HCI-1040 pads before ordering. Functional acceptance: MC34063A_BOOST_VALIDATION.md."
 			(at 322.58 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -10764,7 +10764,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "PENDING VERIFICATION"
+		(property "Manufacturer" "Pending confirmation"
 			(at 322.58 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -10775,7 +10775,7 @@
 				)
 			)
 		)
-		(property "MPN" "PENDING VERIFICATION - 100 uH shielded SMD power inductor, 1040 package (10 x 10 x 4 mm), Wuerth HCI-1040 land pattern"
+		(property "MPN" "Pending confirmation"
 			(at 322.58 62.23 0)
 			(hide yes)
 			(show_name no)
