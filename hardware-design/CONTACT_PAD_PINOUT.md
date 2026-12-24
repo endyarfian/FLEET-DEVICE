@@ -38,7 +38,7 @@ Coordinates are KiCad board coordinates (mm). The board outline runs from (20, 2
 
 | Label | Ref | Net | Level (vs GND) | Purpose | KiCad (x, y) | From board corner |
 |---|---|---|---|---|---|---|
-| BAT | TP101 | `VBAT_PROT` | 3.0–4.2 V while the power switch is ON (0 V when OFF) | Protected 1S battery rail (BMS output, after J8 power switch) | (107.80, 78.90) | (87.80, 58.90) |
+| BAT | TP101 | `VBAT_PROT` | 3.0–4.2 V while the power switch is ON (0 V when OFF) | 1S cell + after the J8 power switch (no external BMS; cell protection = LilyGO U7 SGM41101 in the GND return) | (107.80, 78.90) | (87.80, 58.90) |
 | GND | TP102 | `GND` | 0 V | Logic/battery ground reference | (112.88, 78.90) | (92.88, 58.90) |
 | 3V3 | TP103 | `VCC_3V3` | 3.3 V nominal | LilyGO 3.3 V output (logic supply) | (117.96, 78.90) | (97.96, 58.90) |
 | TX | — | — | — | **Not available**, see §5 | — | — |
@@ -67,7 +67,7 @@ Notes on the signal meaning:
 ## 3. Measurement reference and safety
 
 ### 3.1 Which ground?
-- **TP102 / TP205 = logic GND** (battery negative / BMS P-).
+- **TP102 / TP205 = logic GND** (= LilyGO GND = U7 SGM41101 PCKN). **Not** the cell negative: BAT_NEG (J9.2) is separated from GND by the LilyGO protector U7.
 - The vehicle ground **GND_VEH (J10 pin 2) is galvanically isolated** from logic GND by the optocouplers U6/U7 and the K1 relay contacts, behind a ≥3 mm copper barrier (silkscreen "ISOLATION >= 3 mm").
 - Measure every pad in this document **against TP102 or TP205**. Never against the vehicle chassis or J10.2.
 
@@ -82,7 +82,7 @@ Notes on the signal meaning:
 - **TP201 RELAY:** do not drive it from a supply or a jumper. Forcing it high energises K1, which closes STARTER_COM–STARTER_NO, so the starter path is enabled while the key START is held. It would also fight the ESP32 IO21 output driver. Relay tests are a firmware command, done with J10 unplugged or the machine secured.
 - **TP202 / TP203:** read-only. Shorting one to GND simulates "ignition ON" / "starter feed live" to the firmware.
 - **TP206 12V:** a short to GND overloads the MC34063A switch (cycle-by-cycle current limit ≈ 1.0–1.4 A peak). Never bridge TP206 to TP205.
-- **TP101/TP204 BAT:** a short to GND is a short of the 18650 cell through the BMS. The BMS short-circuit protection should trip, but avoid it. TP101 is 3.08 mm from TP102 GND, so place probes deliberately.
+- **TP101/TP204 BAT:** a short to GND is a short of the 18650 cell through the LilyGO protector U7 (SGM41101). Its short-circuit protection should trip, but avoid it. TP101 is 3.08 mm from TP102 GND, so place probes deliberately.
 - **ESP32 GPIO absolute maximum is 3.6 V.** Never bridge BAT (4.2 V) or 12V to RELAY / IGN / BYPASS / 3V3. The layout keeps the 12V pad 5.2 mm (copper gap) from every 3.3 V logic pad. BAT is never next to 12V or 3V3.
 - ESD: these pads go directly to ESP32 GPIOs (IO1, IO41, IO21) with only the existing 100 nF (IO1/IO41) or 470 Ω (IO21) in the path. Use ESD precautions (wrist strap) when probing.
 
@@ -95,7 +95,7 @@ Notes on the signal meaning:
 
 | Check | Probe | Expected |
 |---|---|---|
-| Battery after BMS & switch | TP204 → TP205 | 3.0–4.2 V (0 V = switch OFF / BMS tripped) |
+| Battery after J8 switch | TP204 → TP205 | 3.0–4.2 V (0 V = J8 OFF or LilyGO U7 tripped / in ship mode) |
 | Logic supply | TP103 → TP102 | ≈3.3 V |
 | K1 coil supply | TP206 → TP205 | ≈12.6 V (11.99–13.2 V window) |
 | Ignition sensing | TP202 → TP205 | key OFF ≈3.3 V; key ON ≤0.4 V |

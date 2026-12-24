@@ -284,3 +284,23 @@ Starting point: `main` @ 080c6e8, working tree clean apart from `.history`.
   - `FabRules_Audit.md`
   - this changelog
 - **Pending:** physical plug/unplug test of the XHP-6 and XHP-9 housings with the other connector mated; enclosure clearance below the bottom side; H8 screw-head clearance with the real screw.
+
+---
+
+# Revision 8 — 2026-12-25 (external 1S BMS removed; battery via J9 to the LilyGO former BT1 pads)
+
+Starting point: `main` @ 0d9c2c2, working tree clean apart from `.history`. Backup: `drafts/backup-before-bms-removal-20261225/`.
+
+| File | Change |
+|---|---|
+| `power.kicad_sch` | U2 (BMS_1S_Strip) deleted, along with its BMS_P+ label, the P− stub wire and junction. B+ and P+ points joined, so VBAT_RAW (BT1+) → J8.1. BAT_NEG wire shortened to its label. J9.2: GND symbol and wire replaced by a BAT_NEG label. #FLG202 (GND PWR_FLAG used by the ERC exclusion) kept. Notes, J8/J9 pin text, and J9/BT1 Description updated |
+| `Fleet_Device_Carrier_SMD_2Layer.kicad_sch`, `sense_relay.kicad_sch` | Power-net and layout notes: no external BMS; protection = LilyGO U7, charger = LilyGO U6 |
+| `Fleet_Device_Carrier_SMD_2Layer.kicad_pcb` | U2 footprint deleted. BMS_P+ copper → VBAT_RAW, plus F.Cu (49.5, 92) → (55, 92) → (57, 90) 2.5 mm. J8.1 → VBAT_RAW. J9.2 → BAT_NEG. New BAT_NEG route: F.Cu (74.5, 92) → (72, 92.5), via (72, 92.5), B.Cu y = 92.5 to x = 27 (2.5 mm), then 1.5 mm to J9.2. 6 GND stitching vias removed. Silkscreen: U2 "P+/B−" and "BMS 1S" note removed; J9 "1 BAT+ / 2 BAT-"; J8 "1 BAT+"; "PWR BTN: BAT+ VBAT LED+ GND". Zones refilled. Nothing else changed (checked against HEAD: only U2/J8/J9 footprints and the VBAT_RAW/BAT_NEG/BMS_P+/GND copper differ) |
+| `Fleet_Device_Carrier_SMD_2Layer.net` | Re-exported (65 nets) |
+| `Fleet_Device.pretty/BMS_1S_Strip_30x3.7mm.kicad_mod`, `Fleet_Device.3dshapes/BMS_1S_Strip_30x3.7mm.wrl` (deleted), `Fleet_Device.kicad_sym` (symbol `BMS_1S_Strip` removed), `power.kicad_sch` cached lib symbol removed | No unused external-BMS footprint, model or symbol left in the project libraries. Copies in the backup folder and in git history; old backup schematics/boards carry their own embedded copies |
+| `BATTERY_POWER_ARCHITECTURE.md` (new) | Power and battery-connection architecture, verified LilyGO topology, BOM delta, limits |
+| `REV_1.2D_REVIEW.md` (§10), `FabRules_Audit.md`, `3D_model_alignment_audit.md`, `CONTACT_PAD_PINOUT.md`, `MC34063A_BOOST_VALIDATION.md` | BMS references updated |
+| `ERC_Report_Rev1.2D_2026-12-25_BMS-Removed.rpt`, `DRC_Report_Rev1.2D_2026-12-25_BMS-Removed.rpt` (new) | ERC 0 errors (1 excluded); DRC 0 errors / 0 unconnected / parity clean / 1 warning (`logo` library) |
+
+Unchanged: LilyGO charger (CN3165) and protector (SGM41101) — on the module; IGN/STARTER sensing; MC34063A boost; L3; K1; J11; LilyGO pinout; board outline.
+Pending (bench): LilyGO ship-mode activation; C1 inrush through U7 at J8 ON; total load vs U7 trip; J9 polarity at the LilyGO pads; SGM41101 thresholds (datasheet not checked).

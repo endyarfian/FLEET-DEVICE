@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "D:\\DIY PROJECT\\FLEET-DEVICE\\hardware-design\\Fleet_Device_Carrier_SMD_2Layer.kicad_sch")
-		(date "2026-12-24T23:58:04")
+		(date "2026-12-25T01:16:10")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -2456,7 +2456,7 @@
 			(ref "BT1")
 			(value "18650 holder SMD")
 			(footprint "Battery:BatteryHolder_Keystone_1042_1x18650")
-			(description "Single-cell battery")
+			(description "18650 single-cell holder on the carrier (replaces the LilyGO onboard BT1 holder). No external BMS: protection by LilyGO U7 SGM41101, charging by LilyGO U6 CN3165, via J8 (power button) and J9.")
 			(fields
 				(field
 					(name "Note") "Hand-solder / consigned (not stocked at LCSC)")
@@ -2480,7 +2480,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Single-cell battery")
+					(name "Description") "18650 single-cell holder on the carrier (replaces the LilyGO onboard BT1 holder). No external BMS: protection by LilyGO U7 SGM41101, charging by LilyGO U6 CN3165, via J8 (power button) and J9.")
 			)
 			(libsource
 				(lib "Device")
@@ -3538,7 +3538,7 @@
 			(ref "J9")
 			(value "BATT_LINK_XH2")
 			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
-			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(description "JST XH 2-pin vertical header (B2B-XH-A): external 18650 holder link to the LilyGO former onboard BT1 pads. 1 = VBAT_PROT (cell + after J8 power button) -> LilyGO BT1 + (net BAT); 2 = BAT_NEG (cell -) -> LilyGO BT1 - (U7 SGM41101 BATN). Pin 2 must never be tied to carrier GND.")
 			(fields
 				(field
 					(name "Manufacturer") "JST")
@@ -3552,7 +3552,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+					(name "Description") "JST XH 2-pin vertical header (B2B-XH-A): external 18650 holder link to the LilyGO former onboard BT1 pads. 1 = VBAT_PROT (cell + after J8 power button) -> LilyGO BT1 + (net BAT); 2 = BAT_NEG (cell -) -> LilyGO BT1 - (U7 SGM41101 BATN). Pin 2 must never be tied to carrier GND.")
 			)
 			(libsource
 				(lib "Connector_Generic")
@@ -5096,64 +5096,6 @@
 						)
 						(pin
 							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U2")
-			(value "BMS_1S_Strip")
-			(footprint "Fleet_Device:BMS_1S_Strip_30x3.7mm")
-			(description "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)")
-			(fields
-				(field
-					(name "Note") "30x3.7 mm DW01A+FS8205A strip")
-				(field
-					(name "Footprint") "Fleet_Device:BMS_1S_Strip_30x3.7mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)")
-			)
-			(libsource
-				(lib "Fleet_Device")
-				(part "BMS_1S_Strip")
-				(description "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)")
-			)
-			(property
-				(name "Note")
-				(value "30x3.7 mm DW01A+FS8205A strip")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sheet 2 - Battery, BMS & Power Converters")
-			)
-			(property
-				(name "Sheetfile")
-				(value "power.kicad_sch")
-			)
-			(sheetpath
-				(names "/Sheet 2 - Battery, BMS & Power Converters/")
-				(tstamps "/505cb05d-8f35-4010-b305-06844d7f1315/")
-			)
-			(tstamps "e779a7fe-602d-48a7-bf15-e7b77786da55")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
 						)
 					)
 				)
@@ -7322,46 +7264,6 @@
 		)
 		(libpart
 			(lib "Fleet_Device")
-			(part "BMS_1S_Strip")
-			(description "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "BMS_1S_Strip")
-				(field
-					(name "Footprint") "Fleet_Device:BMS_1S_Strip_30x3.7mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "B+")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "P+")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "P-")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "B-")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Fleet_Device")
 			(part "Omron_G2R-1")
 			(description "Omron G2R-1 power relay SPDT 10 A, PCB 5-pin: 1/5 coil, 4 COM, 2 NC, 3 NO")
 			(docs "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2r.pdf")
@@ -8088,31 +7990,14 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U2")
-				(pin "4")
-				(pinfunction "B-_4")
+				(ref "J9")
+				(pin "2")
+				(pinfunction "Pin_2_2")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "21")
-			(name "/Sheet 2 - Battery, BMS & Power Converters/BMS_P+")
-			(class "Battery,Default")
-			(node
-				(ref "J8")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "2")
-				(pinfunction "P+_2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "22")
 			(name "/Sheet 2 - Battery, BMS & Power Converters/BYPASS_IN")
 			(class "Power12,Default")
 			(node
@@ -8128,7 +8013,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "22")
 			(name "/Sheet 2 - Battery, BMS & Power Converters/IGN_FUSED")
 			(class "Power12,Default")
 			(node
@@ -8144,7 +8029,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "23")
 			(name "/Sheet 2 - Battery, BMS & Power Converters/IGN_IN")
 			(class "Power12,Default")
 			(node
@@ -8160,7 +8045,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "24")
 			(name "BYPASS_SENSE")
 			(class "Default")
 			(node
@@ -8192,7 +8077,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "25")
 			(name "BYP_OPTO_A")
 			(class "Default")
 			(node
@@ -8207,7 +8092,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "26")
 			(name "GND")
 			(class "Ground,Default")
 			(node
@@ -8335,12 +8220,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J9")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "Q1")
 				(pin "2")
 				(pinfunction "E_2")
@@ -8377,12 +8256,6 @@
 				(ref "TP205")
 				(pin "1")
 				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "3")
-				(pinfunction "P-_3")
 				(pintype "passive")
 			)
 			(node
@@ -8463,7 +8336,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "27")
 			(name "GND_VEH")
 			(class "Ground,Default")
 			(node
@@ -8484,7 +8357,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "28")
 			(name "IGN_OPTO_A")
 			(class "Default")
 			(node
@@ -8499,7 +8372,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "29")
 			(name "IGN_SENSE")
 			(class "Default")
 			(node
@@ -8531,7 +8404,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "30")
 			(name "Net-(BZ1--)")
 			(class "Default")
 			(node
@@ -8554,7 +8427,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "31")
 			(name "Net-(D2-K)")
 			(class "Power12,Default")
 			(node
@@ -8570,7 +8443,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "32")
 			(name "Net-(D5-K)")
 			(class "Power12,Default")
 			(node
@@ -8586,7 +8459,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "33")
 			(name "Net-(D8-A)")
 			(class "Power12,Default")
 			(node
@@ -8609,7 +8482,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "34")
 			(name "Net-(D9-A)")
 			(class "Power12,Default")
 			(node
@@ -8632,7 +8505,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "35")
 			(name "Net-(J8-Pin_3)")
 			(class "Default")
 			(node
@@ -8648,7 +8521,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "36")
 			(name "Net-(Q1-B)")
 			(class "Default")
 			(node
@@ -8669,7 +8542,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "37")
 			(name "Net-(Q2-B)")
 			(class "Default")
 			(node
@@ -8690,7 +8563,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "38")
 			(name "Net-(R20-Pad1)")
 			(class "Default")
 			(node
@@ -8705,7 +8578,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "39")
 			(name "Net-(R24-Pad2)")
 			(class "Default")
 			(node
@@ -8720,7 +8593,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "40")
 			(name "Net-(R25-Pad2)")
 			(class "Default")
 			(node
@@ -8735,7 +8608,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "41")
 			(name "Net-(R26-Pad2)")
 			(class "Default")
 			(node
@@ -8750,7 +8623,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "42")
 			(name "Net-(R27-Pad2)")
 			(class "Default")
 			(node
@@ -8765,7 +8638,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "43")
 			(name "Net-(R28-Pad2)")
 			(class "Default")
 			(node
@@ -8780,7 +8653,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "44")
 			(name "Net-(R30-Pad2)")
 			(class "Default")
 			(node
@@ -8795,7 +8668,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "45")
 			(name "Net-(U3-DC)")
 			(class "Default")
 			(node
@@ -8811,7 +8684,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "46")
 			(name "Net-(U3-Ipk)")
 			(class "Power12,Default")
 			(node
@@ -8853,7 +8726,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "47")
 			(name "Net-(U3-TC)")
 			(class "Default")
 			(node
@@ -8869,7 +8742,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "48")
 			(name "Net-(U3-Vfb)")
 			(class "Default")
 			(node
@@ -8890,7 +8763,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "49")
 			(name "RELAY_CTRL")
 			(class "Default")
 			(node
@@ -8912,7 +8785,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "50")
 			(name "STARTER_COM")
 			(class "Starter,Default")
 			(node
@@ -8935,7 +8808,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "51")
 			(name "STARTER_NO")
 			(class "Starter,Default")
 			(node
@@ -8963,7 +8836,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "52")
 			(name "VBAT_PROT")
 			(class "Battery,Default")
 			(node
@@ -9055,7 +8928,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "53")
 			(name "VBAT_RAW")
 			(class "Battery,Default")
 			(node
@@ -9065,14 +8938,14 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U2")
+				(ref "J8")
 				(pin "1")
-				(pinfunction "B+_1")
+				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "55")
+			(code "54")
 			(name "VBOOST_12V6")
 			(class "Power12,Default")
 			(node
@@ -9116,7 +8989,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "55")
 			(name "VCC_3V3")
 			(class "Rail,Default")
 			(node
@@ -9188,7 +9061,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "56")
 			(name "unconnected-(J1-Pin_9-Pad9)")
 			(class "Default")
 			(node
@@ -9199,7 +9072,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "57")
 			(name "unconnected-(J1-Pin_10-Pad10)")
 			(class "Default")
 			(node
@@ -9210,7 +9083,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "58")
 			(name "unconnected-(J1-Pin_11-Pad11)")
 			(class "Default")
 			(node
@@ -9221,7 +9094,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "59")
 			(name "unconnected-(J1-Pin_12-Pad12)")
 			(class "Default")
 			(node
@@ -9232,7 +9105,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "60")
 			(name "unconnected-(J1-Pin_16-Pad16)")
 			(class "Default")
 			(node
@@ -9243,7 +9116,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "61")
 			(name "unconnected-(J2-Pin_6-Pad6)")
 			(class "Default")
 			(node
@@ -9254,7 +9127,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "62")
 			(name "unconnected-(K1-NC-Pad2)")
 			(class "Default")
 			(node
@@ -9265,7 +9138,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "63")
 			(name "unconnected-(U8-32KHZ-Pad1)")
 			(class "Default")
 			(node
@@ -9276,7 +9149,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "64")
 			(name "unconnected-(U8-~{INT}{slash}SQW-Pad3)")
 			(class "Default")
 			(node
@@ -9287,7 +9160,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "65")
 			(name "unconnected-(U8-~{RST}-Pad4)")
 			(class "Default")
 			(node

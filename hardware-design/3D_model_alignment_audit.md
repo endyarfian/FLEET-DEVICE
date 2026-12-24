@@ -1,5 +1,7 @@
 # 3D model alignment audit — Fleet_Device_Carrier_SMD_2Layer (Rev 1.2D, updated 2026-12-24: L3 = 100 µH 1040-package part on `L_Wuerth_HCI-1040`, maker/MPN pending)
 
+> **2026-12-25:** U2 (external BMS strip) removed from the board, so its placeholder WRL row was deleted. No other model changed.
+
 > **Current L3 (2026-12-24):**
 > - Footprint `Inductor_SMD:L_Wuerth_HCI-1040` at (52.25, 65.95, 270°).
 > - Model: stock `${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Wuerth_HCI-1040.step`, rotation 0 0 0, offset 0 0 0; the file is present in the KiCad 10 installation.
@@ -38,7 +40,6 @@ Regenerated 2026-12-22 from the current `Fleet_Device_Carrier_SMD_2Layer.kicad_p
 |---|---|---|
 | L3 | 100 µH 1040-package part on `L_Wuerth_HCI-1040`; model = stock HCI-1040 package STEP (generic 10.2 × 10.2 × 4.0 mm body), not a model of the purchased part | Maker/MPN and drawing of the purchased inductor; if its body or terminals differ, a matching model/footprint |
 | K1 | Detailed Omron G2R-1 STEP drawn from the datasheet (not an Omron-supplied model); pins on the pad centres | Omron STEP or a check against the purchased relay |
-| U2 | PLACEHOLDER WRL for the unbranded 30 × 3.7 mm BMS strip | Measured module dimensions / supplier drawing |
 | BT2 | Holder STEP lead pitch 20.2 mm vs PCB pads 20.0 mm (0.10 mm per side); third-party model; holder MPN unknown | Manufacturer drawing of the purchased holder (pitch, lead section, height) |
 | BT1, J1 (LilyGO), J10, J11, F1, F2, H5–H8 | Third-party / snapshot STEP files, alignment previously checked against pads but not against manufacturer drawings | Manufacturer STEP or drawing for each, if exact mechanical fit matters |
 
@@ -122,7 +123,6 @@ BT2 note: 0.10 mm per-side offset leaves the leads inside the Ø1.5 mm drills (t
 | R5 | Resistor_SMD:R_1206_3216Metric | 73.5, 64.5, 90 | ${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step | yes | 0 0 0 | 0 0 0 |  |
 | R6 | Resistor_SMD:R_1206_3216Metric | 74.5, 69, 0 | ${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step | yes | 0 0 0 | 0 0 0 |  |
 | R7 | Resistor_SMD:R_1206_3216Metric | 74.5, 71.5, 0 | ${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step | yes | 0 0 0 | 0 0 0 |  |
-| U2 | Fleet_Device:BMS_1S_Strip_30x3.7mm | 62, 92, 0 | ${KIPRJMOD}/Fleet_Device.3dshapes/BMS_1S_Strip_30x3.7mm.wrl | yes | 0 0 0 | 0 0 0 | PLACEHOLDER WRL for the 30x3.7 mm BMS strip (unbranded module). Not exported to STEP. |
 | U3 | Package_SO:SOIC-8_3.9x4.9mm_P1.27mm | 68, 66, 0 | ${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.step | yes | 0 0 0 | 0 0 0 |  |
 | U6 | Package_DIP:SMDIP-4_W9.53mm | 131.5, 63.5, 180 | ${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step | yes | 0 0 0 | 0 0 0 |  |
 | U7 | Package_DIP:SMDIP-4_W9.53mm | 131.5, 70.5, 180 | ${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step | yes | 0 0 0 | 0 0 0 |  |

@@ -1,5 +1,12 @@
 # Fleet Device Carrier SMD — Fabrication / Manufacturing Audit
 
+> **2026-12-25 — external BMS removed:**
+> - U2 deleted. BMS_P+ copper renamed VBAT_RAW, plus a 2.5 mm link at the former U2 pads.
+> - New BAT_NEG route to J9.2 (B.Cu y = 92.5, via (72.0, 92.5)).
+> - 6 GND stitching vias removed (5 at y = 92.5, x 35–45; 1 at (22.5, 92.5)).
+>
+> DRC `DRC_Report_Rev1.2D_2026-12-25_BMS-Removed.rpt`: 0 errors, 0 unconnected, parity clean, 1 warning (`logo` library). See `BATTERY_POWER_ARCHITECTURE.md`.
+>
 > **Current state (2026-12-24):**
 > - **No copper, pad, via or zone was changed** by the 2026-12-24 corrections (L3 fields, TP203 silkscreen "START" → "BYPASS", J10/J11 descriptions).
 > - **J3/J6 clearance fixed (2026-12-24):** J6 moved −1.75 mm in X, and VBAT_PROT/VCC_3V3/FP_* tracks re-terminated (see `REV_1.2D_REVIEW.md` §8a).
@@ -60,7 +67,7 @@ No manufacturer is named for this board. JLCPCB was used for the parts check ear
 
 | Path | Net(s) | Copper on board | Est. capacity 2 oz (1 oz) | Load current | Status |
 |---|---|---|---|---|---|
-| 18650 / BMS / battery link | VBAT_RAW, BAT_NEG, BMS_P+ | 2.5 mm tracks | ≈ 7.7 A (4.6 A) | LTE TX bursts 1.5–2 A (LilyGO, per schematic note; not measured) | Margin by estimate |
+| 18650 / battery link (external BMS removed 2026-12-25) | VBAT_RAW (BT1+ → J8.1), BAT_NEG (BT1− → J9.2), VBAT_PROT (J8.2 → J9.1) | 2.5 mm tracks; BAT_NEG 1.5 mm for the last 3 mm into J9.2 | ≈ 7.7 A (4.6 A) | LTE TX bursts 1.5–2 A (LilyGO, per schematic note; not measured) | Margin by estimate |
 | Battery to loads | VBAT_PROT | 2.5 / 2.0 / 1.5 / 1.0 mm main path; 0.6 / 0.4 mm branches | 0.4 mm ≈ 2.0 A (1.2 A); 1.0 mm ≈ 3.9 A (2.4 A) | per branch — PENDING branch-by-branch review | PENDING |
 | MC34063A inductor / sense | Net-(U3-Ipk) | 1.5 mm (L3 ↔ Rsc); 0.4 mm only to U3 pin 7 sense input | ≈ 5.3 A (3.2 A) | ≤ 1.45 A peak start-up [model], ≤ 0.4 A rms | OK by estimate |
 | MC34063A switch node | Net-(D8-A) | 1.0 / 1.5 mm | ≈ 3.9 A (2.4 A) | same pulses | OK by estimate |

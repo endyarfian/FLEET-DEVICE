@@ -2097,157 +2097,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Fleet_Device:BMS_1S_Strip"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "BMS_1S_Strip"
-				(at 0 -8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Fleet_Device:BMS_1S_Strip_30x3.7mm"
-				(at 0 -11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "BMS_1S_Strip_0_1"
-				(rectangle
-					(start -7.62 6.35)
-					(end 7.62 -6.35)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "BMS_1S_Strip_1_1"
-				(pin passive line
-					(at -10.16 3.81 0)
-					(length 2.54)
-					(name "B+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 3.81 180)
-					(length 2.54)
-					(name "P+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -3.81 180)
-					(length 2.54)
-					(name "P-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 -3.81 0)
-					(length 2.54)
-					(name "B-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Regulator_Switching:LM2596S-ADJ"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -3265,7 +3114,7 @@
 		)
 		(uuid "0567a500-6f10-4d18-a3b3-39e01ca619b7")
 	)
-	(text "18650 + 1S BMS + LATCHING POWER BUTTON + VBAT BUFFER"
+	(text "18650 HOLDER (NO EXTERNAL BMS) + LATCHING POWER BUTTON + VBAT BUFFER"
 		(exclude_from_sim no)
 		(at 17.24 22.12 0)
 		(effects
@@ -3277,7 +3126,7 @@
 		)
 		(uuid "1417b030-f13d-4fa1-9cb1-05a202d9ca3f")
 	)
-	(text "1 BMS P+ -> button COM"
+	(text "1 VBAT_RAW (cell +) -> button COM"
 		(exclude_from_sim no)
 		(at 134.62 60.46 0)
 		(effects
@@ -3333,7 +3182,7 @@
 		)
 		(uuid "74935bab-4f05-42ac-8166-c0a148fed3fd")
 	)
-	(text "1 VBAT_PROT\n2 GND"
+	(text "1 VBAT_PROT -> LilyGO former BT1 +\n2 BAT_NEG (cell -) -> LilyGO former BT1 - (U7 BATN)"
 		(exclude_from_sim no)
 		(at 185.42 90.43 0)
 		(effects
@@ -3344,7 +3193,7 @@
 		)
 		(uuid "9774e14d-009d-42b4-9bfb-e46e5ac68ca5")
 	)
-	(text "- BAT_NEG (cell -) never touches GND: the FS8205A FETs sit between B- and P-.\n- U2: F.Cu keep-out between its pads under the 30 x 3.7 mm strip.\n- C1 + C2 at J9 absorb 1.5-2 A LTE bursts; J9 -> LilyGO battery input, AWG20/22 < 10 cm.\n- R3: button LED ~5 mA @ 3.7 V (0R if the LED has its own resistor)."
+	(text "- No external BMS (removed Rev 1.2D). Cell protection = LilyGO U7 SGM41101 (low-side, BATN-PCKN);\n  charging = LilyGO U6 CN3165. The LilyGO onboard 18650 holder must stay EMPTY/removed.\n- BAT_NEG (cell -) must NEVER touch carrier GND: it goes only to J9.2 -> LilyGO BT1 - pad (U7 BATN).\n  Carrier GND = LilyGO GND = U7 PCKN, so all carrier load current returns through U7.\n- C1 + C2 at J9 absorb 1.5-2 A LTE bursts; J9 -> LilyGO battery input, AWG20/22 < 10 cm.\n- R3: button LED ~5 mA @ 3.7 V (0R if the LED has its own resistor)."
 		(exclude_from_sim no)
 		(at 17.78 108 0)
 		(effects
@@ -3559,12 +3408,6 @@
 		(uuid "b4eed175-621a-4509-95df-a782dd5b8cd7")
 	)
 	(junction
-		(at 81.28 68.58)
-		(diameter 0.9144)
-		(color 0 0 0 0)
-		(uuid "c288d0f1-3a1c-417b-84bf-05c8d707d92a")
-	)
-	(junction
 		(at 294.64 45.72)
 		(diameter 0.9144)
 		(color 0 0 0 0)
@@ -3596,6 +3439,26 @@
 	)
 	(wire
 		(pts
+			(xy 58.42 60.96) (xy 78.74 60.96)
+		)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(uuid "b5dc69ab-0a9a-4f8b-92f3-31d8b40a38b3")
+	)
+	(label "BAT_NEG"
+		(at 170.18 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fa3286ab-396e-4203-8f71-9bebebd1e7bc")
+	)
+	(wire
+		(pts
 			(xy 35.56 154.94) (xy 38.1 154.94)
 		)
 		(stroke
@@ -3603,16 +3466,6 @@
 			(type default)
 		)
 		(uuid "018c206c-f264-4fed-b603-6d236b465121")
-	)
-	(wire
-		(pts
-			(xy 170.18 93.98) (xy 170.18 99.06)
-		)
-		(stroke
-			(width 0.1524)
-			(type default)
-		)
-		(uuid "050293f1-da93-4899-ad2f-2645f308e905")
 	)
 	(wire
 		(pts
@@ -4056,7 +3909,7 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 68.58) (xy 58.42 68.58)
+			(xy 33.02 68.58) (xy 45.72 68.58)
 		)
 		(stroke
 			(width 0.1524)
@@ -4366,16 +4219,6 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 68.58) (xy 81.28 68.58)
-		)
-		(stroke
-			(width 0.1524)
-			(type default)
-		)
-		(uuid "fb23c3e6-22a1-4ece-bd26-d55085c0581e")
-	)
-	(wire
-		(pts
 			(xy 294.64 66.04) (xy 294.64 45.72)
 		)
 		(stroke
@@ -4393,16 +4236,6 @@
 			(type default)
 		)
 		(uuid "fe1dad24-f6ab-4acc-b905-a94a8b04151f")
-	)
-	(label "BMS_P+"
-		(at 88.9 60.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "358195c0-6a7b-4047-b062-7aedaff0a6f9")
 	)
 	(label "IGN_FUSED"
 		(at 56.13 152.4 0)
@@ -7052,7 +6885,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "JST XH 2-pin vertical header (B2B-XH-A): external 18650 holder link to the LilyGO former onboard BT1 pads. 1 = VBAT_PROT (cell + after J8 power button) -> LilyGO BT1 + (net BAT); 2 = BAT_NEG (cell -) -> LilyGO BT1 - (U7 SGM41101 BATN). Pin 2 must never be tied to carrier GND."
 			(at 182.88 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -7452,7 +7285,7 @@
 				)
 			)
 		)
-		(property "Description" "Single-cell battery"
+		(property "Description" "18650 single-cell holder on the carrier (replaces the LilyGO onboard BT1 holder). No external BMS: protection by LilyGO U7 SGM41101, charging by LilyGO U6 CN3165, via J8 (power button) and J9."
 			(at 35.56 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -7959,83 +7792,6 @@
 			(project "Fleet_Device_Carrier_SMD_2Layer"
 				(path "/49d7182a-c687-4716-a514-f679f1bde444/505cb05d-8f35-4010-b305-06844d7f1315"
 					(reference "R26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 170.18 99.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7db93a69-8fbd-4884-a025-380342673777")
-		(property "Reference" "#PWR207"
-			(at 172.72 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 170.18 103.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 172.72 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 172.72 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "62fa66de-f9a3-4722-b524-8b26d6143fa9")
-		)
-		(instances
-			(project "Fleet_Device_Carrier_SMD_2Layer"
-				(path "/49d7182a-c687-4716-a514-f679f1bde444/505cb05d-8f35-4010-b305-06844d7f1315"
-					(reference "#PWR207")
 					(unit 1)
 				)
 			)
@@ -10101,102 +9857,6 @@
 			(project "Fleet_Device_Carrier_SMD_2Layer"
 				(path "/49d7182a-c687-4716-a514-f679f1bde444/505cb05d-8f35-4010-b305-06844d7f1315"
 					(reference "#PWR210")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Fleet_Device:BMS_1S_Strip")
-		(at 68.58 64.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e779a7fe-602d-48a7-bf15-e7b77786da55")
-		(property "Reference" "U2"
-			(at 68.58 56.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BMS_1S_Strip"
-			(at 68.58 73.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Fleet_Device:BMS_1S_Strip_30x3.7mm"
-			(at 71.12 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "1S Li-ion protection strip 30 x 3.7 mm, DW01A + FS8205A, 3-4 A, 4 bottom pads (B+, P+, P-, B-)"
-			(at 71.12 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "30x3.7 mm DW01A+FS8205A strip"
-			(at 71.12 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7913984b-efae-4c11-955f-041c33992cc3")
-		)
-		(pin "2"
-			(uuid "81c35e34-e3a6-460f-8f20-dde2b509d64a")
-		)
-		(pin "3"
-			(uuid "7ac3f1bb-b7f3-4b21-8d02-250309a28453")
-		)
-		(pin "4"
-			(uuid "7b4d0c16-7239-486d-9802-8686957eca84")
-		)
-		(instances
-			(project "Fleet_Device_Carrier_SMD_2Layer"
-				(path "/49d7182a-c687-4716-a514-f679f1bde444/505cb05d-8f35-4010-b305-06844d7f1315"
-					(reference "U2")
 					(unit 1)
 				)
 			)

@@ -58,7 +58,7 @@ VBOOST_12V6 ─┬─ C6 220µ/25V, C7 100n ─ GND
 | K1 | Omron G2R-1-12VDC (standard, DC coil) | [DS] 12 VDC: 43.6 mA, 275 Ω ±10 % at 23 °C coil; must-operate ≤ 70 % (8.4 V) and must-release ≥ 15 % at 23 °C; max voltage 170 % at 23 °C. [DS-typ] "Ambient temperature vs. maximum coil voltage" (DC: 170 % to 30 °C, linear to **110 % at 70 °C**) and "ambient temperature vs. must-operate voltage" (5-relay sample) | Omron G2R datasheet (k013) |
 
 ## 3. Assumptions not guaranteed by any datasheet
-1. Battery: 1S Li-ion, 4.20 V full, 3.70 V nominal, **3.00 V minimum analysed** (= MC34063A minimum VCC; the cell and BMS cut-off are undocumented).
+1. Battery: 1S Li-ion, 4.20 V full, 3.70 V nominal, **3.00 V minimum analysed** (= MC34063A minimum VCC; the cell cut-off is set by the LilyGO U7 SGM41101 protector since the external BMS was removed on 2026-12-25 — threshold not verified).
 2. Copper coil tempco +0.393 %/K; must-operate voltage assumed to scale with coil resistance (approximation).
 3. Relay coil temperature at pull-in: equal to ambient for a cold start; ambient + self-heating for a hot restart (self-heating is **not published** for G2R in this datasheet).
 4. SS14 VF ≈ 0.30 V + 0.20…0.25 Ω·I; switch VCE(sat) ≈ 0.15 V + 0.30 Ω·I (typ) / 0.30 V + 0.40 Ω·I (worst).
@@ -208,7 +208,7 @@ The model (`analysis/mc34063a_boost_model.py`) is a Python time-step implementat
 - **Switching and parasitics:**
   - Switching transition losses and ringing.
   - Layout parasitics.
-  - The supply impedance of the battery, BMS and C1/C3 (treated as near-ideal).
+  - The supply impedance of the battery, the LilyGO U7 protector FET (in the GND return) and C1/C3 (treated as near-ideal).
 - **Inductor:** the inductance curve is the digitised **typical** Sumida curve with a uniform tolerance scale; DCR is fixed.
 - **Output capacitor:** C6 capacitance is fixed (no −20 % tolerance, ageing or temperature); ESR is assumed; C7 is neglected.
 - **Relay coil:** the coil inductance is that of a related G2R variant, used for the switch-on transient only.

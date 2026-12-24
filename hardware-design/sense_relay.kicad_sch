@@ -2253,7 +2253,7 @@
 		)
 		(uuid "b6616ec8-b365-4142-b39b-de97a7bf833c")
 	)
-	(text "1. All footprints on F.Cu, SMD parts + THT connectors/relay/LilyGO sockets. B.Cu free of parts.\n2. Widths: battery path >= 2.5 mm; 12/24 V inputs and boost >= 1.5 mm; 3V3/5V rails 0.8 mm; signals 0.35-0.5 mm.\n3. Starter paths K1 COM/NO, J11, J10.3/J10.4: >= 5.0 mm on both layers, via-stitched, mask opening for tinning.\n4. GND pour (stitched ~10 mm) and separate GND_VEH island; >= 3 mm gap, LTV-817S bodies straddle it.\n5. U2 BMS strip: F.Cu keep-out between its pads (rule areas inside the footprint).\n6. C1 + C2 directly at J9; short J9 -> LilyGO battery leads (AWG20/22).\n7. LilyGO header spacing from the LilyGO dimension drawing; 18650 holder outside the module outline.\n8. Min clearance 0.3 mm (0.4 mm power, 1.0 mm starter); annular ring >= 0.3 mm."
+	(text "1. All footprints on F.Cu, SMD parts + THT connectors/relay/LilyGO sockets. B.Cu free of parts.\n2. Widths: battery path >= 2.5 mm; 12/24 V inputs and boost >= 1.5 mm; 3V3/5V rails 0.8 mm; signals 0.35-0.5 mm.\n3. Starter paths K1 COM/NO, J11, J10.3/J10.4: >= 5.0 mm on both layers, via-stitched, mask opening for tinning.\n4. GND pour (stitched ~10 mm) and separate GND_VEH island; >= 3 mm gap, LTV-817S bodies straddle it.\n5. No external BMS (U2 removed): cell protection = LilyGO U7 SGM41101, BAT_NEG only to J9.2.\n6. C1 + C2 directly at J9; short J9 -> LilyGO battery leads (AWG20/22).\n7. LilyGO header spacing from the LilyGO dimension drawing; 18650 holder outside the module outline.\n8. Min clearance 0.3 mm (0.4 mm power, 1.0 mm starter); annular ring >= 0.3 mm."
 		(exclude_from_sim no)
 		(at 17.78 195.58 0)
 		(effects

@@ -127,6 +127,39 @@ None of these has been tested on hardware yet.
   - **PENDING physical verification:** fit both mating housings (XHP-6, XHP-9) on an assembled board and unplug each with the other in place. Check the enclosure clearance below the bottom side (no enclosure model exists), cable bend radius and the H8 screw head.
 - Render: `renders/J3_J6_bottom_3d_Rev1.2D.png`.
 
+## 10. External BMS removed — FIXED 2026-12-25 (bench verification required)
+Details: `BATTERY_POWER_ARCHITECTURE.md`.
+
+- **Removed:**
+  - U2 BMS strip (DW01A + FS8205A) and its footprint, including the rule areas inside the footprint;
+  - net BMS_P+;
+  - the U2 P− → GND connection;
+  - silkscreen "BMS 1S – NO COPPER UNDER STRIP" and the U2 "P+" / "B−" labels.
+- **Kept:**
+  - BT1 (carrier 18650 holder), which now replaces the LilyGO onboard holder;
+  - J8 latching power button, still the master switch, now in the cell + line;
+  - C1/C2, the boost converter, buzzer and test pads on VBAT_PROT.
+- **J9 (B2B-XH-A):**
+  - pin 1 = VBAT_PROT → LilyGO former BT1 + (net BAT);
+  - **pin 2 = BAT_NEG (cell −) → LilyGO former BT1 − (U7 BATN)**. It was GND.
+- **LilyGO topology verified** from `T-A7670X-S3-Standard_Rev1.0.pdf`, POWER sheet:
+  - BT1+ = BAT (CN3165 BAT, SW3 common);
+  - BT1− = U7 SGM41101 BATN, with PCKN = GND;
+  - SW3 switches BAT → VBAT.
+
+  U7 is a low-side protector. Cell − is therefore kept off carrier GND, and every carrier load returns through LilyGO GND and U7. No path bypasses U7. LilyGO header J1-16 (BAT) stays DNC, so there is no parallel battery path.
+- **ERC** (`ERC_Report_Rev1.2D_2026-12-25_BMS-Removed.rpt`): 0 errors; 1 warning = the existing excluded U3 / #FLG202 marker (#FLG202 is kept on GND).
+- **DRC** (`DRC_Report_Rev1.2D_2026-12-25_BMS-Removed.rpt`, `--schematic-parity --severity-all`): 0 errors, 0 unconnected pads, 0 parity errors, 1 warning (`logo` library, pre-existing).
+- **Netlist:** 66 → 65 nets. Only BMS_P+ (removed), VBAT_RAW (BT1.1 + J8.1), BAT_NEG (BT1.2 + J9.2) and GND (minus J9.2 and U2.3) changed.
+
+**Bench verification still required (PENDING):**
+1. **Ship mode:** after fitting the cell, activate the LilyGO protector with USB-C (ESP-USB) before battery operation, as described in the LilyGO README. Repeat after each cell replacement.
+2. **Inrush at J8 ON:** closing J8 charges C1 (1000 µF) and C3 (220 µF) through U7. Confirm that U7 does not trip on short-circuit or over-current detection.
+3. **Total load through U7:** LilyGO LTE bursts (1.5–2 A), plus the boost start-up peak (≤ ≈ 1.45 A [MODEL]), plus the buzzer must stay below the U7 trip level (README: over-discharge current 4.6 A). Confirm on the bench.
+4. **J9 wiring:** confirm J9.1 → LilyGO BT1 + pad and J9.2 → BT1 − pad with a meter before inserting a cell. A reversed connection puts the cell across the LilyGO in reverse.
+5. **LilyGO SW3:** keep it ON (J8 is the master switch). With SW3 OFF and J8 ON, the carrier boost and buzzer circuits still draw quiescent current.
+6. **SGM41101 thresholds** (OVP/UVP voltages, trip currents) not checked against the SGM41101 datasheet. **No safety standard or certification is claimed.**
+
 ## 9. Superseded statements (history)
 - **L3 history:**
   1. CDRH127 placeholder (rev. 1).
@@ -145,3 +178,4 @@ None of these has been tested on hardware yet.
 - Rev. 1 said "no copper thickness specified" and "ERC error pending". **Superseded** by the 2 oz stackup (§7) and the documented exclusion (§5).
 - TP203 silkscreen "START" (2026-12-22) → **"BYPASS"** (2026-12-24), footprint/symbol value `DIAG_START` → `DIAG_BYPASS`. Same net (BYPASS_SENSE).
 - "≈ 5 mm" starter neck → ≈ 3.1 mm after the connector reposition (§3.2).
+- External 1S BMS U2 (DW01A + FS8205A) removed 2026-12-25 (§10). All earlier statements about "BMS P+ / P−" and the U2 keep-out are superseded.
