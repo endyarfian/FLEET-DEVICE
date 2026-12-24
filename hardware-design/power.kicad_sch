@@ -3439,26 +3439,6 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 60.96) (xy 78.74 60.96)
-		)
-		(stroke
-			(width 0.1524)
-			(type default)
-		)
-		(uuid "b5dc69ab-0a9a-4f8b-92f3-31d8b40a38b3")
-	)
-	(label "BAT_NEG"
-		(at 170.18 93.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "fa3286ab-396e-4203-8f71-9bebebd1e7bc")
-	)
-	(wire
-		(pts
 			(xy 35.56 154.94) (xy 38.1 154.94)
 		)
 		(stroke
@@ -3809,16 +3789,6 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 60.96) (xy 124.46 60.96)
-		)
-		(stroke
-			(width 0.1524)
-			(type default)
-		)
-		(uuid "8682100f-cb75-4633-ad58-030d8c647fa1")
-	)
-	(wire
-		(pts
 			(xy 355.6 71.12) (xy 370.84 71.12)
 		)
 		(stroke
@@ -4159,7 +4129,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 60.96) (xy 58.42 60.96)
+			(xy 55.88 60.96) (xy 124.46 60.96)
 		)
 		(stroke
 			(width 0.1524)
@@ -4276,6 +4246,16 @@
 			(justify left bottom)
 		)
 		(uuid "9226e60b-33f2-4e12-8e33-03769df587d0")
+	)
+	(label "BAT_NEG"
+		(at 170.18 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fa3286ab-396e-4203-8f71-9bebebd1e7bc")
 	)
 	(global_label "IGN_OPTO_A"
 		(shape output)
@@ -4716,17 +4696,6 @@
 				)
 			)
 		)
-		(property "Note" "Boost input bulk, low-ESR 8x10.5 (same part as C6)"
-			(at 238.76 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Datasheet" ""
 			(at 238.76 57.15 0)
 			(hide yes)
@@ -4740,6 +4709,17 @@
 		)
 		(property "Description" "Polarized capacitor"
 			(at 238.76 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Boost input bulk, low-ESR 8x10.5 (same part as C6)"
+			(at 238.76 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

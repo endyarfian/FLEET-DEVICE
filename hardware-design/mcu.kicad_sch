@@ -784,6 +784,129 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
 				(offset 1.016)
@@ -3812,129 +3935,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:TestPoint"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.762)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "TP"
-				(at 0 6.858 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TestPoint"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "test point"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "test point tp"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Pin* Test*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TestPoint_0_1"
-				(circle
-					(center 0 3.302)
-					(radius 0.762)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "TestPoint_1_1"
-				(pin passive line
-					(at 0 0 90)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 	)
 	(rectangle
 		(start 15.24 20.32)
@@ -4345,6 +4345,17 @@
 		)
 		(uuid "4bfd7a25-7895-4e09-b7c6-5eddbd320fbd")
 	)
+	(text "Carrier PCB pads TP101-TP103, 2.0 mm round SMD, 5.08 mm pitch, logic side of the isolation barrier.\nNOT AVAILABLE on the carrier (checked against this sheet + LilyGO T-A7670X-S3-Standard header map):\n - UART TX/RX: UART0 IO43/IO44 are used as TFT_MISO / FP_WAKE (R503 CMOS output) -> no pads;\n   all other header GPIOs are DNC. Console + flashing = LilyGO native USB-CDC (IO19/IO20).\n - EN / RST: not on J1/J2 -> use the LilyGO RST button.\n - BOOT (IO0, J1-9): on the header but kept DNC: shortest route to an accessible spot = 42 mm + via\n   on a strap pin, ending beside the module edge -> use the LilyGO BOOT button. See CONTACT_PAD_PINOUT.md."
+		(exclude_from_sim no)
+		(at 17.272 251.714 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "55f5fe83-5cb2-4fcd-8e13-46ccbe2f5899")
+	)
 	(text "CS"
 		(exclude_from_sim no)
 		(at 284.48 42.68 0)
@@ -4634,6 +4645,17 @@
 			(justify left top)
 		)
 		(uuid "bb8f7c32-2ae8-420c-bd5b-be2ebb57e189")
+	)
+	(text "MAINTENANCE CONTACT PADS (group MAINT) (added on Rev 1.2D baseline)"
+		(exclude_from_sim no)
+		(at 17.78 204.978 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc07fe35-4423-42c4-84e9-66d605ed96eb")
 	)
 	(text "GND"
 		(exclude_from_sim no)
@@ -5166,6 +5188,16 @@
 	)
 	(wire
 		(pts
+			(xy 86.36 223.52) (xy 86.36 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4436079b-791e-4183-9e62-be993adfaa63")
+	)
+	(wire
+		(pts
 			(xy 274.32 91.44) (xy 215.9 91.44)
 		)
 		(stroke
@@ -5326,6 +5358,16 @@
 	)
 	(wire
 		(pts
+			(xy 45.72 223.52) (xy 45.72 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8210d4b0-1f0c-4fb3-b50e-5a73ad6ee770")
+	)
+	(wire
+		(pts
 			(xy 83.82 71.12) (xy 71.12 71.12)
 		)
 		(stroke
@@ -5433,6 +5475,16 @@
 			(type default)
 		)
 		(uuid "9c202a2d-abeb-450c-b03a-25d92f1ba085")
+	)
+	(wire
+		(pts
+			(xy 66.04 218.44) (xy 66.04 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d617e47-ad92-4d48-9b94-bc54a82b8301")
 	)
 	(wire
 		(pts
@@ -6388,6 +6440,83 @@
 			(project "Fleet_Device_Carrier_SMD_2Layer"
 				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
 					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 45.72 220.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "144afe30-97d4-4703-8a6b-3b2a5bb84bf3")
+		(property "Reference" "#PWR901"
+			(at 45.72 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBAT_PROT"
+			(at 45.72 217.424 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 45.72 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a531f1a1-fb1c-46b8-b1ae-bf57c63b54bd")
+		)
+		(instances
+			(project "Fleet_Device_Carrier_SMD_2Layer"
+				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
+					(reference "#PWR901")
 					(unit 1)
 				)
 			)
@@ -7791,6 +7920,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VCC")
+		(at 86.36 220.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "55b0264b-c741-4aca-a155-5117bcd347ee")
+		(property "Reference" "#PWR903"
+			(at 86.36 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC_3V3"
+			(at 86.36 217.424 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 86.36 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 86.36 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9f16b475-c9a6-4109-af1f-2aacab874468")
+		)
+		(instances
+			(project "Fleet_Device_Carrier_SMD_2Layer"
+				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
+					(reference "#PWR903")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic:Conn_01x09")
 		(at 279.4 48.26 0)
 		(unit 1)
@@ -7918,6 +8124,104 @@
 			(project "Fleet_Device_Carrier_SMD_2Layer"
 				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
 					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 66.04 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5de88004-f368-4aa6-9457-00bdedf0b221")
+		(property "Reference" "TP102"
+			(at 66.04 211.582 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MAINT_GND"
+			(at 66.04 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
+			(at 71.12 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Logic/battery GND reference (NOT vehicle GND_VEH)"
+			(at 66.04 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Purpose" "Logic/battery GND reference (NOT vehicle GND_VEH)"
+			(at 71.12 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Group" "MAINTENANCE"
+			(at 71.12 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f1340e03-91c7-4cce-85bb-fb305be5fca5")
+		)
+		(instances
+			(project "Fleet_Device_Carrier_SMD_2Layer"
+				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
+					(reference "TP102")
 					(unit 1)
 				)
 			)
@@ -8380,6 +8684,83 @@
 			(project "Fleet_Device_Carrier_SMD_2Layer"
 				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
 					(reference "#PWR134")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 66.04 220.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "702b4216-3a13-4fea-baf3-e9031aa7f97d")
+		(property "Reference" "#PWR902"
+			(at 66.04 227.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 66.04 224.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 66.04 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 66.04 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0e670fcb-719f-47e7-88bb-3ada29714bec")
+		)
+		(instances
+			(project "Fleet_Device_Carrier_SMD_2Layer"
+				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
+					(reference "#PWR902")
 					(unit 1)
 				)
 			)
@@ -10049,6 +10430,106 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 45.72 223.52 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b7d64c48-fbf9-4ea8-b9cc-5c05b0715845")
+		(property "Reference" "TP101"
+			(at 48.26 225.552 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "MAINT_BAT"
+			(at 48.26 228.092 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
+			(at 40.64 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Protected battery 3.0-4.2 V (BMS output, after power switch)"
+			(at 45.72 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Purpose" "Protected battery 3.0-4.2 V (BMS output, after power switch)"
+			(at 40.64 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Group" "MAINTENANCE"
+			(at 40.64 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d8cad6d0-c9d1-4941-b3d3-2995ef2a8cd6")
+		)
+		(instances
+			(project "Fleet_Device_Carrier_SMD_2Layer"
+				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
+					(reference "TP101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 60.96 134.62 0)
 		(unit 1)
@@ -11159,6 +11640,106 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 86.36 223.52 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e74ccf9c-1dbb-4186-aa18-9be009b5c369")
+		(property "Reference" "TP103"
+			(at 88.9 225.552 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "MAINT_3V3"
+			(at 88.9 228.092 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
+			(at 81.28 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. LilyGO 3.3 V output (logic supply)"
+			(at 86.36 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Purpose" "LilyGO 3.3 V output (logic supply)"
+			(at 81.28 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Group" "MAINTENANCE"
+			(at 81.28 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4e9a3bf3-c829-4319-9b0d-a26afbea1941")
+		)
+		(instances
+			(project "Fleet_Device_Carrier_SMD_2Layer"
+				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
+					(reference "TP103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 378.46 81.28 0)
 		(unit 1)
@@ -11426,478 +12007,5 @@
 				)
 			)
 		)
-	)
-	(text "MAINTENANCE CONTACT PADS (group MAINT) (added on Rev 1.2D baseline)"
-		(exclude_from_sim no)
-		(at 25.4 205.74 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left bottom)
-		)
-		(uuid "bc07fe35-4423-42c4-84e9-66d605ed96eb")
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 45.72 223.52 180)
-		(unit 1)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "b7d64c48-fbf9-4ea8-b9cc-5c05b0715845")
-		(property "Reference" "TP101"
-			(at 48.26 225.552 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "MAINT_BAT"
-			(at 48.26 228.092 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 40.64 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Purpose" "Protected battery 3.0-4.2 V (BMS output, after power switch)"
-			(at 40.64 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Group" "MAINTENANCE"
-			(at 40.64 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 40.64 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Protected battery 3.0-4.2 V (BMS output, after power switch)"
-			(at 45.72 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project "Fleet_Device_Carrier_SMD_2Layer"
-				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
-					(reference "TP101")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 45.72 223.52) (xy 45.72 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8210d4b0-1f0c-4fb3-b50e-5a73ad6ee770")
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 45.72 220.98 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "144afe30-97d4-4703-8a6b-3b2a5bb84bf3")
-		(property "Reference" "#PWR901"
-			(at 45.72 224.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "VBAT_PROT"
-			(at 45.72 217.424 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 45.72 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 45.72 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 45.72 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project "Fleet_Device_Carrier_SMD_2Layer"
-				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
-					(reference "#PWR901")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 66.04 218.44 0)
-		(unit 1)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "5de88004-f368-4aa6-9457-00bdedf0b221")
-		(property "Reference" "TP102"
-			(at 66.04 211.582 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MAINT_GND"
-			(at 66.04 213.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 71.12 218.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Purpose" "Logic/battery GND reference (NOT vehicle GND_VEH)"
-			(at 71.12 218.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Group" "MAINTENANCE"
-			(at 71.12 218.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 71.12 218.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. Logic/battery GND reference (NOT vehicle GND_VEH)"
-			(at 66.04 218.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project "Fleet_Device_Carrier_SMD_2Layer"
-				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
-					(reference "TP102")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 66.04 218.44) (xy 66.04 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9d617e47-ad92-4d48-9b94-bc54a82b8301")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 66.04 220.98 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "702b4216-3a13-4fea-baf3-e9031aa7f97d")
-		(property "Reference" "#PWR902"
-			(at 66.04 227.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 66.04 224.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 66.04 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 66.04 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 66.04 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project "Fleet_Device_Carrier_SMD_2Layer"
-				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
-					(reference "#PWR902")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 86.36 223.52 180)
-		(unit 1)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "e74ccf9c-1dbb-4186-aa18-9be009b5c369")
-		(property "Reference" "TP103"
-			(at 88.9 225.552 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "MAINT_3V3"
-			(at 88.9 228.092 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 81.28 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Purpose" "LilyGO 3.3 V output (logic supply)"
-			(at 81.28 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Group" "MAINTENANCE"
-			(at 81.28 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 81.28 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "MAINTENANCE contact pad: 2.0 mm SMD test pad, no paste, F.Mask open. LilyGO 3.3 V output (logic supply)"
-			(at 86.36 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project "Fleet_Device_Carrier_SMD_2Layer"
-				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
-					(reference "TP103")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 86.36 223.52) (xy 86.36 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4436079b-791e-4183-9e62-be993adfaa63")
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 86.36 220.98 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "55b0264b-c741-4aca-a155-5117bcd347ee")
-		(property "Reference" "#PWR903"
-			(at 86.36 224.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "VCC_3V3"
-			(at 86.36 217.424 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 86.36 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 86.36 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 86.36 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project "Fleet_Device_Carrier_SMD_2Layer"
-				(path "/49d7182a-c687-4716-a514-f679f1bde444/a1d13d89-f547-4e8f-9269-db261206baed"
-					(reference "#PWR903")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "Carrier PCB pads TP101-TP103, 2.0 mm round SMD, 5.08 mm pitch, logic side of the isolation barrier.\nNOT AVAILABLE on the carrier (checked against this sheet + LilyGO T-A7670X-S3-Standard header map):\n - UART TX/RX: UART0 IO43/IO44 are used as TFT_MISO / FP_WAKE (R503 CMOS output) -> no pads;\n   all other header GPIOs are DNC. Console + flashing = LilyGO native USB-CDC (IO19/IO20).\n - EN / RST: not on J1/J2 -> use the LilyGO RST button.\n - BOOT (IO0, J1-9): on the header but kept DNC: shortest route to an accessible spot = 42 mm + via\n   on a strap pin, ending beside the module edge -> use the LilyGO BOOT button. See CONTACT_PAD_PINOUT.md."
-		(exclude_from_sim no)
-		(at 25.4 238.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "55f5fe83-5cb2-4fcd-8e13-46ccbe2f5899")
 	)
 )

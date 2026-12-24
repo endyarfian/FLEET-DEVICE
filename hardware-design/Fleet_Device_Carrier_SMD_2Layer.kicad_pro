@@ -266,7 +266,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "1.2"
+      "sch_revision": "1.2D"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -288,7 +288,7 @@
   "erc": {
     "erc_exclusions": [
       [
-        "pin_to_pin|2895600|762000|57b3babf-eb35-4850-8476-c1d8b7ea8a74|81b76a46-a87c-4578-98a2-efcd7b9bf801|/49d7182a-c687-4716-a514-f679f1bde444/505cb05d-8f35-4010-b305-06844d7f1315/|/49d7182a-c687-4716-a514-f679f1bde444/505cb05d-8f35-4010-b305-06844d7f1315/|/49d7182a-c687-4716-a514-f679f1bde444/505cb05d-8f35-4010-b305-06844d7f1315/",
+        "pin_to_pin|2895600|762000|57b3babf-eb35-4850-8476-c1d8b7ea8a74|81b76a46-a87c-4578-98a2-efcd7b9bf801|/49d7182a-c687-4716-a514-f679f1bde444/505cb05d-8f35-4010-b305-06844d7f1315|/49d7182a-c687-4716-a514-f679f1bde444/505cb05d-8f35-4010-b305-06844d7f1315|/49d7182a-c687-4716-a514-f679f1bde444/505cb05d-8f35-4010-b305-06844d7f1315",
         "Rev 1.2D: U3 (MC34063A) pin 2 SwE is intentionally tied to GND (boost topology, onsemi step-up application). GND is driven by PWR_FLAG #FLG202; the open-emitter vs power-output pin-type conflict is a symbol pin-type artefact, not a wiring fault. Single-marker exclusion; global pin types/matrix unchanged."
       ]
     ],
