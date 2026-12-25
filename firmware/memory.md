@@ -365,3 +365,27 @@ Immutable detailed record: `firmware/tests/stage-1/REPORT-2026-12-26-st7789-inve
 - Remaining Stage 1 work: confirm full text/background appearance and geometry on both panels; capture controller/init serial output; perform the planned 10-minute soak; qualify GPIO37 backlight electrical loading and SPI operating margin.
 - Safety remains unchanged: GPIO21 forced LOW/OFF, OEM starter path disconnected. GPIO37 is driven HIGH in current diagnostic firmware and its direct-drive current/electrical margin remain unqualified.
 - Immutable evidence: `tests/stage-1/REPORT-2026-12-26-st7789-inversion-visual-confirmation.md`.
+
+
+### Stage 1 — physical display and 10-minute stability acceptance (2026-12-26)
+**Functional TFT validation: PASS by operator confirmation for both ST7789 and ILI9341 modules.**
+
+Operator reports the following results after runtime auto-detection, controller-specific initialization, and the ST7789 inversion correction:
+- Text is white on a black background.
+- The four corner markers are visible in green, red, blue, and white respectively.
+- A 1 px white perimeter line is visible.
+- Both displays remained powered and visually stable for 10 minutes.
+- Operator explicitly waived backlight current-consumption measurement; it is not a Stage 1 acceptance requirement.
+
+This closes the remaining operator-reported visual checks and 10-minute functional soak. Stage 1 TFT functional acceptance is therefore PASS for the two tested modules, using the same runtime auto-detect firmware.
+
+Evidence boundary and retained risks:
+- PASS is based on operator-reported physical observations; no photographs, instrument logs, or independent measurement were supplied in this update.
+- Backlight current consumption was intentionally not measured, per operator decision.
+- GPIO37 directly drives the TFT LED/backlight pin in the tested setup. Its current capability, electrical margin, and long-term reliability are not established by the 10-minute visual test. Do not interpret functional PASS as electrical qualification or production safety approval.
+- SPI margin beyond the tested configured operating condition is not independently characterized.
+- No change to hardware-design/, pin mapping, connector order, or wiring was made.
+- GPIO21 / RELAY_CTRL remains forced LOW/OFF; keep the OEM starter relay path disconnected during diagnostics.
+- Keep display::ST7789_IPS = false; do not introduce additional inversion or RGB/BGR changes without new evidence.
+
+Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-acceptance.md.
