@@ -101,6 +101,7 @@ void setup() {
         Serial.printf("[TFT] Ready: %s\n", displayManager.controllerName());
         displayManager.renderDiagnosticPattern();
     }
+    displayManager.printDiagnosticReport();
 #else
     Serial.println("[MODE] SAFE INPUT MONITOR");
 #endif
