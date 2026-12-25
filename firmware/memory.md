@@ -351,3 +351,17 @@ Expected if the hypothesis is correct: ST7789 now matches ILI9341's displayed ba
 Safety unchanged: GPIO21 forced LOW/OFF, OEM starter path disconnected. GPIO37 is driven HIGH by current diagnostic firmware; current/electrical margin remains unqualified. Stop on abnormal heating, current, 3V3 sag, smell or instability.
 
 Immutable detailed record: `firmware/tests/stage-1/REPORT-2026-12-26-st7789-inversion-correction.md`.
+
+
+## Stage 1 — operator confirms uniform TFT colors after ST7789 inversion change (2026-12-26)
+
+**Visual color consistency: operator-confirmed PASS for the tested panels. Full Stage 1 qualification remains PENDING.**
+
+- Following the change of `display::ST7789_IPS` from `true` to `false`, the operator confirmed that the colors are now uniform between the ST7789 and ILI9341 modules.
+- This is physical operator evidence that the inversion correction resolved the previously observed complementary color presentation.
+- Do not infer from the short confirmation alone that text/background polarity, RGB order across every test patch, rotation, offsets, clipping, all corners, or long-duration stability have each been independently rechecked unless separately reported.
+- No further firmware or hardware changes were made for this confirmation.
+- Keep the ST7789 IPS setting at `false`; do not introduce additional inversion or RGB/BGR changes without new evidence.
+- Remaining Stage 1 work: confirm full text/background appearance and geometry on both panels; capture controller/init serial output; perform the planned 10-minute soak; qualify GPIO37 backlight electrical loading and SPI operating margin.
+- Safety remains unchanged: GPIO21 forced LOW/OFF, OEM starter path disconnected. GPIO37 is driven HIGH in current diagnostic firmware and its direct-drive current/electrical margin remain unqualified.
+- Immutable evidence: `tests/stage-1/REPORT-2026-12-26-st7789-inversion-visual-confirmation.md`.
