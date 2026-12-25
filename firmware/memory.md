@@ -181,3 +181,14 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter relay path remains disconnected throughout display diagnostics.
 - Immutable decision report: tests/stage-1/REPORT-2026-12-26-backlight-design-decision.md.
 - Physical backlight validation remains PENDING; no LED pin is to be energized until the circuit is inspected.
+
+
+### Stage 1 — GPIO37 backlight connection clarified (2026-12-26)
+**Operator clarification:** TFT backlight pin LED is connected directly to carrier GPIO37; no separate transistor/driver is present in this path.
+- Correct the previous assumption that GPIO37 is a driver-control signal for an external transistor. The actual described connection is direct GPIO37-to-TFT-LED.
+- Do not assume this is electrically safe merely because the screen requires backlight to be illuminated. The TFT module's LED current and onboard current-limiting arrangement are still unknown. A direct MCU GPIO connection can be overloaded if the module does not limit current.
+- Before enabling GPIO37, check whether the TFT module has onboard series resistance/current regulation or measure/limit the backlight current. Do not add a guessed resistor value or drive HIGH/PWM blindly.
+- If the module's LED input is already current-limited and its measured current is within a safe GPIO output budget, a controlled GPIO37 ON test may be considered. Otherwise use a suitable external driver/current-limited supply and revise hardware separately; do not silently change hardware-design files.
+- Firmware remains unchanged for now: GPIO37 backlight is not enabled in Stage 1. GPIO21 / RELAY_CTRL remains LOW/OFF and starter path disconnected.
+- Status: physical TFT bring-up PENDING; direct backlight path identified by operator, electrical suitability not yet verified.
+- Immutable report: `firmware/tests/stage-1/REPORT-2026-12-26-gpio37-direct-backlight-clarification.md`.
