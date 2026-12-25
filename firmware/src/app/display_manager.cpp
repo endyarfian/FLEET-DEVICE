@@ -49,6 +49,19 @@ void readIli9341DirectD3(SPIClass& spi, uint8_t* bytes) {
     readRegister(spi, 0xD3, bytes);
 }
 
+uint8_t readSingleByte(SPIClass& spi, uint8_t command) {
+    digitalWrite(pins::TFT_CS, HIGH);
+    delayMicroseconds(2);
+    digitalWrite(pins::TFT_CS, LOW);
+    digitalWrite(pins::TFT_DC, LOW);
+    spi.transfer(command);
+    digitalWrite(pins::TFT_DC, HIGH);
+    delayMicroseconds(2);
+    const uint8_t value = spi.transfer(0x00);
+    digitalWrite(pins::TFT_CS, HIGH);
+    return value;
+}
+
 uint8_t readIndexedByte(SPIClass& spi, uint8_t reg, uint8_t index) {
     // D9 index parameter is 0x10 + index; the selected register byte is read
     // in a separate CS transaction, matching indexed-read controller protocol.
@@ -95,12 +108,9 @@ void runRawDiagnostics() {
     readRegister(probeSpi, 0x04, rawProbe.st7789Rddid);
     readRegister(probeSpi, 0x09, rawProbe.st7789Status);
     readRegister(probeSpi, 0x0A, rawProbe.st7789PowerMode);
-    readRegister(probeSpi, 0xDA, rawProbe.st7789Rddid);
-    rawProbe.st7789Id1 = rawProbe.st7789Rddid[0];
-    readRegister(probeSpi, 0xDB, rawProbe.st7789Rddid);
-    rawProbe.st7789Id2 = rawProbe.st7789Rddid[0];
-    readRegister(probeSpi, 0xDC, rawProbe.st7789Rddid);
-    rawProbe.st7789Id3 = rawProbe.st7789Rddid[0];
+    rawProbe.st7789Id1 = readSingleByte(probeSpi, 0xDA);
+    rawProbe.st7789Id2 = readSingleByte(probeSpi, 0xDB);
+    rawProbe.st7789Id3 = readSingleByte(probeSpi, 0xDC);
 
     readIli9341DirectD3(probeSpi, rawProbe.ili9341DirectD3);
     for (uint8_t index = 0; index < 4; ++index) {
