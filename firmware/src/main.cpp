@@ -5,6 +5,7 @@
 
 #if defined(FLEET_STAGE_1_TFT)
 #include "app/display_manager.hpp"
+#include "config/display_config.hpp"
 #endif
 
 namespace {
