@@ -530,3 +530,39 @@ Expected serial markers:
 ```
 
 Operator procedure: pull latest `main`, build `stage-1` and `stage-0`, upload the same `stage-1` image, then capture one complete report for each module separately. Power OFF before swapping. Compare all twelve bytes and candidate offsets; retain exact logs. Build/upload/physical validation remain PENDING until operator evidence is received.
+
+
+## 22. Stage 1 — indexed controller ID follow-up (2026-12-26)
+
+**Implementation committed; build/upload/physical verification PENDING.**
+
+Operator supplied full register matrix captures for both modules.
+
+### ILI9341 module
+- `RDDID 0x04`: twelve zero bytes.
+- `RDDST 0x09`: `00 30 80` followed by zeros.
+- `RDDPM 0x0A`: `08` followed by zeros.
+- Direct `D3`: zeros except final captured byte `0F`.
+- Existing `D9 → 0x12 → D3`: `93` followed by eleven `FF` bytes.
+
+### ST7789 module
+- `RDDID 0x04`: `40 C0 D9 FF 80` followed by zeros.
+- `RDDST 0x09`: `00 30 80` followed by zeros.
+- `RDDPM 0x0A`: `08` followed by zeros.
+- Direct `D3` and indexed `D9 → 0x12 → D3`: zeros.
+
+The key interpretation is that `0x12` is the D9 selector for indexed byte 2 (`0x10 + 2`). The observed ILI9341 `0x93` therefore plausibly represents one indexed ID4 byte, not a complete ID. A known SPI register-read reference documents ILI9341 ID4 as requiring indexed reads and shows a four-byte example `41 00 93 41`; this is a protocol lead, not a guarantee for this module. See the ILI9341 indexed-read explanation and sample register values in the public reference linked in the engineering discussion.
+
+Firmware follow-up:
+- Read ILI9341 ID4 `0xD3` at indexes 0, 1, 2, 3 using D9 parameters `0x10`, `0x11`, `0x12`, `0x13`. D9 selector and D3 read are separate CS transactions.
+- Read ST7789 RDID1/RDID2/RDID3 commands `0xDA`, `0xDB`, `0xDC` as individual single-byte transactions.
+- Preserve the full direct D3 and common ST7789 register streams.
+- Continue to report UNKNOWN and skip display driver initialization until the complete signatures are validated on both modules.
+
+Expected additional serial markers:
+```text
+[TFT][MATRIX][100000Hz][ST7789_RDID_DA_DB_DC] xx xx xx
+[TFT][MATRIX][100000Hz][ILI9341_D3_INDEXED_D9_10_TO_13] xx xx xx xx
+```
+
+No wiring, pin assignment, connector order, or `hardware-design/` files changed. GPIO21 remains forced LOW/OFF and the OEM starter path remains disconnected. New build, upload, and physical verification are PENDING.
