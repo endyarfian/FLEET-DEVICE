@@ -1,6 +1,6 @@
 # Stage 1 — TFT Display Bring-up (ST7789 first, ILI9341 supported)
 
-**Status:** ST7789 and ILI9341 each passed basic physical rendering with their earlier controller-specific builds. Runtime auto-detection implementation is committed; clean build and same-image hardware verification are PENDING.  
+**Status:** ST7789 and ILI9341 each passed basic physical rendering with their earlier controller-specific builds. The current Stage 1 image is a raw SPI readback diagnostic; clean build and physical capture are PENDING.  
 **Target:** LilyGO T-A7670X-S3 Standard + Main Board Rev 1.2D.  
 **Display:** 2.8-inch, 240×320, SPI.  
 **Current physical module identified by operator:** ST7789.  
@@ -8,7 +8,7 @@
 
 ## 1. Objective and design decision
 
-One firmware source tree and one application-facing display API support either controller. The single `stage-1` build probes MISO/SDO at boot, then creates either the ST7789 or ILI9341 driver. There is no longer a separate `stage-1-ili9341` environment or build-time controller macro. Controller-specific initialization is isolated in `src/app/display_manager.cpp`; the application-facing API is `include/app/display_manager.hpp`.
+Long-term objective: one firmware image must support either controller. The current `stage-1` build is deliberately in SPI raw-diagnostic mode: it probes the bus at several frequencies, records MISO/SDO readback, reports UNKNOWN, and skips driver initialization. The earlier ID-based runtime auto-detection was not validated by the supplied physical logs, so it is disabled until the raw transaction behavior is understood. There is no separate `stage-1-ili9341` environment or build-time controller macro.
 
 Automatic identification depends on valid register readback. If the module does not return a trusted ID, firmware reports UNKNOWN and refuses to guess.
 
