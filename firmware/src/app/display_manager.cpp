@@ -176,8 +176,16 @@ constexpr uint16_t COLOR_CYAN = 0x07FF;
 } // namespace
 
 bool DisplayManager::begin() {
+    // GPIO37 is directly connected to the module LED pin per operator confirmation.
+    // Enable it before probing so an UNKNOWN ID does not leave the panel dark.
+    pinMode(pins::TFT_BACKLIGHT, OUTPUT);
+    digitalWrite(pins::TFT_BACKLIGHT, HIGH);
+    backlightEnabled_ = true;
+    Serial.printf("[TFT] Backlight direct GPIO%u: ON before controller probe\\n",
+                  pins::TFT_BACKLIGHT);
+
     Serial.println("[TFT] Runtime controller detection started");
-    Serial.printf("[TFT] Probe SPI=%lu Hz, CS=%u RST=%u DC=%u MOSI=%u SCK=%u MISO=%u\n",
+    Serial.printf("[TFT] Probe SPI=%lu Hz, CS=%u RST=%u DC=%u MOSI=%u SCK=%u MISO=%u\\n",
                   static_cast<unsigned long>(display::PROBE_SPI_FREQUENCY_HZ),
                   pins::TFT_CS, pins::TFT_RST, pins::TFT_DC,
                   pins::TFT_MOSI, pins::TFT_SCK, pins::TFT_MISO);
@@ -185,35 +193,39 @@ bool DisplayManager::begin() {
     const TftController controller = detectController();
     if (controller == TftController::Unknown) {
         controllerName_ = "UNKNOWN";
+        initialized_ = false;
+        Serial.println("[TFT] Driver init skipped: controller UNKNOWN; backlight remains ON");
         return false;
     }
 
     controllerName_ = (controller == TftController::ST7789) ? "ST7789" : "ILI9341";
     gfx_ = createDisplay(controller);
     if (gfx_ == nullptr) {
-        Serial.println("[TFT] ERROR: display driver allocation failed");
+        initialized_ = false;
+        Serial.println("[TFT] ERROR: display driver allocation failed; backlight remains ON");
         return false;
     }
 
-    // Carrier GPIO37 is directly wired to the TFT LED pin per operator confirmation.
-    // Keep the established Stage 1 behavior: OFF during init, ON only after success.
-    digitalWrite(pins::TFT_BACKLIGHT, LOW);
-    pinMode(pins::TFT_BACKLIGHT, OUTPUT);
-    Serial.printf("[TFT] Backlight direct GPIO%u: OFF during init\n", pins::TFT_BACKLIGHT);
-
-    const bool initialized = gfx_->begin(display::SPI_FREQUENCY_HZ);
-    if (initialized) {
-        digitalWrite(pins::TFT_BACKLIGHT, HIGH);
-        Serial.printf("[TFT] Backlight GPIO%u: ON\n", pins::TFT_BACKLIGHT);
-    } else {
-        digitalWrite(pins::TFT_BACKLIGHT, LOW);
-        Serial.println("[TFT] Backlight remains OFF because display init failed");
-    }
-    return initialized;
+    Serial.printf("[TFT] Driver init starting: %s at %lu Hz; backlight remains ON\\n",
+                  controllerName_,
+                  static_cast<unsigned long>(display::SPI_FREQUENCY_HZ));
+    initialized_ = gfx_->begin(display::SPI_FREQUENCY_HZ);
+    Serial.printf("[TFT] Driver init result: %s\\n", initialized_ ? "SUCCESS" : "FAILED");
+    Serial.printf("[TFT] Backlight GPIO%u: %s\\n",
+                  pins::TFT_BACKLIGHT, backlightEnabled_ ? "ON" : "OFF");
+    return initialized_;
 }
 
 const char* DisplayManager::controllerName() const {
     return controllerName_;
+}
+
+bool DisplayManager::initialized() const {
+    return initialized_;
+}
+
+bool DisplayManager::backlightEnabled() const {
+    return backlightEnabled_;
 }
 
 void DisplayManager::renderDiagnosticPattern() {
