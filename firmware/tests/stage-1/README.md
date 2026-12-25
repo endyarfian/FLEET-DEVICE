@@ -331,3 +331,16 @@ This supersedes the earlier proposed architecture that treated GPIO37 as a contr
 **Practical decision:** do not change the firmware to drive GPIO37 HIGH or PWM yet. First check whether the TFT module includes a series resistor/current regulator or measure its backlight current with a current-limited setup. Do not guess a resistor value or assume the GPIO can supply the LED current. If current is not limited to a safe GPIO level, the correct remedy is a separate driver/current-limited backlight supply and a hardware revision; do not alter `hardware-design/` without explicit authorization.
 
 The rest of the TFT mapping remains unchanged. GPIO21 / `RELAY_CTRL` stays LOW/OFF and the OEM starter relay path remains disconnected. Stage 1 physical display validation remains PENDING.
+
+
+## 20. Direct GPIO37 backlight firmware behavior (2026-12-26)
+
+The operator confirms TFT module pin `LED` is wired directly to carrier GPIO37. Stage 1 firmware now:
+
+1. Configures GPIO37 as output and holds it LOW/OFF during TFT initialization.
+2. If display initialization succeeds, drives GPIO37 HIGH to turn the backlight ON.
+3. If initialization fails, leaves GPIO37 LOW/OFF.
+
+This is ON/OFF only; PWM dimming is not part of this basic bring-up. Stage 0 is unaffected. GPIO21 / `RELAY_CTRL` remains LOW/OFF.
+
+The module's internal backlight current limiting has not been independently measured. On first power-up, watch for abnormal current, heating, 3V3 rail sag or instability and switch off if observed. Build/upload and physical TFT behavior remain to be verified by the operator.
