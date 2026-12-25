@@ -1,116 +1,89 @@
-# Stage 1 — TFT Test Report
+# Stage 1 — TFT Retest / Regression Report Template
 
-> Copy this file for each test session. Never overwrite previous evidence. Record actual observations; do not fill unknown values with assumptions.
+> Copy this file for each new session. Never overwrite a dated report. Record only observed facts; distinguish functional behavior from electrical qualification.
 
 ## 1. Session identity
 
-- Session ID:
 - Date/time:
 - Operator:
-- Repository branch:
-- Firmware commit SHA:
-- PlatformIO Core version:
-- OS:
-- Environment:
-- Hardware target:
+- Branch / firmware commit:
+- PlatformIO Core / environment:
 - LilyGO board marking / PCB revision:
 - Main Board revision:
-- Display manufacturer/model:
-- Display controller: ILI9341 / ST7789 / unknown
-- Display module markings:
-- Display module photo/evidence path:
-- Module pin labels and physical order:
+- Display module marking:
+- Display controller: ST7789 / ILI9341 / unknown
+- Evidence links or filenames:
 
-## 2. Electrical setup
+## 2. Test setup
 
-- Supply source:
-- TFT VCC measured:
-- Logic level compatibility confirmed:
-- GND continuity:
-- Backlight circuit description:
-- Backlight control polarity:
-- Backlight current (if measured):
-- SPI wiring continuity verified:
-- MISO present and connected:
+- Supply source and voltage:
+- TFT VCC:
+- Connector order confirmed:
+- SPI wiring checked:
+- Backlight wiring / GPIO37 configuration:
 - OEM starter path disconnected: Yes / No
-- GPIO21 / RELAY_CTRL remains isolated/LOW: Yes / No
-- Measurement instrument:
+- GPIO21 / RELAY_CTRL LOW/OFF: Yes / No
+- Notes / instruments used:
 
-## 3. Firmware/build
+## 3. Build and upload evidence
 
-- PlatformIO environment:
-- Selected controller profile:
-- Selection method: build-time / runtime / other
 - Build command:
-- Build result: [PASS] / [FAIL] / [BLOCKED]
+- Build result: PASS / FAIL / BLOCKED
 - Upload command:
-- Upload result: [PASS] / [FAIL] / [BLOCKED]
-- Serial port:
-- Serial baud:
-- Build/upload logs:
+- Upload result: PASS / FAIL / BLOCKED
+- Serial port / baud:
+- Full relevant log location:
 
-## 4. Test matrix
+## 4. Runtime identification and initialization
 
-| Test ID | Test | Expected result | Actual result / evidence | Status |
-|---|---|---|---|---|
-| S1.1 | Stage 0 gate | Stage 0 formally PASS | | [PASS] / [FAIL] / [BLOCKED] |
-| S1.2 | Power and logic levels | Correct voltage, no abnormal current/heat | | [PASS] / [FAIL] / [BLOCKED] |
-| S1.3 | SPI wiring continuity | Each module signal matches carrier net | | [PASS] / [FAIL] / [BLOCKED] |
-| S1.4 | Controller initialization | Correct profile initializes module | | [PASS] / [FAIL] / [BLOCKED] |
-| S1.5 | Color fills | Black/white/red/green/blue correct | | [PASS] / [FAIL] / [BLOCKED] |
-| S1.6 | Geometry/orientation | 240×320 and orientation correct | | [PASS] / [FAIL] / [BLOCKED] |
-| S1.7 | Corner coordinates | All four corner markers at correct positions | | [PASS] / [FAIL] / [BLOCKED] |
-| S1.8 | Text/primitive rendering | No unexpected clipping/corruption | | [PASS] / [FAIL] / [BLOCKED] |
-| S1.9 | Backlight | Correct operation and safe current | | [PASS] / [FAIL] / [BLOCKED] |
-| S1.10 | Relay safety | GPIO21 remains LOW/OFF | | [PASS] / [FAIL] / [BLOCKED] |
-| S1.11 | ILI9341 variant | Physical test passes (if module available) | | [PASS] / [FAIL] / [NOT TESTED] |
-| S1.12 | ST7789 variant | Physical test passes (if module available) | | [PASS] / [FAIL] / [NOT TESTED] |
+| Item | Expected / accepted value | Observed | Status |
+|---|---|---|---|
+| ST7789 signature (if installed) | `81 81 B3` | | PASS / FAIL / N/A |
+| ILI9341 indexed ID4 (if installed) | `41 00 93 41` | | PASS / FAIL / N/A |
+| Runtime controller selection | Exactly one strict signature match | | PASS / FAIL |
+| Driver initialization | Selected driver initializes successfully | | PASS / FAIL |
+| Unknown/ambiguous behavior | Fail closed; no guessed driver | | PASS / FAIL / NOT TESTED |
 
-## 5. Display parameters observed
+## 5. Functional visual checks
 
-| Parameter | ILI9341 | ST7789 |
-|---|---|---|
-| Resolution | 240×320 requirement | 240×320 requirement |
-| Rotation | | |
-| X offset | | |
-| Y offset | | |
-| RGB/BGR order | | |
-| Inversion | | |
-| SPI clock validated | | |
-| Reset timing | | |
-| MISO/readback capability | | |
+| Check | Accepted behavior | Observation | Status |
+|---|---|---|---|
+| Text/background | White text on black | | PASS / FAIL |
+| Corner markers | Green, red, blue, white | | PASS / FAIL |
+| Perimeter | 1 px white line | | PASS / FAIL |
+| Geometry | 240×320, rotation 0, no clipping | | PASS / FAIL |
+| Color presentation | Consistent expected RGB colors | | PASS / FAIL |
+| Runtime soak | Stable for at least 10 minutes | Duration: | PASS / FAIL |
 
-## 6. Serial log
+## 6. Electrical / reliability observations (separate from functional PASS)
 
-```text
-Paste complete relevant serial output here.
-```
+- Backlight current measured: Yes / No / Waived
+- If measured, current and method:
+- GPIO37 voltage/current or load evidence:
+- 3V3 rail observation:
+- Temperature / abnormal heating:
+- SPI frequency tested:
+- SPI timing margin characterized: Yes / No
+- Long-term reliability characterized: Yes / No
+- Other limitations:
 
-## 7. Photos and evidence
+A waived or unmeasured item must be recorded as NOT TESTED or WAIVED, never PASS. A functional display PASS does not establish electrical qualification.
 
-- Wiring overview:
-- Module front:
-- Module rear/controller marking:
-- Color test:
-- Geometry/corner test:
-- Backlight measurement:
-- Other evidence:
+## 7. Safety and anomalies
 
-## 8. Faults and corrective actions
+- GPIO21 / RELAY_CTRL stayed LOW/OFF: Yes / No
+- OEM starter path remained disconnected: Yes / No
+- Brownout/reset/watchdog/bus contention:
+- Abnormal heat/current/smell/rail sag:
+- Stop/recovery action:
 
-| Symptom | Evidence | Root cause (confirmed / suspected) | Action | Retest result |
-|---|---|---|---|---|
-| | | | | |
+## 8. Conclusion
 
-## 9. Stage conclusion
+- ST7789 functional result: PASS / FAIL / NOT TESTED
+- ILI9341 functional result: PASS / FAIL / NOT TESTED
+- Runtime auto-detection result: PASS / FAIL / NOT TESTED
+- Functional stage result: PASS / FAIL / BLOCKED / PENDING
+- Electrical qualification result: QUALIFIED / NOT QUALIFIED / NOT IN SCOPE
+- Outstanding risks and next action:
 
-- ILI9341 result: PASS / FAIL / BLOCKED / NOT TESTED
-- ST7789 result: PASS / FAIL / BLOCKED / NOT TESTED
-- Shared firmware architecture verified:
-- Runtime selection verified (if required):
-- Known limitations:
-- Outstanding work:
-
-**STAGE 1 RESULT:** PASS / FAIL / BLOCKED / PENDING
-
-A full dual-controller PASS requires physical validation of both variants. If one variant was unavailable, explicitly mark it NOT TESTED and retain overall status as PENDING for dual-controller qualification.
+**Do not downgrade the accepted Stage 1 result solely because an explicitly waived electrical measurement remains unperformed. Do not upgrade electrical qualification based on visual operation alone.**
