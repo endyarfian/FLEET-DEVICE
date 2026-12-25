@@ -138,9 +138,9 @@ bool DisplayManager::begin() {
     pinMode(pins::TFT_BACKLIGHT, OUTPUT);
     digitalWrite(pins::TFT_BACKLIGHT, HIGH);
     backlightEnabled_ = true;
-    Serial.printf("[TFT] Backlight GPIO%u: ON before raw SPI diagnostics\\n",
+    Serial.printf("[TFT] Backlight GPIO%u: ON before raw SPI diagnostics\n",
                   pins::TFT_BACKLIGHT);
-    Serial.printf("[TFT] SPI pins: CS=%u RST=%u DC=%u MOSI=%u SCK=%u MISO=%u\\n",
+    Serial.printf("[TFT] SPI pins: CS=%u RST=%u DC=%u MOSI=%u SCK=%u MISO=%u\n",
                   pins::TFT_CS, pins::TFT_RST, pins::TFT_DC,
                   pins::TFT_MOSI, pins::TFT_SCK, pins::TFT_MISO);
 
@@ -167,7 +167,7 @@ bool DisplayManager::backlightEnabled() const {
 
 void DisplayManager::printDiagnosticReport() const {
     Serial.println("[TFT][BOOT-REPORT] ---- raw SPI diagnostic ----");
-    Serial.printf("[TFT][MISO] idle_level=%u (sampled before SPI begin)\\n",
+    Serial.printf("[TFT][MISO] idle_level=%u (sampled before SPI begin)\n",
                   rawProbe.idleMiso);
     for (uint8_t speed = 0; speed < RawProbeSnapshot::SPEED_COUNT; ++speed) {
         Serial.printf("[TFT][RAW][%luHz][ST7789_RDDID_04]",
@@ -184,7 +184,7 @@ void DisplayManager::printDiagnosticReport() const {
         }
         Serial.println();
     }
-    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s mode=RAW_ONLY\\n",
+    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s mode=RAW_ONLY\n",
                   controllerName(),
                   initialized() ? "OK" : "NOT_OK",
                   backlightEnabled() ? "ON" : "OFF");
