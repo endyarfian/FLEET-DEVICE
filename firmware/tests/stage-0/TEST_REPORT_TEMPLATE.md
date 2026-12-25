@@ -1,6 +1,6 @@
 # Stage 0 — Test Report
 
-> Buat salinan file ini untuk setiap sesi pengujian. Jangan menimpa laporan sesi sebelumnya.
+> Template ini hanya untuk sesi retest di masa mendatang. Hasil Stage 0 tanggal 2026-12-26 sudah dicatat di `REPORT-2026-12-26-final.md`; Anda tidak perlu mengisi ulang hasil tersebut. Buat salinan file ini untuk sesi baru dan jangan menimpa laporan sesi sebelumnya. Isi status aktual: PASS jika lolos, FAIL jika gagal, BLOCKED jika prasyarat menghalangi pengujian, atau NOT TESTED jika tidak dilakukan.
 
 ## 1. Identitas sesi
 
@@ -38,7 +38,7 @@
 ### S0.1 — Clean build
 
 - Command:
-- Result: [PASS] / [FAIL] / [BLOCKED]
+- Result:
 - Exit code:
 - Build duration:
 - Firmware size:
@@ -87,12 +87,12 @@
 
 | Kondisi | Tegangan terukur | Titik ukur / alat | Status |
 |---|---:|---|---|
-| Power-up / reset | | | [PASS] / [FAIL] / [BLOCKED] |
+| Power-up / reset | | | |
 | Setelah startup | | | [PASS] / [FAIL] / [BLOCKED] |
 | Idle selama runtime | | | [PASS] / [FAIL] / [BLOCKED] |
 
 - Apakah level tetap LOW pada seluruh kondisi?:
-- Result S0.6: [PASS] / [FAIL] / [BLOCKED]
+- Result S0.6:
 - Catatan:
 
 ## 6. Diagnostic loop dan input baseline
@@ -107,7 +107,7 @@
 | KEY_BACK | | | |
 
 - Heartbeat berlanjut: Ya / Tidak
-- Result S0.7: [PASS] / [FAIL] / [BLOCKED]
+- Result S0.7:
 
 ## 7. Serial log lengkap
 
@@ -128,14 +128,8 @@ Tempelkan log Serial Monitor lengkap di sini.
 
 ```text
 TEST STAGE-0 SUMMARY
-[PASS] S0.1 — Clean build
-[PASS] S0.2 — ESP-USB upload
-[PASS] S0.3 — Serial 115200
-[PASS] S0.4 — Stable boot >= 10 minutes
-[PASS] S0.5 — Target and mode identification
-[PASS] S0.6 — RELAY_CTRL LOW/OFF measured
-[PASS] S0.7 — Diagnostic loop and input baseline
-STAGE RESULT: PASS | FAIL | BLOCKED
+<isi status aktual setiap pemeriksaan setelah retest>
+STAGE RESULT: <isi keputusan aktual>
 ```
 
 - Kriteria yang sudah terbukti:
