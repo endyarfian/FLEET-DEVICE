@@ -724,3 +724,52 @@ or
 Visually check the diagnostic pattern, all four corners, orientation, color order, inversion, offsets and clipping. If one module fails initialization or renders incorrectly, capture the full serial log and photograph; do not change controller signatures to work around a rendering issue. Do not mark physical rendering PASS from serial initialization alone.
 
 Build/upload, rendering on both panels, 10-minute soak, SPI-frequency margin, and GPIO37 current/backlight qualification remain PENDING until operator evidence is received.
+
+
+## 25. Stage 1 — ST7789 inversion correction (2026-12-26)
+
+**Implementation committed; build/upload and physical re-test PENDING.**
+
+### Operator evidence
+
+After runtime controller identification and driver initialization were enabled, the operator reported different visible polarity between the two panels:
+
+- ILI9341: color bars appear red, green, blue, white, yellow, cyan; text white on black.
+- ST7789: corresponding bars appear cyan, magenta, yellow, black, blue, red; text black on white.
+
+Each ST7789 bar is the RGB complement of the corresponding ILI9341 bar. Text/background are also inverted. This pattern is consistent with display inversion, not a simple RGB/BGR channel swap.
+
+### Controlled firmware change
+
+- Change only `display::ST7789_IPS` from `true` to `false` in `firmware/include/config/display_config.hpp`.
+- Leave ILI9341 constructor/profile unchanged.
+- Leave color-bar order and RGB565 test colors unchanged.
+- Leave dimensions, rotation, offsets, SPI frequency, controller signatures, GPIO assignments and wiring unchanged.
+- The intent is to change the ST7789 inversion command selected by the Arduino_GFX ST7789 IPS profile. This is a single-variable experiment; it is not yet a confirmed fix.
+
+### Operator procedure
+
+From `firmware/`:
+
+```powershell
+git pull --ff-only origin main
+pio run -e stage-1
+pio run -e stage-0
+pio run -e stage-1 -t upload
+pio device monitor -b 115200 --port COM8 --filter direct
+```
+
+Test the ST7789 first, then power OFF before swapping to ILI9341 and repeat with the same firmware image.
+
+Expected visual result if the inversion hypothesis is correct:
+- ST7789 bars: red, green, blue, white, yellow, cyan.
+- ST7789 text: white on black.
+- ILI9341 remains unchanged: red, green, blue, white, yellow, cyan; white text on black.
+
+Record both serial initialization results and photographs. If ST7789 remains inverted, do not change RGB/BGR order or apply additional inversion commands blindly; inspect the exact Arduino_GFX 1.6.0 ST7789 initialization sequence and panel-specific inversion behavior before another change.
+
+### Safety and status
+
+GPIO21 / RELAY_CTRL must remain LOW/OFF; keep the OEM starter path disconnected. GPIO37 remains driven HIGH by the current Stage 1 diagnostic firmware; direct-drive current and electrical margin are not qualified. Stop on abnormal heating, current, 3V3 sag, smell or instability.
+
+No `hardware-design/` files, pin assignments, connector order or wiring changed. Build, upload and physical visual confirmation are PENDING.
