@@ -27,6 +27,19 @@ struct Ili9341Id {
     uint8_t id3;
 };
 
+struct ProbeSnapshot {
+    St7789Id st7789First{};
+    St7789Id st7789Second{};
+    Ili9341Id ili9341First{};
+    Ili9341Id ili9341Second{};
+    bool st7789FirstValid = false;
+    bool st7789SecondValid = false;
+    bool ili9341FirstValid = false;
+    bool ili9341SecondValid = false;
+};
+
+ProbeSnapshot probeSnapshot;
+
 bool readSt7789Id(SPIClass& spi, St7789Id& id) {
     uint8_t response[4] = {0x00, 0x00, 0x00, 0x00};
 
@@ -93,26 +106,27 @@ TftController detectController() {
     probeSpi.begin(pins::TFT_SCK, pins::TFT_MISO, pins::TFT_MOSI, pins::TFT_CS);
     probeSpi.beginTransaction(SPISettings(display::PROBE_SPI_FREQUENCY_HZ, MSBFIRST, SPI_MODE0));
 
-    St7789Id stId{};
-    Ili9341Id iliId{};
+    probeSnapshot = {};
     TftController detected = TftController::Unknown;
 
     // Repeat the positive signature check to reject unstable/noisy readback.
-    St7789Id stIdSecond{};
-    const bool stFirst = readSt7789Id(probeSpi, stId);
-    const bool stSecond = readSt7789Id(probeSpi, stIdSecond);
+    const bool stFirst = readSt7789Id(probeSpi, probeSnapshot.st7789First);
+    const bool stSecond = readSt7789Id(probeSpi, probeSnapshot.st7789Second);
+    probeSnapshot.st7789FirstValid = stFirst;
+    probeSnapshot.st7789SecondValid = stSecond;
     if (stFirst && stSecond &&
-        stId.manufacturer == stIdSecond.manufacturer &&
-        stId.version == stIdSecond.version &&
-        stId.driver == stIdSecond.driver) {
+        probeSnapshot.st7789First.manufacturer == probeSnapshot.st7789Second.manufacturer &&
+        probeSnapshot.st7789First.version == probeSnapshot.st7789Second.version &&
+        probeSnapshot.st7789First.driver == probeSnapshot.st7789Second.driver) {
         detected = TftController::ST7789;
     } else {
-        const bool iliFirst = readIli9341Id(probeSpi, iliId);
-        Ili9341Id iliIdSecond{};
-        const bool iliSecond = readIli9341Id(probeSpi, iliIdSecond);
+        const bool iliFirst = readIli9341Id(probeSpi, probeSnapshot.ili9341First);
+        const bool iliSecond = readIli9341Id(probeSpi, probeSnapshot.ili9341Second);
+        probeSnapshot.ili9341FirstValid = iliFirst;
+        probeSnapshot.ili9341SecondValid = iliSecond;
         if (iliFirst && iliSecond &&
-            iliId.id2 == iliIdSecond.id2 &&
-            iliId.id3 == iliIdSecond.id3) {
+            probeSnapshot.ili9341First.id2 == probeSnapshot.ili9341Second.id2 &&
+            probeSnapshot.ili9341First.id3 == probeSnapshot.ili9341Second.id3) {
             detected = TftController::ILI9341;
         }
     }
@@ -226,6 +240,30 @@ bool DisplayManager::initialized() const {
 
 bool DisplayManager::backlightEnabled() const {
     return backlightEnabled_;
+}
+
+void DisplayManager::printDiagnosticReport() const {
+    Serial.println("[TFT][BOOT-REPORT] ---- cached controller probe ----");
+    Serial.printf("[TFT][PROBE][ST7789] pass1=%s id=%02X %02X %02X; pass2=%s id=%02X %02X %02X\\n",
+                  probeSnapshot.st7789FirstValid ? "MATCH" : "NO_MATCH",
+                  probeSnapshot.st7789First.manufacturer,
+                  probeSnapshot.st7789First.version,
+                  probeSnapshot.st7789First.driver,
+                  probeSnapshot.st7789SecondValid ? "MATCH" : "NO_MATCH",
+                  probeSnapshot.st7789Second.manufacturer,
+                  probeSnapshot.st7789Second.version,
+                  probeSnapshot.st7789Second.driver);
+    Serial.printf("[TFT][PROBE][ILI9341] pass1=%s id2=%02X id3=%02X; pass2=%s id2=%02X id3=%02X\\n",
+                  probeSnapshot.ili9341FirstValid ? "MATCH" : "NO_MATCH",
+                  probeSnapshot.ili9341First.id2,
+                  probeSnapshot.ili9341First.id3,
+                  probeSnapshot.ili9341SecondValid ? "MATCH" : "NO_MATCH",
+                  probeSnapshot.ili9341Second.id2,
+                  probeSnapshot.ili9341Second.id3);
+    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s\\n",
+                  controllerName(),
+                  initialized() ? "OK" : "NOT_OK",
+                  backlightEnabled() ? "ON" : "OFF");
 }
 
 void DisplayManager::renderDiagnosticPattern() {
