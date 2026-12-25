@@ -277,3 +277,15 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - GPIO37 behavior remains as in the current diagnostic baseline. GPIO21 / RELAY_CTRL remains LOW/OFF and OEM starter path disconnected. No hardware-design files or pin mappings changed.
 - Next: operator must pull latest main, build stage-1 and stage-0, upload stage-1, then capture one full report with each module installed separately. Build and physical results are not yet verified.
 - Immutable report: `tests/stage-1/REPORT-2026-12-26-spi-raw-diagnostic.md`.
+
+
+### Stage 1 — SPI register read matrix (2026-12-26)
+**Implementation committed; build/upload/physical verification PENDING.**
+- Latest operator captures: both modules report MISO idle HIGH. ST7789 module RDDID begins `40 C0 D9 FF 80 00 00 00`; ILI9341 candidate read is all zero. ILI9341 module ST7789 RDDID is all zero; ILI9341 candidate read begins `93 FF FF FF FF FF FF FF`. Each module's values are stable across 100 kHz, 500 kHz and 1 MHz.
+- Interpretation is deliberately limited: readback is not uniformly stuck at one value, and no clock-frequency dependency was observed. The ST7789 stream is not a validated ID. The ILI9341 stream contains a possible `0x93` ID byte but lacks a confirmed `0x41` partner. Do not call either controller identified or infer a wiring/module fault.
+- Replaced the three-frequency sweep with a focused 100 kHz, mode 0, MSB-first register matrix. Captures twelve bytes per transaction for ST7789 RDDID `0x04`, RDDST `0x09`, RDDPM `0x0A`; ILI9341 direct D3 and D9(index 0x12) then D3.
+- Each stream is printed in full so dummy-byte offsets 0–7 can be evaluated without rerunning commands. Fresh CS assertion is used for each direct register read; DC is LOW for command and HIGH for read. Indexed D9/D3 sequence is separately preserved.
+- Firmware continues to report controller UNKNOWN and intentionally skips display-driver initialization. No ID signature is accepted yet.
+- No pin map, connector order, or `hardware-design/` file changed. GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter path remains disconnected.
+- New immutable report: `tests/stage-1/REPORT-2026-12-26-spi-register-read-matrix.md`.
+- Next: operator pulls main, builds `stage-1` and `stage-0`, uploads one image and captures the full matrix with each module separately. Build/upload/physical verification are still PENDING.
