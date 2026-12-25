@@ -130,3 +130,16 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - Next: pull latest main and rerun `pio run -e stage-0`; provide output. Stage 0 result must be verified independently.
 - Stage 1 compile status PASS for both controller profiles; Stage 1 hardware status remains PENDING. No upload or physical display validation. GPIO21 LOW/OFF, OEM starter path disconnected, GPIO37 backlight undriven.
 - Immutable report: `firmware/tests/stage-1/REPORT-2026-12-26-fifth-build-results-and-stage0-fix.md`.
+
+
+### Stage 0 — source-isolation fix verification (2026-12-26)
+**PASS — operator build log verified.**
+- Operator fast-forwarded local checkout from 8460feb to 0fec0ad (git pull --ff-only origin main).
+- Ran pio run -e stage-0; PlatformIO reported SUCCESS, duration 23.257 s.
+- Build compiled src/main.cpp, linked firmware.elf, and generated firmware.bin.
+- RAM: 18,988 / 327,680 bytes (5.8%). Flash: 260,725 / 3,145,728 bytes (8.3%).
+- Dependency scan reported “No dependencies”; display_manager.cpp was not compiled, confirming the Stage 0 source filter excludes the TFT translation unit and prevents the GFX header dependency.
+- This closes the pending Stage 0 build regression check. It does not replace the earlier operator-accepted Stage 0 upload/boot/input/safe-output PASS, nor does it represent a new upload or hardware test.
+- Build matrix now: stage-0 PASS; stage-1 ST7789 build PASS; stage-1-ili9341 ILI9341 build PASS.
+- Stage 1 physical TFT validation remains PENDING. Before upload/wiring, verify physical module labels/order, supply/logic compatibility, MISO availability and backlight topology/polarity. Keep GPIO21 LOW/OFF, OEM starter path disconnected, and GPIO37 backlight undriven.
+- Immutable report: firmware/tests/stage-0/REPORT-2026-12-26-build-regression-verification.md.
