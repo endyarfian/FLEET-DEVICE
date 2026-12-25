@@ -187,7 +187,7 @@ The build output also showed that merely appending `-std=gnu++17` is insufficien
 
 ## 13. Third corrective action — GFX 1.6.0 (2026-12-26)
 
-The operator's clean dependency resolution to GFX 1.6.1 removed the missing esp32-hal-periman.h failure and the C++17 warnings, but the build then failed while compiling the library's unused ESP32-S3 RGB-panel source: esp_rgb_panel_t was not declared in Arduino_ESP32RGBPanel.cpp. This is an upstream Arduino_GFX compatibility defect with Arduino-ESP32 2.0.17, not a TFT SPI application-code error.
+The operator's dependency resolution to GFX 1.6.1 removed the missing esp32-hal-periman.h failure and the C++17 warnings, but the build then failed while compiling the library's unused ESP32-S3 RGB-panel source: esp_rgb_panel_t was not declared in Arduino_ESP32RGBPanel.cpp. This is an upstream Arduino_GFX compatibility defect with Arduino-ESP32 2.0.17, not a TFT SPI application-code error.
 
 Upstream evidence:
 - Arduino_GFX issue #723 reports this exact esp_rgb_panel_t error with Arduino-ESP32 2.0.17 and says GFX 1.6.0 works while 1.6.1 fails: https://github.com/moononournation/Arduino_GFX/issues/723
