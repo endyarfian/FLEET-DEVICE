@@ -300,3 +300,15 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - Existing raw reads retained; controller remains UNKNOWN and driver init skipped. No hardware-design, wiring, connector, or pin changes. GPIO21 remains LOW/OFF; OEM starter path disconnected.
 - Build/upload/physical verification PENDING. Await new four-byte ILI9341 indexed sequence and three-byte ST7789 RDID sequence from both modules.
 - New immutable report: `tests/stage-1/REPORT-2026-12-26-indexed-controller-id-followup.md`.
+
+### Stage 1 — physical controller signature confirmation (2026-12-26)
+**Operator evidence: ST7789 and ILI9341 signatures both confirmed. Identification-only implementation committed; build/upload re-verification PENDING.**
+- ST7789 module: MISO idle HIGH; RDID1/RDID2/RDID3 commands DA/DB/DC return exactly `81 81 B3`; ILI9341 indexed ID4 returns `FF FF FF FF`.
+- ILI9341 module: MISO idle HIGH; ST7789 DA/DB/DC return `00 00 00`; ILI9341 D3 indexed via D9 selectors 0x10..0x13 returns exactly `41 00 93 41`.
+- Strict matching: ST7789 exact `81 81 B3`; ILI9341 exact `41 00 93 41`; neither/both => UNKNOWN. Shared RDDST and RDDPM values are not used.
+- Updated `src/app/display_manager.cpp` to emit `[TFT][IDENTIFY]` match flags and selected controller. Driver initialization remains disabled for this incremental step.
+- Corrected literal backslash-n output in RDID/indexed labels and changed diagnostic mode label to IDENTIFICATION_ONLY.
+- No pin mapping, connector order, wiring or hardware-design file changed. GPIO21 remains LOW/OFF; OEM starter path disconnected. GPIO37 remains driven HIGH by diagnostic baseline; electrical margin/current remain unqualified.
+- Immutable report: `tests/stage-1/REPORT-2026-12-26-controller-signature-confirmation.md`.
+- Next: pull main, build stage-1 and stage-0, upload same stage-1 image, capture `[TFT][IDENTIFY]` and final status for each module separately. Only after this passes should driver initialization/rendering be enabled.
+- Same-image identification re-verification, driver rendering on both panels, 10-minute soak and GPIO37 qualification remain pending. Do not mark Stage 1 PASS.
