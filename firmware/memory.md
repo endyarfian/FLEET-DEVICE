@@ -143,3 +143,14 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - Build matrix now: stage-0 PASS; stage-1 ST7789 build PASS; stage-1-ili9341 ILI9341 build PASS.
 - Stage 1 physical TFT validation remains PENDING. Before upload/wiring, verify physical module labels/order, supply/logic compatibility, MISO availability and backlight topology/polarity. Keep GPIO21 LOW/OFF, OEM starter path disconnected, and GPIO37 backlight undriven.
 - Immutable report: firmware/tests/stage-0/REPORT-2026-12-26-build-regression-verification.md.
+
+
+### Stage 1 — TFT module connector order confirmed by operator (2026-12-26)
+**CONFIRMED by operator visual inspection for both controller module variants.**
+- Operator checked the physical module pin labels and confirmed that both TFT modules use the same connector order: VCC, GND, CS, RST, DC, SDI, SCK, LED, SDO.
+- Map these labels to the Main Board Rev 1.2D carrier nets as follows: VCC→3V3, GND→GND, CS→GPIO14, RST→GPIO15, DC→GPIO16, SDI→MOSI/GPIO35, SCK→GPIO36, LED→backlight net GPIO37, SDO→MISO/GPIO43.
+- This closes the previously open connector-label/order identification item for the two modules. SDI/SDO naming is interpreted as SPI data-in/data-out from the TFT module perspective (SDI is host MOSI; SDO is host MISO).
+- This confirmation is operator visual inspection; it does not independently verify module supply tolerance, signal voltage tolerance, actual continuity, or backlight electrical topology/current/polarity.
+- GPIO37 must remain undriven until the LED/backlight circuit is established. Do not infer that LED can connect directly to an ESP32 GPIO.
+- Next: record module model/revision and confirm VCC/logic requirements from its documentation or measured board topology; identify the LED/backlight circuit and polarity. Then perform a powered-off continuity/wiring review before Stage 1 upload.
+- Keep GPIO21 / RELAY_CTRL LOW/OFF and OEM starter relay path disconnected throughout TFT diagnostics.
