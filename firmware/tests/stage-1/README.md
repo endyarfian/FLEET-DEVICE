@@ -667,3 +667,60 @@ or
 Visually check the diagnostic pattern, all four corners, orientation, color order, inversion, offsets and clipping. If one module fails initialization or renders incorrectly, capture the full serial log and photograph; do not change controller signatures to work around a rendering issue. Do not mark physical rendering PASS from serial initialization alone.
 
 Build/upload, rendering on both panels, 10-minute soak, SPI-frequency margin, and GPIO37 current/backlight qualification remain PENDING until operator evidence is received.
+
+
+## 24. Stage 1 — runtime driver initialization after confirmed auto-detection (2026-12-26)
+
+**Controller identification: operator-confirmed PASS for both modules. Runtime driver initialization/rendering: PENDING.**
+
+### Operator evidence
+
+The operator confirmed that the same Stage 1 firmware recognizes both modules:
+- ILI9341 test status: `[TFT][STATUS] controller=ILI9341 init=NOT_OK backlight=ON`.
+- ST7789 test report: `[TFT][RESULT] controller=ST7789 init=NOT_OK backlight=ON mode=IDENTIFICATION_ONLY`, with RDID1/RDID2/RDID3 = `81 81 B3`.
+
+The `init=NOT_OK` status is expected from the previous identification-only firmware because it deliberately did not call the display driver's `begin()` method. The operator confirms both controller choices are now recognized.
+
+### Implementation
+
+- Retain strict fail-closed controller signatures: ST7789 `81 81 B3`; ILI9341 indexed ID4 `41 00 93 41`.
+- For exactly one matching signature, instantiate the corresponding `Arduino_ST7789` or `Arduino_ILI9341` object using the shared SPI pin map.
+- Call `gfx_->begin(display::SPI_FREQUENCY_HZ)`; configured initial bus speed remains 20 MHz.
+- If signature is unknown/ambiguous, allocation fails, or `begin()` returns false, do not render; keep `initialized=false`.
+- On successful initialization, `main.cpp` calls the existing shared diagnostic renderer: header, six color bars, frame/crosshair, four corner markers and footer.
+- Update serial mode/heartbeat labels to identify the runtime auto-detect test.
+- GPIO37 is configured OUTPUT/HIGH before probe and initialization, preserving the already exercised diagnostic baseline. Its direct-drive current/electrical margin is still not qualified.
+- GPIO21 remains forced LOW/OFF before peripherals and throughout this test. Keep the OEM starter path disconnected.
+- No pin mapping, connector order, wiring or `hardware-design/` files changed.
+
+### Build and operator test
+
+From `firmware/`:
+
+```powershell
+git pull --ff-only origin main
+pio run -e stage-1
+pio run -e stage-0
+pio run -e stage-1 -t upload
+pio device monitor -b 115200 --port COM8 --filter direct
+```
+
+Use one image and test each module separately; power OFF before swapping. Expected serial markers:
+
+```text
+[TFT][IDENTIFY] st7789_match=YES ili9341_match=NO selected=ST7789
+[TFT][INIT] success controller=ST7789
+[TFT][RESULT] controller=ST7789 init=OK backlight=ON mode=RUNTIME_INIT
+```
+
+or
+
+```text
+[TFT][IDENTIFY] st7789_match=NO ili9341_match=YES selected=ILI9341
+[TFT][INIT] success controller=ILI9341
+[TFT][RESULT] controller=ILI9341 init=OK backlight=ON mode=RUNTIME_INIT
+```
+
+Visually check the diagnostic pattern, all four corners, orientation, color order, inversion, offsets and clipping. If one module fails initialization or renders incorrectly, capture the full serial log and photograph; do not change controller signatures to work around a rendering issue. Do not mark physical rendering PASS from serial initialization alone.
+
+Build/upload, rendering on both panels, 10-minute soak, SPI-frequency margin, and GPIO37 current/backlight qualification remain PENDING until operator evidence is received.
