@@ -1,89 +1,89 @@
-# Stage 1 — TFT Retest / Regression Report Template
+# Stage 1 — TFT Retest / Regression Report
 
-> Copy this file for each new session. Never overwrite a dated report. Record only observed facts; distinguish functional behavior from electrical qualification.
+> Salin file ini untuk setiap sesi pengujian baru. Isi hasil aktual secara langsung. Jika pengujian berhasil, tulis **PASS**. Jika gagal, tulis **FAIL** dan jelaskan gejalanya. Jangan biarkan pilihan status dalam laporan yang sudah selesai.
 
-## 1. Session identity
+## 1. Identitas sesi
 
-- Date/time:
+- Tanggal/waktu:
 - Operator:
 - Branch / firmware commit:
 - PlatformIO Core / environment:
 - LilyGO board marking / PCB revision:
 - Main Board revision:
-- Display module marking:
-- Display controller: ST7789 / ILI9341 / unknown
-- Evidence links or filenames:
+- Marking modul display:
+- Controller display:
+- Lokasi bukti/foto/log:
 
-## 2. Test setup
+## 2. Setup pengujian
 
-- Supply source and voltage:
-- TFT VCC:
-- Connector order confirmed:
-- SPI wiring checked:
-- Backlight wiring / GPIO37 configuration:
-- OEM starter path disconnected: Yes / No
-- GPIO21 / RELAY_CTRL LOW/OFF: Yes / No
-- Notes / instruments used:
+- Sumber dan tegangan supply:
+- Tegangan TFT VCC:
+- Urutan konektor dikonfirmasi:
+- Wiring SPI diperiksa:
+- Wiring backlight / konfigurasi GPIO37:
+- OEM starter path terputus:
+- GPIO21 / RELAY_CTRL LOW/OFF:
+- Instrumen dan catatan:
 
-## 3. Build and upload evidence
+## 3. Build dan upload
 
-- Build command:
-- Build result: PASS / FAIL / BLOCKED
-- Upload command:
-- Upload result: PASS / FAIL / BLOCKED
+- Perintah build:
+- Hasil build:
+- Perintah upload:
+- Hasil upload:
 - Serial port / baud:
-- Full relevant log location:
+- Lokasi log lengkap:
 
-## 4. Runtime identification and initialization
+## 4. Identifikasi dan inisialisasi runtime
 
-| Item | Expected / accepted value | Observed | Status |
+| Pemeriksaan | Nilai yang diharapkan | Hasil aktual | Status |
 |---|---|---|---|
-| ST7789 signature (if installed) | `81 81 B3` | | PASS / FAIL / N/A |
-| ILI9341 indexed ID4 (if installed) | `41 00 93 41` | | PASS / FAIL / N/A |
-| Runtime controller selection | Exactly one strict signature match | | PASS / FAIL |
-| Driver initialization | Selected driver initializes successfully | | PASS / FAIL |
-| Unknown/ambiguous behavior | Fail closed; no guessed driver | | PASS / FAIL / NOT TESTED |
+| ST7789 signature (jika modul terpasang) | `81 81 B3` | | |
+| ILI9341 indexed ID4 (jika modul terpasang) | `41 00 93 41` | | |
+| Runtime controller selection | Tepat satu signature cocok | | |
+| Driver initialization | Driver terpilih berhasil diinisialisasi | | |
+| Unknown/ambiguous behavior | Fail closed; tidak menebak controller | | |
 
-## 5. Functional visual checks
+## 5. Pemeriksaan visual
 
-| Check | Accepted behavior | Observation | Status |
+| Pemeriksaan | Kriteria penerimaan | Hasil aktual | Status |
 |---|---|---|---|
-| Text/background | White text on black | | PASS / FAIL |
-| Corner markers | Green, red, blue, white | | PASS / FAIL |
-| Perimeter | 1 px white line | | PASS / FAIL |
-| Geometry | 240×320, rotation 0, no clipping | | PASS / FAIL |
-| Color presentation | Consistent expected RGB colors | | PASS / FAIL |
-| Runtime soak | Stable for at least 10 minutes | Duration: | PASS / FAIL |
+| Teks/latar | Teks putih di atas hitam | | |
+| Penanda sudut | Hijau, merah, biru, putih | | |
+| Perimeter | Garis putih 1 px | | |
+| Geometri | 240×320, rotation 0, tanpa clipping | | |
+| Warna | Warna RGB tampil sesuai | | |
+| Runtime soak | Stabil minimal 10 menit | Durasi: | |
 
-## 6. Electrical / reliability observations (separate from functional PASS)
+## 6. Pengamatan elektris dan reliabilitas
 
-- Backlight current measured: Yes / No / Waived
-- If measured, current and method:
-- GPIO37 voltage/current or load evidence:
-- 3V3 rail observation:
-- Temperature / abnormal heating:
-- SPI frequency tested:
-- SPI timing margin characterized: Yes / No
-- Long-term reliability characterized: Yes / No
-- Other limitations:
+- Arus backlight diukur:
+- Jika diukur, nilai dan metode:
+- Bukti tegangan/arus GPIO37:
+- Kondisi rail 3V3:
+- Suhu / panas abnormal:
+- Frekuensi SPI yang diuji:
+- SPI timing margin dikarakterisasi:
+- Reliabilitas jangka panjang dikarakterisasi:
+- Batasan lain:
 
-A waived or unmeasured item must be recorded as NOT TESTED or WAIVED, never PASS. A functional display PASS does not establish electrical qualification.
+Catat pengujian yang tidak dilakukan sebagai **NOT TESTED** atau **WAIVED** sesuai keputusan. Jangan menulis PASS untuk pengukuran yang tidak dilakukan. Functional PASS tidak otomatis berarti electrical qualification PASS.
 
-## 7. Safety and anomalies
+## 7. Keselamatan dan anomali
 
-- GPIO21 / RELAY_CTRL stayed LOW/OFF: Yes / No
-- OEM starter path remained disconnected: Yes / No
+- GPIO21 / RELAY_CTRL tetap LOW/OFF:
+- OEM starter path tetap terputus:
 - Brownout/reset/watchdog/bus contention:
-- Abnormal heat/current/smell/rail sag:
-- Stop/recovery action:
+- Panas/arus/bau/rail sag abnormal:
+- Tindakan penghentian atau pemulihan:
 
-## 8. Conclusion
+## 8. Kesimpulan sesi
 
-- ST7789 functional result: PASS / FAIL / NOT TESTED
-- ILI9341 functional result: PASS / FAIL / NOT TESTED
-- Runtime auto-detection result: PASS / FAIL / NOT TESTED
-- Functional stage result: PASS / FAIL / BLOCKED / PENDING
-- Electrical qualification result: QUALIFIED / NOT QUALIFIED / NOT IN SCOPE
-- Outstanding risks and next action:
+- Hasil fungsional ST7789:
+- Hasil fungsional ILI9341:
+- Hasil runtime auto-detection:
+- Hasil functional Stage 1:
+- Hasil electrical qualification:
+- Risiko tersisa dan tindak lanjut:
 
-**Do not downgrade the accepted Stage 1 result solely because an explicitly waived electrical measurement remains unperformed. Do not upgrade electrical qualification based on visual operation alone.**
+**Gunakan PASS untuk setiap pemeriksaan yang lolos.** Jangan menyisakan teks pilihan seperti `PASS / FAIL / NOT TESTED` pada laporan yang sudah diisi. Template ini sengaja membiarkan kolom hasil kosong sampai pengujian dilakukan.
