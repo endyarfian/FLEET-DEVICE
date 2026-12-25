@@ -20,10 +20,12 @@ DebouncedInput keyOk(fleet::pins::KEY_OK, true);
 DebouncedInput keyBack(fleet::pins::KEY_BACK, true);
 
 uint32_t lastHeartbeatAt = 0;
+uint32_t lastTftStatusAt = 0;
 uint32_t lastStartupReportAt = 0;
 uint8_t startupReportsRemaining = 5;
 
 constexpr uint32_t HEARTBEAT_INTERVAL_MS = 5000;
+constexpr uint32_t TFT_STATUS_INTERVAL_MS = 5000;
 constexpr uint32_t STARTUP_REPORT_INTERVAL_MS = 2000;
 constexpr uint32_t USB_CDC_WAIT_TIMEOUT_MS = 5000;
 
@@ -105,6 +107,7 @@ void setup() {
 
     lastStartupReportAt = millis();
     lastHeartbeatAt = millis();
+    lastTftStatusAt = millis();
 }
 
 void loop() {
@@ -112,7 +115,15 @@ void loop() {
 
     const uint32_t now = millis();
 
-#if !defined(FLEET_STAGE_1_TFT)
+#if defined(FLEET_STAGE_1_TFT)
+    if (static_cast<uint32_t>(now - lastTftStatusAt) >= TFT_STATUS_INTERVAL_MS) {
+        lastTftStatusAt = now;
+        Serial.printf("[TFT][STATUS] controller=%s init=%s backlight=%s\n",
+                      displayManager.controllerName(),
+                      displayManager.initialized() ? "OK" : "NOT_OK",
+                      displayManager.backlightEnabled() ? "ON" : "OFF");
+    }
+#else
     if (startupReportsRemaining > 0 &&
         static_cast<uint32_t>(now - lastStartupReportAt) >= STARTUP_REPORT_INTERVAL_MS) {
         lastStartupReportAt = now;
