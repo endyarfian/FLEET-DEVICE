@@ -566,3 +566,47 @@ Expected additional serial markers:
 ```
 
 No wiring, pin assignment, connector order, or `hardware-design/` files changed. GPIO21 remains forced LOW/OFF and the OEM starter path remains disconnected. New build, upload, and physical verification are PENDING.
+
+
+## 23. Stage 1 — physical controller signature confirmation (2026-12-26)
+
+**Operator evidence: both controller signatures MATCH. Firmware identification-only implementation committed; local build/upload re-verification PENDING.**
+
+### ST7789 module
+- MISO idle HIGH.
+- ST7789 RDID1/RDID2/RDID3 commands 0xDA/0xDB/0xDC: **`81 81 B3`**.
+- ILI9341 indexed D3: `FF FF FF FF`.
+- The complete RDID signature is accepted as the ST7789 identification signature.
+
+### ILI9341 module
+- MISO idle HIGH.
+- ST7789 RDID1/RDID2/RDID3: `00 00 00`.
+- ILI9341 D3 indexed through D9 selectors 0x10..0x13: **`41 00 93 41`**.
+- The complete indexed ID4 sequence is accepted as the ILI9341 identification signature.
+
+RDDST `00 30 80` and RDDPM `08` are identical across both modules and are not used for identification. MISO idle HIGH is diagnostic only. Earlier literal `\\n` output in two labels was caused by escaped format strings; those output strings are corrected.
+
+### Firmware change
+- ST7789 iff RDID1/RDID2/RDID3 are exactly `81 81 B3`.
+- ILI9341 iff indexed D3 bytes 0..3 are exactly `41 00 93 41`.
+- Neither or both signatures match => `UNKNOWN` (fail-closed).
+- Firmware prints `[TFT][IDENTIFY]` with both match flags and selected controller.
+- Driver initialization remains intentionally skipped for this incremental identification test.
+
+### Operator verification
+From `firmware/`:
+```powershell
+git pull --ff-only origin main
+pio run -e stage-1
+pio run -e stage-0
+pio run -e stage-1 -t upload
+pio device monitor -b 115200 --port COM8 --filter direct
+```
+
+Use the same image with each module separately. Expected:
+- ST7789: `[TFT][IDENTIFY] st7789_match=YES ili9341_match=NO selected=ST7789`
+- ILI9341: `[TFT][IDENTIFY] st7789_match=NO ili9341_match=YES selected=ILI9341`
+
+Power OFF before swapping. GPIO21 must remain LOW/OFF and OEM starter path disconnected. GPIO37 remains driven HIGH by the diagnostic baseline; its direct-drive current/electrical margin is unqualified. Stop if abnormal heating, current, rail sag, smell or instability occurs.
+
+No `hardware-design/` files, pin assignments, connector order or wiring changed. Driver initialization, same-image rendering, 10-minute soak, backlight qualification and full dual-controller Stage 1 acceptance remain PENDING.
