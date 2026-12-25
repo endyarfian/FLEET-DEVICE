@@ -407,3 +407,19 @@ Test the same generated Stage 1 firmware image on each module separately:
 - Keep OEM starter path disconnected and verify GPIO21 / TP201 remains LOW/OFF.
 
 The user has now reported that both ST7789 and ILI9341 modules have displayed the diagnostic pattern under their respective earlier controller-specific builds. That is prior physical evidence for both panels, but it does not yet verify the new runtime auto-detection implementation.
+
+
+## 19. Runtime diagnostic revision — backlight-first and recurring status (2026-12-26)
+
+The runtime auto-detect test initially produced only periodic heartbeat lines in the operator's captured COM8 monitor output; no startup or TFT probe messages were captured, and both panels were reported dark. This is not evidence that controller readback itself failed.
+
+Revision committed after that observation:
+- Stage 1 now configures GPIO37 as OUTPUT and drives it HIGH at the beginning of `DisplayManager::begin()`, before controller probing. This deliberately keeps the backlight on even when the controller is UNKNOWN or driver initialization fails, so a readback failure cannot itself leave the screen unlit.
+- If a trusted controller ID is found, the matching driver is initialized while backlight remains ON. Driver result is logged as SUCCESS/FAILED. The firmware does not turn the backlight off on an UNKNOWN ID or driver-init failure.
+- `DisplayManager` exposes controller, initialization and backlight state.
+- Stage 1 emits a recurring `[TFT][STATUS]` line every five seconds, independently of the one-time startup banner. This makes diagnostic state observable even if the USB CDC monitor attaches after boot.
+- GPIO21 remains forced LOW/OFF; OEM starter path must remain disconnected.
+- Electrical note: GPIO37 is directly connected to the module LED pin per operator confirmation. Its current and module-side limiting remain unmeasured. Stop immediately if abnormal current, heating, 3V3 sag, smell or instability occurs. This firmware change is a diagnostic action, not proof that direct GPIO drive is electrically qualified.
+- This revision does not alter hardware-design files or TFT wiring.
+
+**Verification:** repository implementation only. PlatformIO build, upload and physical tests are PENDING until the operator runs the commands in the next report. Do not mark runtime auto-detection or either panel PASS based on this code change alone.
