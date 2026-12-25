@@ -389,3 +389,15 @@ Evidence boundary and retained risks:
 - Keep display::ST7789_IPS = false; do not introduce additional inversion or RGB/BGR changes without new evidence.
 
 Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-acceptance.md.
+
+### Stage 2 — GPS/GNSS preparation (2026-12-26)
+**Documentation prepared; GNSS execution BLOCKED pending modem and hardware identification.**
+- Stage 1 operational result is TFT functional PASS for ST7789 and ILI9341. This does not mean the modem AT interface passed.
+- Existing draft firmware/docs/HARDWARE_TEST_PLAN.md defines Stage 2 as GPS/GNSS and requires a prior modem AT PASS. The draft's Stage 1 numbering describes modem validation, whereas the actual operational repository stages are Stage 0 safe input and Stage 1 TFT. Preserve the completed Stage 1 TFT history; treat modem AT validation as an explicit prerequisite gate before Stage 2 GNSS execution.
+- Repository compatibility review lists distinct A7670 SKU capabilities: A7670E-FASE (H800) and A7670SA-FASE (H801) with internal GNSS; A7670E-LASE (H800-01) and A7670SA-LASE (H801-01) without GNSS; A7670G-LLSE (H799) may use external Quectel L76K; H799-01 has no GNSS module option. Do not assume the installed variant.
+- LilyGO documented modem UART is GPIO4/5; GPS UART is GPIO48/45; PPS GPIO17; GPIO0 shield-wake only on external GPS variant. GPS UART/RTS-CTS overlap must be checked against exact board revision before initialization.
+- Mandatory preflight: record exact LilyGO PCB revision and modem SKU; verify repeatable modem AT and ATI / AT+SIMCOMATI; identify internal GNSS vs external L76K vs no GNSS; verify antenna connector and antenna power requirements; review GPS UART flow-control conflict.
+- Planned GNSS tests: enable/status using SKU-specific vendor method; capture NMEA or parsed data; outdoor sky-view TTFF; validate coordinates/fix/satellites/timestamp; loss-of-fix/reacquisition; stop GNSS and verify modem AT remains responsive. Indoor no-fix alone is not hardware failure.
+- No GNSS firmware, PlatformIO environment, pin initialization, source code, wiring or hardware-design changes were made. No MQTT/TLS/backend/access-control tests.
+- GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter relay path disconnected.
+- Stage folder: firmware/tests/stage-2/ with README, session template, and immutable preparation record.
