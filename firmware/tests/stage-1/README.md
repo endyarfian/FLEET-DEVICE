@@ -214,3 +214,18 @@ Repository correction:
 - This is a source-selection fix, not a change to Stage 1 behavior.
 
 Verification pending: pull latest main and rerun `pio run -e stage-0`. The two Stage 1 builds are recorded PASS at build level. No upload or physical TFT test has been performed. Keep GPIO21 LOW/OFF, starter path disconnected, and GPIO37 undriven.
+
+
+## 15. Cross-environment build matrix update (2026-12-26)
+
+The operator subsequently verified the Stage 0 source-isolation correction. Current build-level matrix:
+
+| Environment | Profile | Build result | Evidence |
+|---|---|---|---|
+| stage-0 | Safe input monitor; no TFT/GFX | **PASS** | ../stage-0/REPORT-2026-12-26-build-regression-verification.md |
+| stage-1 | ST7789 | **PASS** | REPORT-2026-12-26-fifth-build-results-and-stage0-fix.md |
+| stage-1-ili9341 | ILI9341 | **PASS** | REPORT-2026-12-26-fifth-build-results-and-stage0-fix.md |
+
+All three environments have now passed build/link/image generation on the operator's local PlatformIO setup. This does not mean Stage 1 has passed physical display testing. ST7789 upload, initialization, rendering, color/orientation/offset, runtime and safe backlight validation remain pending. ILI9341 remains compile-tested only unless a physical ILI9341 module is separately tested.
+
+Do not proceed to TFT upload/wiring until module connector labels/order and electrical requirements are checked. Keep GPIO21 LOW/OFF, OEM starter path disconnected, and GPIO37 backlight undriven.
