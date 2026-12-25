@@ -1,145 +1,162 @@
-# Stage 1 — TFT Display Bring-up (ILI9341 / ST7789)
+# Stage 1 — TFT Display Bring-up (ST7789 first, ILI9341 supported)
 
-**Target:** LilyGO T-A7670X-S3 Standard + Fleet Device Main Board Rev 1.2D  
-**Display requirement:** 2.8-inch, 240×320, SPI, ILI9341 and ST7789 controller variants  
-**PlatformIO environment:** `stage-1` (to be added when implementation is ready)  
-**Status:** PREPARATION ONLY — hardware execution blocked until Stage 0 is PASS and module details are confirmed.
+**Status:** Firmware implementation committed; build and physical testing pending.  
+**Target:** LilyGO T-A7670X-S3 Standard + Main Board Rev 1.2D.  
+**Display:** 2.8-inch, 240×320, SPI.  
+**Current physical module identified by operator:** ST7789.  
+**Same-codebase alternate:** ILI9341.
 
----
+## 1. Objective and design decision
 
-## 1. Objective
+One firmware source tree and one application-facing display API support either controller:
+- `stage-1`: ST7789 profile (current test target).
+- `stage-1-ili9341`: ILI9341 profile.
 
-Bring up the TFT through a reusable display abstraction while supporting two controller profiles:
+Controller selection is explicit at build time. No automatic controller detection is assumed because module MISO/readback may not be exposed or reliable. Controller-specific initialization is isolated in `src/app/display_manager.cpp`; application-facing API is `include/app/display_manager.hpp`.
 
-- ILI9341
-- ST7789
+Library: `moononournation/GFX Library for Arduino@1.7.0`. The upstream library lists both ILI9341 and ST7789 support and ESP32 hardware SPI support. See the library registry and upstream README:
+- https://registry.platformio.org/libraries/moononournation/GFX%20Library%20for%20Arduino
+- https://github.com/moononournation/Arduino_GFX
 
-The application layer should call one common display interface. Controller-specific initialization and panel parameters must remain isolated in the corresponding driver/profile configuration.
+## 2. Files added/updated
 
-The same firmware source tree must support both controller types. Whether this is delivered as one binary with explicit runtime profile selection or as two build profiles is not yet decided. Do not claim automatic controller detection until it has been demonstrated on the exact modules.
+- `platformio.ini`: stage-1 ST7789 default and stage-1-ili9341 alternate environment.
+- `include/config/display_config.hpp`: controller selection, geometry and provisional panel settings.
+- `include/app/display_manager.hpp`: common display API.
+- `src/app/display_manager.cpp`: SPI bus and controller-specific driver objects; diagnostic pattern.
+- `src/main.cpp`: Stage 1 TFT mode selected by `FLEET_STAGE_1_TFT`; relay forced LOW before peripheral setup.
+- `memory.md`: cross-stage decision and progress log.
 
-## 2. Confirmed operator requirements
+## 3. Confirmed carrier net assignments
 
-| Attribute | Requirement |
-|---|---|
-| Physical size | 2.8 inch |
-| Resolution | 240 × 320 pixels |
-| Interface | SPI |
-| Controller variants | ILI9341 and ST7789 |
-| Firmware architecture | One common application/display API, controller-specific profiles |
-| Carrier board | Main Board Rev 1.2D |
-
-The operator has stated that the two controller variants share the same SPI pinout. This is treated as a shared interface requirement, not proof that every module has identical physical connector order, reset/backlight wiring, or panel offsets.
-
-## 3. Carrier schematic pin assignments
-
-The current carrier schematic/netlist mapping in `docs/HARDWARE_PIN_MAPPING.md` records:
+Source: schematic/netlist mapping in `docs/HARDWARE_PIN_MAPPING.md`. These are carrier signals, not the physical connector order printed on the TFT module.
 
 | Signal | ESP32-S3 GPIO | Carrier net |
 |---|---:|---|
-| TFT CS | GPIO14 | `TFT_CS_IO14` |
-| TFT RESET | GPIO15 | `TFT_RST_IO15` |
-| TFT D/C | GPIO16 | `TFT_DC_IO16` |
-| SPI MOSI | GPIO35 | `TFT_MOSI_IO35` |
-| SPI SCK | GPIO36 | `TFT_SCK_IO36` |
-| Backlight control | GPIO37 | `TFT_BL_IO37` |
-| SPI MISO | GPIO43 | `TFT_MISO_IO43` |
-| Supply | 3V3 | `VCC_3V3` |
-| Ground | GND | `GND` |
+| CS | 14 | `TFT_CS_IO14` |
+| RESET | 15 | `TFT_RST_IO15` |
+| D/C | 16 | `TFT_DC_IO16` |
+| MOSI | 35 | `TFT_MOSI_IO35` |
+| SCK | 36 | `TFT_SCK_IO36` |
+| Backlight control | 37 | `TFT_BL_IO37` |
+| MISO | 43 | `TFT_MISO_IO43` |
+| VCC | 3V3 | `VCC_3V3` |
+| GND | GND | `GND` |
 
-**Important:** These are carrier-board net assignments. They do not establish the TFT module's physical pin sequence. Before wiring, match each module's printed pin labels to the carrier connector using its own documentation/continuity checks. Do not assume that two modules with the same SPI signals have the same connector order.
+Before wiring, match the module's printed labels to the carrier signals. Do not assume the module's connector order from this table.
 
-## 4. Controller profile requirements
+## 4. Current profile settings
 
-Each controller profile must explicitly account for the module-specific parameters that may differ:
+| Parameter | ST7789 (current) | ILI9341 (alternate) |
+|---|---|---|
+| Resolution | 240×320 | 240×320 |
+| Rotation | 0 | 0 |
+| Initial SPI clock | 20 MHz | 20 MHz |
+| X/Y offsets | 0/0 (provisional) | 0/0 default |
+| IPS profile flag | true (provisional) | false |
+| Backlight | Not driven | Not driven |
 
-- Controller initialization sequence.
-- Width and height.
-- Rotation/orientation and coordinate origin.
-- X/Y offsets, including ST7789 panel offsets where applicable.
-- RGB/BGR color order.
-- Display inversion setting.
-- Reset behavior and startup delay.
-- SPI frequency validated against the actual module and wiring.
-- MISO availability/readback capability.
-- Backlight enable polarity and electrical driver arrangement.
+These are initial settings to get a controlled first test, not guaranteed universal values. ST7789 panels may need offsets, different inversion, color order, or rotation depending on the actual module.
 
-Do not hard-code a single panel configuration and assume it works on both controllers.
+## 5. Safety constraints
 
-## 5. Architecture requirements
+1. GPIO21 / `RELAY_CTRL` is set LOW before peripheral initialization and remains unused by display code.
+2. OEM starter relay path must remain disconnected during Stage 1.
+3. GPIO37 backlight is deliberately not configured or driven until its circuit topology, active polarity and current path are confirmed.
+4. Do not connect a bare backlight LED directly to an ESP32 GPIO.
+5. Confirm TFT VCC and all signal inputs are 3.3 V compatible before wiring.
+6. Power down before changing wiring.
+7. Do not initialize other peripherals in this isolated display test.
 
-Recommended logical structure (file names may be refined during implementation):
+## 6. Build commands
 
-- `config/display_config.hpp`: selected display profile and common pin binding.
-- `drivers/display/`: controller-specific setup/profile code.
-- `app/display_manager.hpp/.cpp`: common application-facing display operations.
-- `tests/stage-1/`: procedure, report template, and immutable test-session reports.
+From the `firmware` directory:
 
-The rest of the application should not need to know which controller is installed. It should use common operations such as initialization, clear, text, primitive drawing, and status screen rendering.
+```powershell
+pio run -e stage-1
+pio run -e stage-1-ili9341
+```
 
-Avoid blocking delays in the main application loop. Any controller-specific reset/initialization wait should be confined to display startup and kept to the minimum required by the module specification.
+Upload the ST7789 test build:
 
-## 6. Safety and prerequisites
+```powershell
+pio run -e stage-1 -t upload
+pio device monitor -b 115200
+```
 
-1. Stage 0 must be formally PASS before executing Stage 1 on the hardware.
-2. Keep the OEM starter relay path disconnected.
-3. Preserve GPIO21 / `RELAY_CTRL` LOW/OFF. TFT testing must not initialize or alter GPIO21.
-4. Confirm 3.3 V logic compatibility for every TFT signal. Do not connect a 5 V logic module directly to ESP32-S3 GPIO.
-5. Confirm the backlight circuit and current path. Do not drive a bare LED backlight directly from GPIO37 unless the schematic explicitly provides an appropriate driver.
-6. Verify the exact module pin labels before connecting the cable.
-7. Do not initialize other peripherals during this isolated TFT bring-up test.
+Keep `stage-0` available for safe-input regression. The two Stage 1 environments share the same code; only the controller selection macro changes.
 
-## 7. Information required before implementation freeze
+## 7. Test procedure
 
-- Whether the operator has two separate modules (one ILI9341 and one ST7789) or one module sold/configured as either controller variant.
-- Whether a single binary must select the controller at runtime, or separate PlatformIO build profiles are acceptable.
-- Exact module board markings/photos and pin labels.
-- Backlight pin behavior and whether the module includes a current-limiting/driver circuit.
-- Any module-specific resolution, offsets, inversion, and color-order information supplied by its vendor.
+### T1.1 — Clean build
+- Build `stage-1` (ST7789).
+- Build `stage-1-ili9341` (ILI9341 compile compatibility).
+- Save complete output, dependency version and commit SHA.
+- Do not mark build PASS until actual PlatformIO output is captured.
 
-## 8. Test procedure outline
+### T1.2 — Wiring and power pre-check
+- Photograph TFT front, rear and connector markings.
+- Map module labels VCC/GND/CS/RST/DC/SDA-or-MOSI/SCL-or-SCK/BL/SDO-or-MISO to carrier signals.
+- Confirm 3.3 V logic compatibility and GND continuity.
+- Confirm MISO availability; it may be omitted only if the physical module does not expose it and the selected bus configuration is adjusted accordingly.
+- Identify backlight driver and polarity before enabling GPIO37.
 
-The detailed procedure will be finalized after module identity and driver/profile strategy are confirmed.
+### T1.3 — Initialization
+- Keep starter path disconnected.
+- Upload `stage-1` to test the ST7789 module.
+- Confirm serial reports ST7789, 240×320 and the schematic-derived SPI GPIO assignment.
+- Confirm no reset, watchdog or initialization error.
+- If the display stays dark, do not immediately toggle GPIO37; first establish whether backlight power is controlled by the module or carrier.
 
-Planned checks:
+### T1.4 — Diagnostic rendering
+The current diagnostic pattern draws:
+- Header and controller label.
+- Six solid color bars (red, green, blue, white, yellow, cyan).
+- Frame and center crosshair.
+- Four corner markers.
+- Footer with geometry and relay-safe status.
 
-1. Confirm Stage 0 PASS and record firmware commit.
-2. Verify module supply voltage and logic compatibility before connecting signals.
-3. Verify cable continuity and signal-to-signal mapping.
-4. Build the selected Stage 1 profile.
-5. Upload via ESP-USB.
-6. Verify display reset and initialization.
-7. Run color-fill checks (black, white, red, green, blue).
-8. Verify orientation and all four corners with coordinate markers.
-9. Verify text rendering and clipping at 240×320.
-10. Verify backlight control and check for abnormal heating/current.
-11. Repeat the same test matrix for both ILI9341 and ST7789 variants.
-12. Confirm GPIO21 remains LOW/OFF throughout.
+Check orientation, clipping, color order, inversion, offsets and all four corners. Photograph the screen.
 
-## 9. Pass criteria
+### T1.5 — Runtime
+- Keep the static pattern on screen for at least 10 minutes.
+- Confirm no reset, display corruption, SPI lock-up, abnormal heating or brownout.
+- Record supply voltage and current if available.
+- Confirm TP201/GPIO21 remains LOW/OFF.
 
-Stage 1 can be marked PASS only when both controller variants have been physically tested and all required checks pass:
+### T1.6 — Backlight (separate controlled test)
+Only after the circuit is confirmed:
+- Document whether GPIO37 drives a transistor/enable input or another topology.
+- Establish active polarity and safe logic level from the schematic.
+- Implement/enable backlight control only after this evidence exists.
+- Test ON/OFF and brightness only if the hardware supports PWM safely.
 
-- Correct controller profile selected for the installed module.
-- Stable initialization with no blank screen, corruption, or repeated reset.
-- Correct 240×320 geometry and orientation.
-- Correct color order and inversion.
-- Correct offsets; all four corners render at expected coordinates.
-- Text and primitive graphics render without unexpected clipping.
-- Backlight operates safely with no abnormal heating/current.
-- No interference with Stage 0 input diagnostics.
+### T1.7 — ILI9341 alternate profile
+When an ILI9341 module is available, repeat T1.2–T1.6 using `stage-1-ili9341`. Do not count an ILI9341 compile alone as hardware validation.
+
+## 8. Pass criteria
+
+For the ST7789 test:
+- clean build and upload;
+- correct initialization and visible diagnostic pattern;
+- 240×320 geometry/orientation correct;
+- colors, inversion and offsets correct;
+- corner markers and text visible without clipping;
+- 10-minute runtime without reset/lock-up;
+- backlight behavior safely verified once circuit details are confirmed;
 - GPIO21 remains LOW/OFF.
-- Build/upload logs, photos, measurements, and serial output are saved in the stage report.
 
-If only one controller variant is physically available, report the other as NOT TESTED; do not declare full dual-controller support PASS.
+For dual-controller qualification, repeat the physical test for ILI9341. If only ST7789 is physically available, record ST7789 status independently and mark ILI9341 NOT TESTED; overall dual-controller qualification stays PENDING.
 
-## 10. Failure handling
+## 9. Troubleshooting
 
-- Blank/white screen: stop and verify supply, GND, CS, RESET, D/C, MOSI, SCK, and module pin labels.
-- Incorrect colors: inspect RGB/BGR order and inversion profile.
-- Shifted/cropped image: verify panel geometry and offsets for the exact module.
-- No MISO/readback: do not assume the controller is faulty; confirm whether the module exposes MISO and whether the selected test requires it.
-- Backlight not working: inspect the module's backlight driver and polarity before changing GPIO behavior.
-- Abnormal current/heat: stop and disconnect power safely; record measurements and wiring.
+- Blank/dark display: verify supply, ground, connector pin mapping, CS, RST, DC, MOSI and SCK. Establish backlight topology before touching BL.
+- White screen: verify controller profile, reset line, SPI mapping and module voltage.
+- Shifted/cropped image: adjust panel-specific offsets only after confirming module documentation/observations.
+- Wrong colors: test RGB/BGR order and inversion profile separately.
+- No MISO/readback: confirm whether SDO/MISO is actually wired; do not assume it is required for write-only rendering.
+- Resets or brownout: stop, inspect supply/current and wiring, and save serial logs.
 
-Never change pin assignments by guess. Any hardware discrepancy must be reconciled against the schematic and module documentation before proceeding.
+## 10. Current status
+
+Firmware source and both controller profiles have been added to the repository. **No PlatformIO build result or physical display test is claimed yet.** The next action is to build `stage-1` locally and provide the complete build output, then verify the module wiring before upload.
