@@ -266,3 +266,14 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - The current operator observation remains: both panels show white, while serial status says controller UNKNOWN, init NOT_OK, backlight ON. This does not prove either controller or module is defective; raw SPI response bytes are now required.
 - Immutable report: `tests/stage-1/REPORT-2026-12-26-five-repeat-boot-diagnostics.md`.
 - Next: pull latest main; run `pio run -e stage-1` and `pio run -e stage-0`; upload Stage 1 and capture all five replay reports. Build/upload/physical validation are not yet confirmed.
+
+### Stage 1 — SPI raw readback diagnostic (2026-12-26)
+**Implementation committed; build/upload/physical verification PENDING.**
+- Operator provided separate same-firmware probe logs: ST7789 module produced ST7789 RDDID `C0 D9 FF` (both passes) and ILI9341 D3 `FF FF`; ILI9341 module produced ST7789 RDDID `00 00 00` (both passes) and ILI9341 D3 `FF FF`.
+- These bytes are not trusted controller signatures. Disabled ID-based driver selection in the current diagnostic implementation; it intentionally reports UNKNOWN and skips display initialization rather than guessing.
+- Added one boot-time raw SPI sweep at 100 kHz, 500 kHz and 1 MHz (mode 0, MSB first).
+- Samples GPIO43/MISO idle level before SPI begin, then captures eight bytes for ST7789 RDDID command 0x04 and ILI9341 indexed D9(0x12)/D3 read at each frequency.
+- Cached raw data is replayed by the existing initial report and five additional reports; the bus transactions themselves run only once per boot.
+- GPIO37 behavior remains as in the current diagnostic baseline. GPIO21 / RELAY_CTRL remains LOW/OFF and OEM starter path disconnected. No hardware-design files or pin mappings changed.
+- Next: operator must pull latest main, build stage-1 and stage-0, upload stage-1, then capture one full report with each module installed separately. Build and physical results are not yet verified.
+- Immutable report: `tests/stage-1/REPORT-2026-12-26-spi-raw-diagnostic.md`.
