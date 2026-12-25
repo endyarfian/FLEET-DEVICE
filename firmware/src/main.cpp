@@ -106,6 +106,7 @@ void setup() {
 #endif
 
     lastStartupReportAt = millis();
+    startupReportsRemaining = 5;
     lastHeartbeatAt = millis();
     lastTftStatusAt = millis();
 }
@@ -116,6 +117,14 @@ void loop() {
     const uint32_t now = millis();
 
 #if defined(FLEET_STAGE_1_TFT)
+    if (startupReportsRemaining > 0 &&
+        static_cast<uint32_t>(now - lastStartupReportAt) >= STARTUP_REPORT_INTERVAL_MS) {
+        lastStartupReportAt = now;
+        --startupReportsRemaining;
+        printStartupReport();
+        displayManager.printDiagnosticReport();
+    }
+
     if (static_cast<uint32_t>(now - lastTftStatusAt) >= TFT_STATUS_INTERVAL_MS) {
         lastTftStatusAt = now;
         Serial.printf("[TFT][STATUS] controller=%s init=%s backlight=%s\n",
