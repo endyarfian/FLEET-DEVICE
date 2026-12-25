@@ -1,6 +1,6 @@
 # Stage 1 — TFT Display Bring-up (ST7789 first, ILI9341 supported)
 
-**Status:** Both controller profiles compile successfully (operator evidence 2026-12-26); physical TFT testing pending.  
+**Status:** ST7789 and ILI9341 each passed basic physical rendering with their earlier controller-specific builds. Runtime auto-detection implementation is committed; clean build and same-image hardware verification are PENDING.  
 **Target:** LilyGO T-A7670X-S3 Standard + Main Board Rev 1.2D.  
 **Display:** 2.8-inch, 240×320, SPI.  
 **Current physical module identified by operator:** ST7789.  
@@ -8,11 +8,9 @@
 
 ## 1. Objective and design decision
 
-One firmware source tree and one application-facing display API support either controller:
-- `stage-1`: ST7789 profile (current test target).
-- `stage-1-ili9341`: ILI9341 profile.
+One firmware source tree and one application-facing display API support either controller. The single `stage-1` build probes MISO/SDO at boot, then creates either the ST7789 or ILI9341 driver. There is no longer a separate `stage-1-ili9341` environment or build-time controller macro. Controller-specific initialization is isolated in `src/app/display_manager.cpp`; the application-facing API is `include/app/display_manager.hpp`.
 
-Controller selection is explicit at build time. No automatic controller detection is assumed because module MISO/readback may not be exposed or reliable. Controller-specific initialization is isolated in `src/app/display_manager.cpp`; application-facing API is `include/app/display_manager.hpp`.
+Automatic identification depends on valid register readback. If the module does not return a trusted ID, firmware reports UNKNOWN and refuses to guess.
 
 Library: `moononournation/GFX Library for Arduino@1.6.0`, pinned for compatibility with Arduino-ESP32 2.0.17 in PlatformIO `espressif32@6.12.0`. Do not let the resolved dependency silently remain at 1.7.0. The upstream library lists both ILI9341 and ST7789 support and ESP32 hardware SPI support. See the library registry and upstream README:
 - https://registry.platformio.org/libraries/moononournation/GFX%20Library%20for%20Arduino
@@ -54,7 +52,7 @@ Before wiring, match the module's printed labels to the carrier signals. Do not 
 | Initial SPI clock | 20 MHz | 20 MHz |
 | X/Y offsets | 0/0 (provisional) | 0/0 default |
 | IPS profile flag | true (provisional) | false |
-| Backlight | Not driven | Not driven |
+| Backlight | GPIO37 LOW during init, HIGH after successful init | GPIO37 LOW during init, HIGH after successful init |
 
 These are initial settings to get a controlled first test, not guaranteed universal values. ST7789 panels may need offsets, different inversion, color order, or rotation depending on the actual module.
 
@@ -62,8 +60,8 @@ These are initial settings to get a controlled first test, not guaranteed univer
 
 1. GPIO21 / `RELAY_CTRL` is set LOW before peripheral initialization and remains unused by display code.
 2. OEM starter relay path must remain disconnected during Stage 1.
-3. GPIO37 backlight is deliberately not configured or driven until its circuit topology, active polarity and current path are confirmed.
-4. Do not connect a bare backlight LED directly to an ESP32 GPIO.
+3. Per the operator-confirmed current PCB connection, TFT LED is directly connected to GPIO37. Firmware holds GPIO37 LOW during display initialization and drives it HIGH only after successful initialization.
+4. The module's internal current limiting and GPIO37 electrical margin have not been independently measured. Monitor for abnormal heating, current, rail sag or instability; stop power if observed.
 5. Confirm TFT VCC and all signal inputs are 3.3 V compatible before wiring.
 6. Power down before changing wiring.
 7. Do not initialize other peripherals in this isolated display test.
@@ -74,10 +72,10 @@ From the `firmware` directory:
 
 ```powershell
 pio run -e stage-1
-pio run -e stage-1-ili9341
+pio run -e stage-0
 ```
 
-Upload the ST7789 test build:
+Upload the single auto-detect Stage 1 test build:
 
 ```powershell
 pio run -e stage-1 -t upload
@@ -131,8 +129,8 @@ Only after the circuit is confirmed:
 - Implement/enable backlight control only after this evidence exists.
 - Test ON/OFF and brightness only if the hardware supports PWM safely.
 
-### T1.7 — ILI9341 alternate profile
-When an ILI9341 module is available, repeat T1.2–T1.6 using `stage-1-ili9341`. Do not count an ILI9341 compile alone as hardware validation.
+### T1.7 — Runtime auto-detection on both modules
+Use the exact same `stage-1` firmware image with the ST7789 and ILI9341 modules, one at a time. Confirm the Serial Monitor identifies each controller correctly and the diagnostic pattern renders. Save raw `[TFT][PROBE]` and `[TFT][DETECT]` output for both tests. If UNKNOWN is reported, do not force a driver; investigate the readback values.
 
 ## 8. Pass criteria
 
@@ -159,7 +157,7 @@ For dual-controller qualification, repeat the physical test for ILI9341. If only
 
 ## 10. Current status
 
-Operator-provided PlatformIO logs on 2026-12-26 confirm successful builds for `stage-1` (ST7789 profile) and `stage-1-ili9341` (ILI9341 profile), both using GFX 1.6.0 and `espressif32@6.12.0`. This verifies compile/link/image generation for both profiles only. It does not verify display wiring, upload, initialization, rendering, backlight, or runtime. See `REPORT-2026-12-26-fifth-build-results-and-stage0-fix.md`.
+Earlier operator-provided logs confirmed successful builds for both controller-specific profiles using GFX 1.6.0 and `espressif32@6.12.0`. The operator subsequently confirmed basic physical rendering on both ST7789 and ILI9341. The new single-image runtime auto-detection implementation is committed but its build and physical tests are still pending. See `REPORT-2026-12-26-runtime-auto-detect-implementation.md`.
 
 
 ## 11. Build compatibility note (added 2026-12-26)
