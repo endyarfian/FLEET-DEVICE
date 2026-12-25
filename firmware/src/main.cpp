@@ -52,7 +52,7 @@ void printStartupReport() {
     Serial.println("FLEET DEVICE — FIRMWARE DIAGNOSTICS");
     Serial.println("Target: LilyGO T-A7670X-S3 Standard");
 #if defined(FLEET_STAGE_1_TFT)
-    Serial.println("Mode: STAGE 1 — TFT SPI RAW DIAGNOSTIC");
+    Serial.println("Mode: STAGE 1 — TFT RUNTIME AUTO-DETECT");
 #else
     Serial.println("Mode: SAFE INPUT MONITOR");
 #endif
@@ -145,7 +145,7 @@ void loop() {
     if (static_cast<uint32_t>(now - lastHeartbeatAt) >= HEARTBEAT_INTERVAL_MS) {
         lastHeartbeatAt = now;
 #if defined(FLEET_STAGE_1_TFT)
-        Serial.println("[HEARTBEAT] stage-1 TFT diagnostic running; relay remains OFF");
+        Serial.println("[HEARTBEAT] stage-1 TFT runtime test running; relay remains OFF");
 #else
         Serial.println("[HEARTBEAT] diagnostic loop running; relay remains OFF");
 #endif
