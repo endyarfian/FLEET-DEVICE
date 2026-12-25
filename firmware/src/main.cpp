@@ -20,7 +20,7 @@ constexpr uint32_t HEARTBEAT_INTERVAL_MS = 5000;
 constexpr uint32_t USB_CDC_WAIT_TIMEOUT_MS = 5000;
 
 void printInputState(const char* label, bool active) {
-    Serial.printf("[INPUT] %s=%s\\n", label, active ? "ACTIVE" : "INACTIVE");
+    Serial.printf("[INPUT] %s=%s\n", label, active ? "ACTIVE" : "INACTIVE");
 }
 
 void reportInitialInputs() {
