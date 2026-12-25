@@ -45,7 +45,7 @@ These are carrier net assignments, not physical pin order on a peripheral module
 - `stage-1`: TFT diagnostic firmware, selected profile ST7789.
 - `stage-1-ili9341`: alternate ILI9341 build profile using the same source tree.
 - Platform: `espressif32@6.12.0` (Arduino-ESP32 2.0.17).
-- TFT library pinned to `moononournation/GFX Library for Arduino@1.6.2`. Version 1.7.0 includes `esp32-hal-periman.h` in its ESP32 SPI databus implementation; that header is absent from the current Arduino-ESP32 2.0.17 package. Upstream issue #742 documents the same PlatformIO/framework mismatch. Do not upgrade the library without deliberately migrating and validating the framework.
+- TFT library currently pinned to `moononournation/GFX Library for Arduino@1.6.0`. GFX 1.6.1 avoids the `esp32-hal-periman.h` include but has a separate ESP32-S3 RGB-panel compilation regression against Arduino-ESP32 2.0.17 (`esp_rgb_panel_t` undeclared). Upstream issue #723 reports that exact failure and identifies 1.6.0 as working. Do not upgrade the library without deliberately migrating and validating the framework.
 - C++ language standard explicitly set to `gnu++17` to support existing `inline constexpr` pin/config declarations.
 - Common display API: `firmware/include/app/display_manager.hpp`.
 - Controller/panel settings: `firmware/include/config/display_config.hpp`.
@@ -93,7 +93,7 @@ Operator reported successful build/upload, Serial 115200 and banner, keypad inpu
 - Build still failed because GFX 1.6.2's `Arduino_ESP32SPI.h` includes `esp32-hal-periman.h`; upstream issue #742 explicitly identifies this include as introduced after tag 1.6.2 and missing from official `espressif32@6.12.0` / Arduino Core 2.0.17.
 - Upstream `v1.6.1` `Arduino_ESP32SPI.h` fetched and inspected: no periman include. Upstream v1.6.1 ST7789 and ILI9341 constructor declarations match the current call signatures.
 - C++17 warnings remained, indicating the default PlatformIO `-std=gnu++11` flag was still effective despite appending `-std=gnu++17`. Added common `build_unflags = -std=gnu++11` while retaining GNU++17 in build_flags.
-- Both TFT environments now pin GFX 1.6.1. Stage 0 inherits common build flag correction.
+- Both TFT environments were initially pinned to GFX 1.6.1, but the operator's latest build found an upstream RGB-panel compile regression; the current corrective commit changes both profiles to GFX 1.6.0. Stage 0 inherits common build flag correction.
 - New immutable report: `firmware/tests/stage-1/REPORT-2026-12-26-third-build-attempt-and-fix.md`.
 - Stage README updated. No local build has verified these latest changes yet.
 - Next: remove `.pio`, build stage-1, stage-1-ili9341 and stage-0. Confirm dependency graph says GFX 1.6.1 and C++17 warnings are gone. If warnings persist, inspect verbose compiler command before further edits.
@@ -102,3 +102,17 @@ Operator reported successful build/upload, Serial 115200 and banner, keypad inpu
 
 ## Documentation contract
 Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutable dated report(s). Root `firmware/memory.md` is the cross-stage decision log.
+
+
+### Stage 1 — fourth build attempt and third corrective action (2026-12-26)
+**Operator result: FAIL on GFX 1.6.1; GFX 1.6.0 compatibility correction committed; verification pending.**
+- Operator fast-forwarded local checkout to commit 973549c. Attempted to remove .pio, but Windows refused to remove .pio/libdeps/stage-1.lock because another process held it; the directory was not fully deleted.
+- The subsequent build nevertheless resolved GFX Library for Arduino 1.6.1.
+- Positive evidence: the missing esp32-hal-periman.h error is gone; no GNU++17 inline-variable warnings appear; the previous fleet::display namespace error does not recur.
+- New failure: GFX library file Arduino_ESP32RGBPanel.cpp fails because esp_rgb_panel_t is undeclared. The failure is in an unused RGB-panel source compiled as part of the library, not in the project's SPI display manager.
+- Upstream issue #723 reports the same error with Arduino-ESP32 2.0.17 and specifically says GFX 1.6.0 works while 1.6.1 fails. Issue #714 describes the RGB-panel conditional compilation regression. Upstream v1.6.0 SPI header has no periman include; its RGB-panel header retains the legacy structure declaration for core versions below 3.
+- Corrective repository action: pin both TFT environments to GFX 1.6.0. Keep espressif32@6.12.0 / Arduino-ESP32 2.0.17 and build_unflags = -std=gnu++11 plus -std=gnu++17.
+- New immutable report: firmware/tests/stage-1/REPORT-2026-12-26-fourth-build-attempt-and-fix.md.
+- Next: stop any PlatformIO process holding the lock, then rebuild stage-1; if it passes, separately build stage-1-ili9341 and stage-0. Do not infer results for unrun environments.
+- No upload or physical TFT test. GPIO21 LOW/OFF; OEM starter path disconnected; GPIO37 backlight undriven.
+- Stage 1 remains PENDING.
