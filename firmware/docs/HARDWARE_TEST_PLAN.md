@@ -241,3 +241,14 @@ These become later development stages after the listed hardware is validated.
 - Run and record the Stage 0 PlatformIO build/upload/boot test.
 
 The hardware test campaign begins at Stage 0 and advances strictly in order. Do not skip a blocked prerequisite.
+
+## Operational stage numbering reconciliation (2026-12-26)
+
+The stage labels in this draft were written before the current firmware validation sequence and do not exactly match the repository's implemented stages. Preserve the historical test records:
+- Operational Stage 0: safe input monitor — accepted PASS.
+- Operational Stage 1: TFT runtime auto-detection and rendering — operator-confirmed functional PASS.
+- Operational Stage 2: GPS/GNSS — prepared in firmware/tests/stage-2/, but execution is BLOCKED until the modem AT prerequisite and exact GNSS architecture are verified.
+
+The modem AT tests listed under the original Section 4 are still mandatory prerequisites for GNSS. Their numbering in this draft must not be interpreted as evidence that modem testing has passed. The TFT PASS does not imply modem readiness. Do not renumber or overwrite historical Stage 0/Stage 1 reports.
+
+For current Stage 2 gates, follow firmware/tests/stage-2/README.md and the Stage 2 session template.
