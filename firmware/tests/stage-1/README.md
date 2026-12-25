@@ -366,3 +366,10 @@ Remaining limitations (not claimed PASS):
 Safety: serial heartbeat reports relay OFF; keep GPIO21 / RELAY_CTRL LOW/OFF and the OEM starter path disconnected during further diagnostics.
 
 See `REPORT-2026-12-26-st7789-physical-bringup.md`.
+
+
+## 19. ST7789 physical bring-up result (2026-12-26)
+
+**PASS — basic physical initialization and rendering confirmed by operator.** The operator's COM8 / 115200 log shows the Stage 1 heartbeat every five seconds and reports that the relay remains OFF. The operator confirms the screen displays “FLEET DEVICE”, the Stage 1 label, module/controller information, and diagnostic color bars. This confirms basic ST7789 initialization and visible rendering, including an illuminated screen with the current GPIO37 direct-backlight implementation.
+
+This result does not establish a continuous 10-minute soak, exact RGB/BGR fidelity, edge/offset/clipping accuracy, measured backlight current, or long-term GPIO37 electrical margin. ILI9341 remains build-tested only; its physical validation is NOT TESTED. See `REPORT-2026-12-26-st7789-physical-bringup.md`.
