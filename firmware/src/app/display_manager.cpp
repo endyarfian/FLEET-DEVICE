@@ -181,11 +181,11 @@ bool DisplayManager::begin() {
     pinMode(pins::TFT_BACKLIGHT, OUTPUT);
     digitalWrite(pins::TFT_BACKLIGHT, HIGH);
     backlightEnabled_ = true;
-    Serial.printf("[TFT] Backlight direct GPIO%u: ON before controller probe\\n",
+    Serial.printf("[TFT] Backlight direct GPIO%u: ON before controller probe\n",
                   pins::TFT_BACKLIGHT);
 
     Serial.println("[TFT] Runtime controller detection started");
-    Serial.printf("[TFT] Probe SPI=%lu Hz, CS=%u RST=%u DC=%u MOSI=%u SCK=%u MISO=%u\\n",
+    Serial.printf("[TFT] Probe SPI=%lu Hz, CS=%u RST=%u DC=%u MOSI=%u SCK=%u MISO=%u\n",
                   static_cast<unsigned long>(display::PROBE_SPI_FREQUENCY_HZ),
                   pins::TFT_CS, pins::TFT_RST, pins::TFT_DC,
                   pins::TFT_MOSI, pins::TFT_SCK, pins::TFT_MISO);
@@ -206,12 +206,12 @@ bool DisplayManager::begin() {
         return false;
     }
 
-    Serial.printf("[TFT] Driver init starting: %s at %lu Hz; backlight remains ON\\n",
+    Serial.printf("[TFT] Driver init starting: %s at %lu Hz; backlight remains ON\n",
                   controllerName_,
                   static_cast<unsigned long>(display::SPI_FREQUENCY_HZ));
     initialized_ = gfx_->begin(display::SPI_FREQUENCY_HZ);
-    Serial.printf("[TFT] Driver init result: %s\\n", initialized_ ? "SUCCESS" : "FAILED");
-    Serial.printf("[TFT] Backlight GPIO%u: %s\\n",
+    Serial.printf("[TFT] Driver init result: %s\n", initialized_ ? "SUCCESS" : "FAILED");
+    Serial.printf("[TFT] Backlight GPIO%u: %s\n",
                   pins::TFT_BACKLIGHT, backlightEnabled_ ? "ON" : "OFF");
     return initialized_;
 }
