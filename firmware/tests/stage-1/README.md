@@ -320,3 +320,14 @@ The operator confirms the module has one backlight pin labelled `LED`, without e
 5. Keep GPIO21 / `RELAY_CTRL` LOW/OFF and the OEM starter relay path disconnected.
 
 **Status:** architecture decision recorded; electrical topology and physical backlight test remain PENDING. Do not energize the LED pin yet.
+
+
+## 19. GPIO37 direct backlight connection clarification (2026-12-26)
+
+The operator clarified that the TFT module's single `LED` pin is connected directly to Main Board GPIO37, with no transistor/driver between GPIO37 and the module pin.
+
+This supersedes the earlier proposed architecture that treated GPIO37 as a control input for an external driver. The actual PCB connection is direct. However, the fact that the display needs backlight illumination does not establish that the direct GPIO connection is electrically safe: module backlight current and onboard current-limiting components remain unknown.
+
+**Practical decision:** do not change the firmware to drive GPIO37 HIGH or PWM yet. First check whether the TFT module includes a series resistor/current regulator or measure its backlight current with a current-limited setup. Do not guess a resistor value or assume the GPIO can supply the LED current. If current is not limited to a safe GPIO level, the correct remedy is a separate driver/current-limited backlight supply and a hardware revision; do not alter `hardware-design/` without explicit authorization.
+
+The rest of the TFT mapping remains unchanged. GPIO21 / `RELAY_CTRL` stays LOW/OFF and the OEM starter relay path remains disconnected. Stage 1 physical display validation remains PENDING.
