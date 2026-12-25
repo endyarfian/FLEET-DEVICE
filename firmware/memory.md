@@ -214,3 +214,29 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - Scope limitation: the submitted evidence does not establish a continuous 10-minute soak, exact color fidelity/RGB-BGR correctness, all-edge clipping/offset correctness, measured backlight current, or long-term GPIO37 electrical margin. Do not claim those checks passed.
 - The ILI9341 profile remains build-tested only; no physical ILI9341 result is supplied.
 - Immutable physical test record: `firmware/tests/stage-1/REPORT-2026-12-26-st7789-physical-bringup.md`.
+
+### Stage 1 — ILI9341 physical bring-up result (2026-12-26)
+**PASS — basic physical display initialization and visible rendering confirmed by operator.**
+- Operator reports that the ILI9341 module now displays the diagnostic content (after the earlier white-screen issue).
+- This closes the earlier ILI9341 physical bring-up gap for the controller-specific firmware profile.
+- This is a basic display result only; it does not establish a 10-minute soak, exact color fidelity/offsets, or backlight electrical margin.
+- Together with the earlier ST7789 visible-rendering result, both panel types have now been physically shown working with their respective earlier build profiles.
+- The new shared runtime auto-detection firmware is a separate implementation and is NOT YET VERIFIED on either physical module.
+
+### Stage 1 — runtime TFT controller auto-detection implementation (2026-12-26)
+**Implementation committed to main; build and hardware verification PENDING.**
+- Operator requested one Stage 1 firmware image that identifies either ST7789 or ILI9341 at boot, instead of selecting the controller in PlatformIO.
+- Removed the separate stage-1-ili9341 environment and controller-selection macros. stage-1 is now the only TFT environment.
+- display_config.hpp now contains shared panel dimensions, SPI rates and ST7789 provisional panel defaults, without compile-time controller selection.
+- DisplayManager now owns a runtime-created Arduino_GFX instance. It probes the controller before creating the display bus/driver.
+- Probe uses a temporary ESP32-S3 FSPI bus at 1 MHz, mode 0, with TFT CS/DC/RST and MISO GPIO43.
+- ST7789 detection: read RDDID command 0x04 twice; require stable recognized signature (manufacturer 0x85 or 0x81; driver 0x52 or 0xB3).
+- ILI9341 detection: use 0xD9 indexed access to read ID bytes from 0xD3; require stable 0x93, 0x41.
+- If neither trusted signature is obtained, log raw probe values, return UNKNOWN and refuse to guess/initialize a driver. This is safer than silently displaying a wrong panel profile.
+- The implementation assumes module SDO/MISO is electrically connected and returns readable IDs. Some modules omit readback or use unusual IDs; such modules will need evidence-based fallback support.
+- Existing direct GPIO37 backlight sequence is retained: LOW during display init, HIGH only after successful init. The module current-limit/electrical margin remains unmeasured.
+- GPIO21 / RELAY_CTRL is still forced LOW/OFF before peripheral initialization; OEM starter path must remain disconnected.
+- Source files changed: platformio.ini, include/config/display_config.hpp, include/app/display_manager.hpp, src/app/display_manager.cpp, src/main.cpp.
+- Documentation updated in tests/stage-1/README.md; immutable implementation record: tests/stage-1/REPORT-2026-12-26-runtime-auto-detect-implementation.md.
+- Next operator action: fast-forward pull main, remove stale .pio if needed, run pio run -e stage-1 and pio run -e stage-0; then upload the SAME stage-1 image with each physical module in turn and send complete [TFT][PROBE] / [TFT][DETECT] logs.
+- Do not claim auto-detection PASS until both physical modules are correctly identified and render the diagnostic pattern using this same image.
