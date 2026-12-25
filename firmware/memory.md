@@ -168,3 +168,16 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter relay path remains disconnected.
 - New immutable record: tests/stage-1/REPORT-2026-12-26-provisional-electrical-assumptions.md.
 - Stage 1 physical qualification remains PENDING; this decision only closes the provisional voltage-selection question for a controlled test, not electrical verification.
+
+
+### Stage 1 — backlight polarity/design interpretation (2026-12-26)
+**Provisional design decision: treat the single TFT module pin labelled LED as the positive backlight supply input (BL+/LED+), with module GND as common return; retain GPIO37 as a PWM control signal through an external driver.**
+- Operator confirms the module exposes only the label LED (no LED+/LED− marking) and instructs the project to use engineering judgement where module documentation is unavailable.
+- Based on the single backlight pin, common GND, and typical small SPI TFT breakout conventions, the most plausible interpretation is a positive backlight supply input. This remains an engineering assumption, not measured proof of polarity or onboard current limiting.
+- Do not connect GPIO37 directly to the LED pin. A backlight can draw more current than an ESP32-S3 GPIO should supply, and the module's internal current-limiting arrangement is unknown.
+- Firmware/hardware architecture: reserve GPIO37 for PWM command; use a suitable external transistor/MOSFET driver to switch the backlight supply. The exact high-side/low-side topology, transistor type, resistor values, polarity/inversion, and supply rail must remain unfinalized until the carrier schematic path and module current are checked. Since the pin is assumed positive, a high-side switched positive feed is the straightforward conceptual arrangement; do not improvise a low-side connection to the module's single LED pin without confirming the module circuit.
+- Initial firmware behavior after hardware qualification: backlight OFF during reset/boot; enable only after display initialization; provide ON/OFF and 0–100% brightness control using PWM. Default brightness target 80% is a software preference, not an electrical rating, and should be confirmed during bench test.
+- Before applying power, inspect the carrier GPIO37 path and any existing transistor/resistor circuitry. With power off, check for shorts. At first controlled power-up, measure backlight current and rail voltage. Stop on abnormal current, rail sag, or heating.
+- GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter relay path remains disconnected throughout display diagnostics.
+- Immutable decision report: tests/stage-1/REPORT-2026-12-26-backlight-design-decision.md.
+- Physical backlight validation remains PENDING; no LED pin is to be energized until the circuit is inspected.
