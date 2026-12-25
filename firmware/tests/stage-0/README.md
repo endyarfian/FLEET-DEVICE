@@ -1,7 +1,7 @@
 # Stage 0 — Firmware Build, Upload, dan Boot Validation
 
 **Target:** LilyGO T-A7670X-S3 Standard + Fleet Device Main Board Rev 1.2D  
-**Firmware environment:** `T-A7670X-S3-Standard`  
+**PlatformIO environment:** `stage-0`  
 **Framework:** PlatformIO / Arduino  
 **Status:** READY FOR OPERATOR EXECUTION — belum dinyatakan PASS  
 **Dokumen induk:** `firmware/docs/HARDWARE_TEST_PLAN.md`
@@ -45,8 +45,9 @@ Catat versi PlatformIO, OS, board marking, PCB revision, sumber daya, dan port s
 ## 4. Identitas firmware yang diuji
 
 - Project directory: `firmware/`
-- PlatformIO environment: `T-A7670X-S3-Standard`
+- PlatformIO environment: `stage-0`
 - Board ID: `esp32-s3-wroom-1-n16r2`
+- Hardware target: LilyGO T-A7670X-S3 Standard
 - Platform: `espressif32@6.12.0`
 - Framework: `arduino`
 - Serial baud: `115200`
@@ -70,17 +71,17 @@ pio project config
 Bersihkan hasil build sebelumnya:
 
 ```bash
-pio run -e T-A7670X-S3-Standard -t clean
+pio run -e stage-0 -t clean
 ```
 
 Lakukan build:
 
 ```bash
-pio run -e T-A7670X-S3-Standard
+pio run -e stage-0
 ```
 
 **Expected result**
-- Environment `T-A7670X-S3-Standard` dikenali.
+- Environment `stage-0` dikenali.
 - Dependency/platform ter-resolve.
 - Proses compile dan link selesai dengan exit code 0.
 - Firmware artifact dihasilkan di direktori build PlatformIO.
@@ -98,7 +99,7 @@ Hubungkan ESP-USB. Identifikasi port serial yang muncul. Pada Windows, periksa D
 Upload:
 
 ```bash
-pio run -e T-A7670X-S3-Standard -t upload --upload-port COMx
+pio run -e stage-0 -t upload --upload-port COMx
 ```
 
 Ganti `COMx` dengan port aktual. Untuk sistem operasi lain, gunakan device path yang sesuai.
