@@ -17,7 +17,7 @@
 | Corner markers | Green, red, blue, and white visible at the four corners | PASS |
 | Perimeter | White line, 1 px | PASS |
 | Continuous visual stability | Both displays remained on and stable for 10 minutes | PASS |
-| Backlight current measurement | Explicitly waived by operator | NOT TESTED — WAIVED |
+| Backlight current measurement | Explicitly waived by operator; excluded from functional acceptance | WAIVED |
 
 ## 2. Acceptance
 
