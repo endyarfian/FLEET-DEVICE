@@ -324,3 +324,30 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - Next: pull main; build stage-1 and stage-0; upload the same stage-1 image and test each module separately. Capture IDENTIFY, INIT, RESULT and visual evidence. Check orientation, color order, inversion, offsets and clipping; then perform 10-minute soak.
 - Immutable report: `tests/stage-1/REPORT-2026-12-26-runtime-driver-init.md`.
 - Do not mark Stage 1 physical rendering PASS until both modules have been initialized and visibly rendered using the same image. Build/upload after this change, runtime soak, SPI-frequency margin and GPIO37 qualification remain pending.
+
+
+## Stage 1 — ST7789 inversion correction (2026-12-26)
+
+**Implementation committed; build/upload and physical re-test PENDING.**
+
+Operator visual evidence after runtime driver initialization:
+- ILI9341 displays RGB565 bars in the expected sequence: red, green, blue, white, yellow, cyan, with white text on black.
+- ST7789 displays the exact complementary sequence: cyan, magenta, yellow, black, blue, red, with black text on white.
+- This complete RGB complement, including white/black reversal, strongly indicates display inversion rather than RGB/BGR ordering.
+
+Controlled change:
+- Set `fleet::display::ST7789_IPS` to `false` in `firmware/include/config/display_config.hpp`.
+- No changes to ILI9341, color constants/order, dimensions, rotation, offsets, SPI frequency, controller identification, pin mapping, wiring or `hardware-design/`.
+- This tests the ST7789 IPS/inversion profile as a single variable. The fix is not considered confirmed until the operator re-tests both modules with the same image.
+
+Next operator test:
+1. Pull `origin/main`, build `stage-1` and `stage-0`.
+2. Upload `stage-1`; test ST7789 and capture visual/serial evidence.
+3. Power OFF, swap to ILI9341, repeat with the same image.
+4. Confirm both display the intended RGB bars and white-on-black text.
+
+Expected if the hypothesis is correct: ST7789 now matches ILI9341's displayed bar order and text/background polarity; ILI9341 remains unchanged. If not, inspect the exact GFX 1.6.0 ST7789 initialization sequence before further changes.
+
+Safety unchanged: GPIO21 forced LOW/OFF, OEM starter path disconnected. GPIO37 is driven HIGH by current diagnostic firmware; current/electrical margin remains unqualified. Stop on abnormal heating, current, 3V3 sag, smell or instability.
+
+Immutable detailed record: `firmware/tests/stage-1/REPORT-2026-12-26-st7789-inversion-correction.md`.
