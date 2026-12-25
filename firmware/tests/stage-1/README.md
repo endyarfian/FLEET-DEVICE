@@ -295,3 +295,28 @@ The operator visually confirmed this physical order on both module variants: VCC
 6. Only then perform a controlled 3.3 V first-power test, measuring the 3V3 rail and module current. Stop on abnormal current, voltage sag, smell, or heating.
 
 These assumptions do not change the firmware profile or constitute a physical test PASS. ST7789 upload/render/runtime remains PENDING; ILI9341 remains compile-only unless separately tested.
+
+
+## 18. Backlight design decision — single LED pin (2026-12-26)
+
+The operator confirms the module has one backlight pin labelled `LED`, without explicit LED+/LED− marking, and instructs the project to use engineering judgement where the module documentation is unavailable.
+
+**Provisional interpretation:** treat `LED` as the positive backlight supply input (BL+/LED+) and module GND as the common return. This is the most plausible interpretation for a small SPI TFT breakout with a single LED pin and common ground, but it is not measured proof of polarity or proof that the module contains a current-limiting resistor/driver.
+
+### Selected architecture
+
+- Keep carrier GPIO37 reserved as the backlight PWM control signal.
+- Do not connect GPIO37 directly to the TFT `LED` pin and do not use the ESP32-S3 GPIO as the backlight power source.
+- Use a suitable external transistor/MOSFET driver to switch the backlight supply. Because `LED` is provisionally interpreted as a positive input, a high-side switched positive feed is the straightforward conceptual topology.
+- Do not finalize high-side/low-side implementation, transistor type, gate/base resistor, pull-up/down, supply rail, PWM polarity, or current limit until the Main Board GPIO37 circuit and TFT module current path are inspected. Do not improvise a low-side connection to the module's single `LED` pin without confirming the module circuit.
+- Firmware target after hardware qualification: default OFF during reset/boot; enable after display initialization; provide ON/OFF and 0–100% brightness via PWM. 80% may be used as a starting user preference during bench tuning, not as a guaranteed safe electrical setting.
+
+### Validation before energizing backlight
+
+1. Trace GPIO37 on the Main Board schematic/PCB and identify any existing transistor, resistor, or driver components.
+2. Confirm that the TFT `LED` pin is not being driven directly by an MCU pin.
+3. With all power removed, inspect wiring and check for shorts.
+4. During a controlled test, measure the backlight current and supply voltage. Stop on unexpected current, rail sag, or abnormal heating.
+5. Keep GPIO21 / `RELAY_CTRL` LOW/OFF and the OEM starter relay path disconnected.
+
+**Status:** architecture decision recorded; electrical topology and physical backlight test remain PENDING. Do not energize the LED pin yet.
