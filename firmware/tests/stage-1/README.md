@@ -160,3 +160,17 @@ For dual-controller qualification, repeat the physical test for ILI9341. If only
 ## 10. Current status
 
 Firmware source and both controller profiles have been added to the repository. **No PlatformIO build result or physical display test is claimed yet.** The next action is to build `stage-1` locally and provide the complete build output, then verify the module wiring before upload.
+
+
+## 11. Build compatibility note (added 2026-12-26)
+
+The first operator build with GFX Library for Arduino 1.7.0 failed because the library's ESP32 SPI databus includes `esp32-hal-periman.h`, which is absent from the Arduino-ESP32 2.0.17 framework supplied by official PlatformIO `espressif32@6.12.0`. A separate compile error occurred because `main.cpp` did not include `config/display_config.hpp`; that include is now present.
+
+Repository corrective changes:
+- GFX Library for Arduino pinned to 1.6.2.
+- Common compiler flags now include `-std=gnu++17` for `inline constexpr` declarations.
+- Stage 1 `main.cpp` includes the display profile header conditionally.
+
+The fixes are committed but not yet rebuilt. Run all three builds before upload: `pio run -e stage-1`, `pio run -e stage-1-ili9341`, and `pio run -e stage-0`. See `REPORT-2026-12-26-build-failure-and-fix.md` for the complete evidence and corrective-action record.
+
+Reference: https://github.com/moononournation/Arduino_GFX/issues/742
