@@ -78,9 +78,11 @@ Stage 0 must be fully PASS before Stage 1 hardware execution. Stage 1 planning a
 
 ### Stage 1 — TFT
 
-**Status: NOT STARTED — hardware details required.**
+**Status: PREPARATION — controller support requirement recorded; implementation and hardware test not started.**
 
-Schematic-derived carrier assignments are listed above and in `HARDWARE_PIN_MAPPING.md`. Do not implement a display driver until the exact TFT module model, controller IC, resolution, interface mode, and backlight electrical behavior are confirmed. Do not assume a library or display dimensions.
+Operator requirement (2026-12-26): 2.8-inch TFT, 240×320, SPI interface; firmware must support both ILI9341 and ST7789 controller variants using the same carrier SPI pin allocation. Shared SPI pinout does not imply identical controller initialization, offsets, color order, inversion, or geometry. Maintain separate controller profiles behind one display abstraction. Do not assume reliable runtime auto-detection; MISO/ID-read capability is module-dependent. The selection mechanism (single binary with explicit runtime selection vs build-time profile) remains to be decided after clarifying whether the operator has two module variants or a single configurable module. Exact module pin labels, connector cable order, backlight circuit/polarity, and module-specific offsets remain unverified.
+
+Schematic-derived carrier assignments are recorded in `HARDWARE_PIN_MAPPING.md`: CS GPIO14, RST GPIO15, DC GPIO16, MOSI GPIO35, SCK GPIO36, backlight control GPIO37, and MISO GPIO43. These are carrier net assignments, not confirmation of the TFT module's physical pin order. Do not wire by assumed pin sequence.
 
 ### Stage 2 — RTC
 
