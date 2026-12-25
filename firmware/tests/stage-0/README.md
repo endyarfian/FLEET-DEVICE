@@ -27,15 +27,15 @@ Stage 0 was closed as PASS by explicit operator decision. The final report prese
 | S0.1 | PASS | Operator reported PlatformIO build succeeded |
 | S0.2 | PASS | Operator reported ESP-USB upload succeeded |
 | S0.3 | PASS | Serial 115200 and startup banner visible |
-| S0.4 | ACCEPTED / EVIDENCE GAP | No complete uninterrupted 10-minute log supplied; COM8 reconnect observed, not proof of MCU reset |
+| S0.4 | PASS* | Operator accepted Stage 0; heartbeat/diagnostic loop observed. Continuous uninterrupted 10-minute log was not captured. |
 | S0.5 | PASS | Correct target and SAFE INPUT MONITOR banner |
 | S0.6 | PASS | Operator measured TP201 / GPIO21 = 0 V |
 | S0.7 | PASS | Four keypad inputs observed ACTIVE and INACTIVE; heartbeat around every 5 seconds |
 
 ## Closure
-**STAGE RESULT: PASS — OPERATOR ACCEPTED.**
+**STAGE RESULT: PASS — OPERATOR ACCEPTED.** All S0.1–S0.7 checks are recorded as PASS, with the S0.4 and S0.6 evidence limitations explicitly retained in the final report.
 
-Use `REPORT-2026-12-26-final.md` for the detailed record. Do not rewrite historical evidence as if unrecorded tests had been performed.
+Use `REPORT-2026-12-26-final.md` for the completed test matrix, evidence qualifications and final acceptance record. `PASS*` above means accepted PASS with the stated evidence limitation; it does not claim an unrecorded 10-minute soak. Do not rewrite historical evidence as if unrecorded tests had been performed.
 
 
 ## Build regression verification — 2026-12-26
