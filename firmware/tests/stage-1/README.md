@@ -499,3 +499,34 @@ pio device monitor -b 115200 --port COM8 --filter direct
 ```
 
 Capture one complete report with the ST7789 installed, then power OFF before swapping to ILI9341 and capture another. Do not connect both modules simultaneously. Compare byte patterns across frequencies and modules; do not infer a controller from a single byte or force a driver. If possible, also verify powered-off continuity from TFT SDO to carrier GPIO43 and common ground. Stop if abnormal heating, current, rail sag, smell or instability occurs.
+
+
+## 21. Stage 1 — SPI register read matrix (2026-12-26)
+
+**Implementation committed; build/upload/physical verification PENDING.**
+
+The previous raw SPI captures were repeatable at all three tested clock rates, with MISO idle HIGH:
+- ST7789 module: RDDID stream began `40 C0 D9 FF 80 00 00 00`; ILI9341 candidate read returned zeros.
+- ILI9341 module: ST7789 RDDID returned zeros; ILI9341 candidate stream began `93 FF FF FF FF FF FF FF`.
+- The identical values at 100 kHz, 500 kHz and 1 MHz make a simple clock-rate sensitivity less likely. They do not prove the byte alignment or correctness of the command sequence.
+
+The new firmware narrows the next test to 100 kHz, SPI mode 0, MSB first, and captures twelve bytes per transaction:
+- ST7789: RDDID `0x04`, Read Display Status `0x09`, Get Power Mode `0x0A`.
+- ILI9341: direct `0xD3` read, compared with the existing `0xD9` index `0x12` followed by `0xD3`.
+- Each normal register transaction uses a fresh CS assertion, command phase with DC LOW, then read phase with DC HIGH. The indexed ILI9341 transaction records the full sequence with the D9 parameter phase.
+- Twelve-byte streams preserve dummy bytes and possible alignment differences; do not assume the first returned byte is the first ID byte. Compare candidate offsets 0–7 offline.
+
+The firmware still reports UNKNOWN, skips driver initialization, and does not claim controller detection. The register matrix is captured once at boot and cached report output is replayed by the existing startup-report mechanism. No pin assignment or `hardware-design/` file changed. GPIO21 remains forced LOW/OFF and the OEM starter path must remain disconnected.
+
+Expected serial markers:
+```text
+[TFT][MATRIX][100000Hz][ST7789_RDDID_04] ...
+[TFT][MATRIX][100000Hz][ST7789_RDDST_09] ...
+[TFT][MATRIX][100000Hz][ST7789_RDDPM_0A] ...
+[TFT][MATRIX][100000Hz][ILI9341_DIRECT_D3] ...
+[TFT][MATRIX][100000Hz][ILI9341_D9_12_THEN_D3] ...
+[TFT][MATRIX][ALIGNMENT] ...
+[TFT][RESULT] controller=UNKNOWN init=NOT_OK backlight=ON mode=REGISTER_MATRIX
+```
+
+Operator procedure: pull latest `main`, build `stage-1` and `stage-0`, upload the same `stage-1` image, then capture one complete report for each module separately. Power OFF before swapping. Compare all twelve bytes and candidate offsets; retain exact logs. Build/upload/physical validation remain PENDING until operator evidence is received.
