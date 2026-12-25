@@ -1,17 +1,21 @@
 # Firmware Development Baseline
 
-**Initial target:** LilyGO T-A7670X-S3 Standard  
+**Initial hardware target:** LilyGO T-A7670X-S3 Standard  
 **Framework:** Arduino (C++)  
 **Build system:** PlatformIO  
+**Current stage:** Stage 0 — build, upload, and boot validation  
 **Status:** Initial diagnostic skeleton; compile and hardware validation pending.
 
 ## Build environment
 
-The initial PlatformIO environment follows LilyGO's Standard-series configuration:
+PlatformIO environments are named after the firmware validation stage, not the hardware model. The hardware target is defined separately by the Board ID.
 
-- Environment: `T-A7670X-S3-Standard`
+Current Stage 0 environment:
+
+- Environment: `stage-0`
+- Hardware target: LilyGO T-A7670X-S3 Standard
 - Platform: `espressif32@6.12.0`
-- Board: `esp32-s3-wroom-1-n16r2`
+- Board ID: `esp32-s3-wroom-1-n16r2`
 - Framework: `arduino`
 - USB CDC on boot: enabled
 - Serial monitor: 115200 baud
@@ -48,7 +52,7 @@ No modem, GNSS, fingerprint, RTC, TFT, buzzer, IMU, MQTT, backend, or access-con
 ## Verification still required
 
 - Confirm the physical LilyGO module is the T-A7670X-S3 Standard variant and check its PCB revision.
-- Run a PlatformIO build on the development computer.
+- Run a PlatformIO build on the development computer using `stage-0`.
 - Verify USB CDC serial enumeration and 115200 baud output.
 - Verify GPIO readings against measured logic-level voltages on the assembled carrier.
 - Confirm GPIO21 remains LOW during reset, boot, and normal diagnostic operation.
