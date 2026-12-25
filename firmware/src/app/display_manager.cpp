@@ -22,8 +22,11 @@ struct RawProbeSnapshot {
     uint8_t st7789Rddid[BYTES_PER_READ]{};
     uint8_t st7789Status[BYTES_PER_READ]{};
     uint8_t st7789PowerMode[BYTES_PER_READ]{};
+    uint8_t st7789Id1 = 0xFF;
+    uint8_t st7789Id2 = 0xFF;
+    uint8_t st7789Id3 = 0xFF;
     uint8_t ili9341DirectD3[BYTES_PER_READ]{};
-    uint8_t ili9341IndexedD3[BYTES_PER_READ]{};
+    uint8_t ili9341D3Indexed[4]{};
 };
 
 RawProbeSnapshot rawProbe;
@@ -46,22 +49,27 @@ void readIli9341DirectD3(SPIClass& spi, uint8_t* bytes) {
     readRegister(spi, 0xD3, bytes);
 }
 
-void readIli9341IndexedD3(SPIClass& spi, uint8_t* bytes) {
+uint8_t readIndexedByte(SPIClass& spi, uint8_t reg, uint8_t index) {
+    // D9 index parameter is 0x10 + index; the selected register byte is read
+    // in a separate CS transaction, matching indexed-read controller protocol.
     digitalWrite(pins::TFT_CS, HIGH);
     delayMicroseconds(2);
     digitalWrite(pins::TFT_CS, LOW);
     digitalWrite(pins::TFT_DC, LOW);
     spi.transfer(0xD9);
     digitalWrite(pins::TFT_DC, HIGH);
-    spi.transfer(0x12);
+    spi.transfer(static_cast<uint8_t>(0x10 + index));
+    digitalWrite(pins::TFT_CS, HIGH);
+
+    delayMicroseconds(2);
+    digitalWrite(pins::TFT_CS, LOW);
     digitalWrite(pins::TFT_DC, LOW);
-    spi.transfer(0xD3);
+    spi.transfer(reg);
     digitalWrite(pins::TFT_DC, HIGH);
     delayMicroseconds(2);
-    for (uint8_t i = 0; i < RawProbeSnapshot::BYTES_PER_READ; ++i) {
-        bytes[i] = spi.transfer(0x00);
-    }
+    const uint8_t value = spi.transfer(0x00);
     digitalWrite(pins::TFT_CS, HIGH);
+    return value;
 }
 
 void runRawDiagnostics() {
@@ -87,8 +95,18 @@ void runRawDiagnostics() {
     readRegister(probeSpi, 0x04, rawProbe.st7789Rddid);
     readRegister(probeSpi, 0x09, rawProbe.st7789Status);
     readRegister(probeSpi, 0x0A, rawProbe.st7789PowerMode);
+    rawProbe.st7789Id1 = probeSpi.transfer(0x00); // populated below via explicit command helper
+    readRegister(probeSpi, 0xDA, rawProbe.st7789Rddid);
+    rawProbe.st7789Id1 = rawProbe.st7789Rddid[0];
+    readRegister(probeSpi, 0xDB, rawProbe.st7789Rddid);
+    rawProbe.st7789Id2 = rawProbe.st7789Rddid[0];
+    readRegister(probeSpi, 0xDC, rawProbe.st7789Rddid);
+    rawProbe.st7789Id3 = rawProbe.st7789Rddid[0];
+
     readIli9341DirectD3(probeSpi, rawProbe.ili9341DirectD3);
-    readIli9341IndexedD3(probeSpi, rawProbe.ili9341IndexedD3);
+    for (uint8_t index = 0; index < 4; ++index) {
+        rawProbe.ili9341D3Indexed[index] = readIndexedByte(probeSpi, 0xD3, index);
+    }
 
     probeSpi.endTransaction();
     digitalWrite(pins::TFT_CS, HIGH);
@@ -188,8 +206,12 @@ void DisplayManager::printDiagnosticReport() const {
     printRawBytes("[TFT][MATRIX][100000Hz][ST7789_RDDID_04]", rawProbe.st7789Rddid);
     printRawBytes("[TFT][MATRIX][100000Hz][ST7789_RDDST_09]", rawProbe.st7789Status);
     printRawBytes("[TFT][MATRIX][100000Hz][ST7789_RDDPM_0A]", rawProbe.st7789PowerMode);
+    Serial.printf("[TFT][MATRIX][100000Hz][ST7789_RDID_DA_DB_DC] %02X %02X %02X\\n",
+                  rawProbe.st7789Id1, rawProbe.st7789Id2, rawProbe.st7789Id3);
     printRawBytes("[TFT][MATRIX][100000Hz][ILI9341_DIRECT_D3]", rawProbe.ili9341DirectD3);
-    printRawBytes("[TFT][MATRIX][100000Hz][ILI9341_D9_12_THEN_D3]", rawProbe.ili9341IndexedD3);
+    Serial.printf("[TFT][MATRIX][100000Hz][ILI9341_D3_INDEXED_D9_10_TO_13] %02X %02X %02X %02X\\n",
+                  rawProbe.ili9341D3Indexed[0], rawProbe.ili9341D3Indexed[1],
+                  rawProbe.ili9341D3Indexed[2], rawProbe.ili9341D3Indexed[3]);
     Serial.println("[TFT][MATRIX][ALIGNMENT] inspect each 12-byte stream at offsets 0..7; no byte offset is preselected");
     Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s mode=REGISTER_MATRIX\n",
                   controllerName(),
