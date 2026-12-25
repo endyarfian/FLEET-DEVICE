@@ -212,7 +212,7 @@ bool DisplayManager::begin() {
     }
 
     initialized_ = false;
-    Serial.printf("[TFT][IDENTIFY] st7789_match=%s ili9341_match=%s selected=%s\\n",
+    Serial.printf("[TFT][IDENTIFY] st7789_match=%s ili9341_match=%s selected=%s\n",
                   st7789Match ? "YES" : "NO",
                   ili9341Match ? "YES" : "NO",
                   controllerName_);
@@ -239,14 +239,14 @@ void DisplayManager::printDiagnosticReport() const {
     printRawBytes("[TFT][MATRIX][100000Hz][ST7789_RDDID_04]", rawProbe.st7789Rddid);
     printRawBytes("[TFT][MATRIX][100000Hz][ST7789_RDDST_09]", rawProbe.st7789Status);
     printRawBytes("[TFT][MATRIX][100000Hz][ST7789_RDDPM_0A]", rawProbe.st7789PowerMode);
-    Serial.printf("[TFT][MATRIX][100000Hz][ST7789_RDID_DA_DB_DC] %02X %02X %02X\\n",
+    Serial.printf("[TFT][MATRIX][100000Hz][ST7789_RDID_DA_DB_DC] %02X %02X %02X\n",
                   rawProbe.st7789Id1, rawProbe.st7789Id2, rawProbe.st7789Id3);
     printRawBytes("[TFT][MATRIX][100000Hz][ILI9341_DIRECT_D3]", rawProbe.ili9341DirectD3);
-    Serial.printf("[TFT][MATRIX][100000Hz][ILI9341_D3_INDEXED_D9_10_TO_13] %02X %02X %02X %02X\\n",
+    Serial.printf("[TFT][MATRIX][100000Hz][ILI9341_D3_INDEXED_D9_10_TO_13] %02X %02X %02X %02X\n",
                   rawProbe.ili9341D3Indexed[0], rawProbe.ili9341D3Indexed[1],
                   rawProbe.ili9341D3Indexed[2], rawProbe.ili9341D3Indexed[3]);
-    Serial.println("[TFT][MATRIX][ALIGNMENT] inspect each 12-byte stream at offsets 0..7; no byte offset is preselected");
-    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s mode=REGISTER_MATRIX\n",
+    Serial.println("[TFT][MATRIX][ALIGNMENT] raw streams retained for diagnostics; controller match uses complete indexed ID signatures");
+    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s mode=IDENTIFICATION_ONLY\n",
                   controllerName(),
                   initialized() ? "OK" : "NOT_OK",
                   backlightEnabled() ? "ON" : "OFF");
