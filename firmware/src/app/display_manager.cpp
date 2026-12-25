@@ -17,29 +17,38 @@ enum class TftController : uint8_t {
 };
 
 struct RawProbeSnapshot {
-    static constexpr uint8_t SPEED_COUNT = 3;
-    static constexpr uint8_t BYTES_PER_READ = 8;
-    const uint32_t frequencies[SPEED_COUNT] = {100000, 500000, 1000000};
+    static constexpr uint8_t BYTES_PER_READ = 12;
     uint8_t idleMiso = 0xFF;
-    uint8_t st7789[SPEED_COUNT][BYTES_PER_READ]{};
-    uint8_t ili9341[SPEED_COUNT][BYTES_PER_READ]{};
+    uint8_t st7789Rddid[BYTES_PER_READ]{};
+    uint8_t st7789Status[BYTES_PER_READ]{};
+    uint8_t st7789PowerMode[BYTES_PER_READ]{};
+    uint8_t ili9341DirectD3[BYTES_PER_READ]{};
+    uint8_t ili9341IndexedD3[BYTES_PER_READ]{};
 };
 
 RawProbeSnapshot rawProbe;
 
-void readSt7789Raw(SPIClass& spi, uint8_t* bytes) {
+void readRegister(SPIClass& spi, uint8_t command, uint8_t* bytes) {
+    digitalWrite(pins::TFT_CS, HIGH);
+    delayMicroseconds(2);
     digitalWrite(pins::TFT_CS, LOW);
     digitalWrite(pins::TFT_DC, LOW);
-    spi.transfer(0x04); // ST7789 RDDID command
+    spi.transfer(command);
     digitalWrite(pins::TFT_DC, HIGH);
+    delayMicroseconds(2);
     for (uint8_t i = 0; i < RawProbeSnapshot::BYTES_PER_READ; ++i) {
         bytes[i] = spi.transfer(0x00);
     }
     digitalWrite(pins::TFT_CS, HIGH);
 }
 
-void readIli9341Raw(SPIClass& spi, uint8_t* bytes) {
-    // ILI9341 indexed ID access: D9 index 0x12 (ID2), then D3 read.
+void readIli9341DirectD3(SPIClass& spi, uint8_t* bytes) {
+    readRegister(spi, 0xD3, bytes);
+}
+
+void readIli9341IndexedD3(SPIClass& spi, uint8_t* bytes) {
+    digitalWrite(pins::TFT_CS, HIGH);
+    delayMicroseconds(2);
     digitalWrite(pins::TFT_CS, LOW);
     digitalWrite(pins::TFT_DC, LOW);
     spi.transfer(0xD9);
@@ -48,6 +57,7 @@ void readIli9341Raw(SPIClass& spi, uint8_t* bytes) {
     digitalWrite(pins::TFT_DC, LOW);
     spi.transfer(0xD3);
     digitalWrite(pins::TFT_DC, HIGH);
+    delayMicroseconds(2);
     for (uint8_t i = 0; i < RawProbeSnapshot::BYTES_PER_READ; ++i) {
         bytes[i] = spi.transfer(0x00);
     }
@@ -61,8 +71,6 @@ void runRawDiagnostics() {
     pinMode(pins::TFT_MISO, INPUT);
     digitalWrite(pins::TFT_CS, HIGH);
     digitalWrite(pins::TFT_DC, HIGH);
-
-    // Sample the un-driven MISO level before SPI peripheral muxing.
     rawProbe.idleMiso = static_cast<uint8_t>(digitalRead(pins::TFT_MISO));
 
     digitalWrite(pins::TFT_RST, HIGH);
@@ -74,19 +82,27 @@ void runRawDiagnostics() {
 
     SPIClass probeSpi(FSPI);
     probeSpi.begin(pins::TFT_SCK, pins::TFT_MISO, pins::TFT_MOSI, pins::TFT_CS);
+    probeSpi.beginTransaction(SPISettings(100000, MSBFIRST, SPI_MODE0));
 
-    for (uint8_t speed = 0; speed < RawProbeSnapshot::SPEED_COUNT; ++speed) {
-        const SPISettings settings(rawProbe.frequencies[speed], MSBFIRST, SPI_MODE0);
-        probeSpi.beginTransaction(settings);
-        readSt7789Raw(probeSpi, rawProbe.st7789[speed]);
-        readIli9341Raw(probeSpi, rawProbe.ili9341[speed]);
-        probeSpi.endTransaction();
-    }
+    readRegister(probeSpi, 0x04, rawProbe.st7789Rddid);
+    readRegister(probeSpi, 0x09, rawProbe.st7789Status);
+    readRegister(probeSpi, 0x0A, rawProbe.st7789PowerMode);
+    readIli9341DirectD3(probeSpi, rawProbe.ili9341DirectD3);
+    readIli9341IndexedD3(probeSpi, rawProbe.ili9341IndexedD3);
 
+    probeSpi.endTransaction();
     digitalWrite(pins::TFT_CS, HIGH);
     digitalWrite(pins::TFT_DC, HIGH);
     probeSpi.end();
-    Serial.println("[TFT][RAW] SPI sweep complete; controller identification intentionally disabled");
+    Serial.println("[TFT][RAW-MATRIX] complete; controller identification remains disabled");
+}
+
+void printRawBytes(const char* label, const uint8_t* bytes) {
+    Serial.print(label);
+    for (uint8_t i = 0; i < RawProbeSnapshot::BYTES_PER_READ; ++i) {
+        Serial.printf(" %02X", bytes[i]);
+    }
+    Serial.println();
 }
 
 Arduino_GFX* createDisplay(TftController controller) {
@@ -166,25 +182,16 @@ bool DisplayManager::backlightEnabled() const {
 }
 
 void DisplayManager::printDiagnosticReport() const {
-    Serial.println("[TFT][BOOT-REPORT] ---- raw SPI diagnostic ----");
+    Serial.println("[TFT][BOOT-REPORT] ---- SPI register read matrix ----");
     Serial.printf("[TFT][MISO] idle_level=%u (sampled before SPI begin)\n",
                   rawProbe.idleMiso);
-    for (uint8_t speed = 0; speed < RawProbeSnapshot::SPEED_COUNT; ++speed) {
-        Serial.printf("[TFT][RAW][%luHz][ST7789_RDDID_04]",
-                      static_cast<unsigned long>(rawProbe.frequencies[speed]));
-        for (uint8_t i = 0; i < RawProbeSnapshot::BYTES_PER_READ; ++i) {
-            Serial.printf(" %02X", rawProbe.st7789[speed][i]);
-        }
-        Serial.println();
-
-        Serial.printf("[TFT][RAW][%luHz][ILI9341_D9_12_D3]",
-                      static_cast<unsigned long>(rawProbe.frequencies[speed]));
-        for (uint8_t i = 0; i < RawProbeSnapshot::BYTES_PER_READ; ++i) {
-            Serial.printf(" %02X", rawProbe.ili9341[speed][i]);
-        }
-        Serial.println();
-    }
-    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s mode=RAW_ONLY\n",
+    printRawBytes("[TFT][MATRIX][100000Hz][ST7789_RDDID_04]", rawProbe.st7789Rddid);
+    printRawBytes("[TFT][MATRIX][100000Hz][ST7789_RDDST_09]", rawProbe.st7789Status);
+    printRawBytes("[TFT][MATRIX][100000Hz][ST7789_RDDPM_0A]", rawProbe.st7789PowerMode);
+    printRawBytes("[TFT][MATRIX][100000Hz][ILI9341_DIRECT_D3]", rawProbe.ili9341DirectD3);
+    printRawBytes("[TFT][MATRIX][100000Hz][ILI9341_D9_12_THEN_D3]", rawProbe.ili9341IndexedD3);
+    Serial.println("[TFT][MATRIX][ALIGNMENT] inspect each 12-byte stream at offsets 0..7; no byte offset is preselected");
+    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s mode=REGISTER_MATRIX\n",
                   controllerName(),
                   initialized() ? "OK" : "NOT_OK",
                   backlightEnabled() ? "ON" : "OFF");
