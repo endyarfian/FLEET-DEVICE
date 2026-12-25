@@ -312,3 +312,15 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - Immutable report: `tests/stage-1/REPORT-2026-12-26-controller-signature-confirmation.md`.
 - Next: pull main, build stage-1 and stage-0, upload same stage-1 image, capture `[TFT][IDENTIFY]` and final status for each module separately. Only after this passes should driver initialization/rendering be enabled.
 - Same-image identification re-verification, driver rendering on both panels, 10-minute soak and GPIO37 qualification remain pending. Do not mark Stage 1 PASS.
+
+### Stage 1 — runtime TFT driver initialization enabled (2026-12-26)
+**Operator confirmed controller recognition on both modules. Runtime initialization/rendering code committed; build/upload/physical verification PENDING.**
+- Operator confirmed the same auto-detect image recognizes ILI9341 (controller=ILI9341) and ST7789 (controller=ST7789). Supplied ST7789 matrix confirms RDID1/2/3 `81 81 B3`; prior ILI9341 indexed ID4 signature was `41 00 93 41`.
+- init=NOT_OK in the supplied status is expected from the previous identification-only revision, which intentionally skipped gfx_->begin().
+- Updated `src/app/display_manager.cpp`: after exactly one strict signature matches, instantiate matching `Arduino_ST7789` or `Arduino_ILI9341`, then call `gfx_->begin(display::SPI_FREQUENCY_HZ)` (20 MHz). Unknown/ambiguous signatures remain fail-closed. Failed allocation or driver begin prevents rendering.
+- Successful `DisplayManager::begin()` allows existing `main.cpp` path to render the common diagnostic pattern. Updated Stage 1 banner/heartbeat to runtime auto-detect terminology.
+- GPIO37 remains OUTPUT/HIGH before probe and driver init, preserving the operator-tested diagnostic baseline. Direct-drive current/electrical margin remain unqualified. GPIO21 remains LOW/OFF; OEM starter path disconnected.
+- No pin mapping, connector order, wiring or hardware-design file changed.
+- Next: pull main; build stage-1 and stage-0; upload the same stage-1 image and test each module separately. Capture IDENTIFY, INIT, RESULT and visual evidence. Check orientation, color order, inversion, offsets and clipping; then perform 10-minute soak.
+- Immutable report: `tests/stage-1/REPORT-2026-12-26-runtime-driver-init.md`.
+- Do not mark Stage 1 physical rendering PASS until both modules have been initialized and visibly rendered using the same image. Build/upload after this change, runtime soak, SPI-frequency margin and GPIO37 qualification remain pending.
