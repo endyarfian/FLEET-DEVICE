@@ -95,7 +95,6 @@ void runRawDiagnostics() {
     readRegister(probeSpi, 0x04, rawProbe.st7789Rddid);
     readRegister(probeSpi, 0x09, rawProbe.st7789Status);
     readRegister(probeSpi, 0x0A, rawProbe.st7789PowerMode);
-    rawProbe.st7789Id1 = probeSpi.transfer(0x00); // populated below via explicit command helper
     readRegister(probeSpi, 0xDA, rawProbe.st7789Rddid);
     rawProbe.st7789Id1 = rawProbe.st7789Rddid[0];
     readRegister(probeSpi, 0xDB, rawProbe.st7789Rddid);
