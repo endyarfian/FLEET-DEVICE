@@ -401,3 +401,17 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - No GNSS firmware, PlatformIO environment, pin initialization, source code, wiring or hardware-design changes were made. No MQTT/TLS/backend/access-control tests.
 - GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter relay path disconnected.
 - Stage folder: firmware/tests/stage-2/ with README, session template, and immutable preparation record.
+
+
+## Stage 1 — documentation consolidation and final status (2026-12-26)
+
+**Operational status: TFT functional validation CLOSED — PASS for the tested ST7789 and ILI9341 modules.** This is the authoritative current status and supersedes earlier intermediate entries that still say runtime rendering or physical validation is PENDING.
+
+- Reworked `firmware/tests/stage-1/README.md` into the current operational guide: accepted configuration, strict runtime signatures, physical connector order, test result matrix, safety limits, reproduction commands, and explicit qualification boundaries.
+- Added `firmware/tests/stage-1/REPORT-INDEX.md` to navigate the immutable dated diagnostic reports by topic and chronology. Historical reports were retained, not rewritten or deleted.
+- Updated `firmware/tests/stage-1/TEST_REPORT_TEMPLATE.md` so future records distinguish functional display tests from electrical/reliability qualification. Backlight current measurement is recorded as waived/not tested when applicable, not as a functional failure.
+- Final functional acceptance remains based on operator-reported physical observations for both panels: white text on black; green/red/blue/white corner markers; 1 px white perimeter; stable 10-minute operation.
+- Backlight current measurement was explicitly waived by the operator and is not a Stage 1 functional acceptance requirement. GPIO37 direct-drive current capability, electrical margin, thermal margin, and long-term reliability remain NOT QUALIFIED. SPI margin beyond the tested 20 MHz operating point remains NOT CHARACTERIZED.
+- Accepted configuration remains 240×320, rotation 0, SPI 20 MHz; ST7789 signature `81 81 B3`; ILI9341 indexed D3 signature `41 00 93 41`; `display::ST7789_IPS = false`; connector order VCC, GND, CS, RST, DC, SDI, SCK, LED, SDO.
+- No firmware source, PlatformIO environment, pin assignment, wiring, or `hardware-design/` file changed in this documentation consolidation. No new build, upload, or physical test was performed.
+- GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains disconnected during diagnostics.
