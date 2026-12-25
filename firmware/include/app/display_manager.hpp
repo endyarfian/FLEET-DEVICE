@@ -11,6 +11,7 @@ public:
     const char* controllerName() const;
     bool initialized() const;
     bool backlightEnabled() const;
+    void printDiagnosticReport() const;
 
 private:
     void drawColorBars();
