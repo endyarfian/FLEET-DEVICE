@@ -76,5 +76,16 @@ Operator reported successful build/upload, Serial 115200 and banner, keypad inpu
 - Keep relay command OFF and OEM starter path disconnected.
 - Full dual-controller qualification requires physical tests of both controllers. If only ST7789 is available, record it independently and keep ILI9341 NOT TESTED.
 
+### Stage 1 — second local build attempt (2026-12-26)
+**Result: LOCAL BUILD FAIL; corrective repository state not yet verified locally.**
+- Operator successfully ran the three `-t clean` commands; these only removed build outputs and do not establish dependency/source synchronization.
+- Subsequent `pio run -e stage-1` still resolved GFX Library for Arduino 1.7.0, emitted C++17 inline-variable warnings, and reported `fleet::display` undeclared plus missing `esp32-hal-periman.h`.
+- Current `main` was fetched and inspected: `platformio.ini` specifies GFX 1.6.2 and `-std=gnu++17`; `main.cpp` includes `config/display_config.hpp` for Stage 1; that header declares `fleet::display::CONTROLLER_NAME`.
+- Therefore, the submitted log does not represent a build using the current corrective files. Most likely causes: stale local checkout, wrong PlatformIO project root/config file, or stale `.pio/libdeps`. Stale library cache alone would not explain the other pre-fix symptoms.
+- New immutable evidence: `firmware/tests/stage-1/REPORT-2026-12-26-second-build-attempt.md`.
+- Next: inspect Git root/branch/status, fast-forward pull `origin/main`, verify the three source/config changes, remove the local `.pio` directory, then rebuild Stage 1. Expect dependency graph GFX 1.6.2 and no C++17 warnings or namespace error.
+- No upload or physical TFT test. GPIO21 remains LOW/OFF; OEM starter path disconnected; GPIO37 backlight remains undriven.
+- Stage 1 remains PENDING.
+
 ## Documentation contract
 Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutable dated report(s). Root `firmware/memory.md` is the cross-stage decision log.
