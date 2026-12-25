@@ -14,7 +14,7 @@ One firmware source tree and one application-facing display API support either c
 
 Controller selection is explicit at build time. No automatic controller detection is assumed because module MISO/readback may not be exposed or reliable. Controller-specific initialization is isolated in `src/app/display_manager.cpp`; application-facing API is `include/app/display_manager.hpp`.
 
-Library: `moononournation/GFX Library for Arduino@1.6.2`, pinned for compatibility with Arduino-ESP32 2.0.17 in PlatformIO `espressif32@6.12.0`. Do not let the resolved dependency silently remain at 1.7.0. The upstream library lists both ILI9341 and ST7789 support and ESP32 hardware SPI support. See the library registry and upstream README:
+Library: `moononournation/GFX Library for Arduino@1.6.1`, pinned for compatibility with Arduino-ESP32 2.0.17 in PlatformIO `espressif32@6.12.0`. Do not let the resolved dependency silently remain at 1.7.0. The upstream library lists both ILI9341 and ST7789 support and ESP32 hardware SPI support. See the library registry and upstream README:
 - https://registry.platformio.org/libraries/moononournation/GFX%20Library%20for%20Arduino
 - https://github.com/moononournation/Arduino_GFX
 
@@ -167,10 +167,19 @@ Firmware source and both controller profiles have been added to the repository. 
 The first operator build with GFX Library for Arduino 1.7.0 failed because the library's ESP32 SPI databus includes `esp32-hal-periman.h`, which is absent from the Arduino-ESP32 2.0.17 framework supplied by official PlatformIO `espressif32@6.12.0`. A separate compile error occurred because `main.cpp` did not include `config/display_config.hpp`; that include is now present.
 
 Repository corrective changes:
-- GFX Library for Arduino pinned to 1.6.2.
+- GFX Library for Arduino pinned to 1.6.1.
 - Common compiler flags now include `-std=gnu++17` for `inline constexpr` declarations.
 - Stage 1 `main.cpp` includes the display profile header conditionally.
 
-The fixes are committed but the operator's next local build still resolved GFX 1.7.0 and showed the pre-fix namespace/C++ standard errors. This indicates the local build is not yet using the current corrective checkout/configuration. Synchronize `main`, verify the active PlatformIO project root, remove the local `.pio` directory, and rebuild. See `REPORT-2026-12-26-build-failure-and-fix.md` and `REPORT-2026-12-26-second-build-attempt.md` for the evidence records.
+The operator subsequently confirmed GFX 1.6.2 still includes `esp32-hal-periman.h`, and the compiler still selected GNU++11 despite `-std=gnu++17`. The dependency is now pinned to 1.6.1 (verified upstream source header has no periman include), and `build_unflags = -std=gnu++11` is added so GNU++17 can take effect. Rebuild all three environments and inspect the verbose compiler command if warnings persist. See the dated reports for evidence.
 
 Reference: https://github.com/moononournation/Arduino_GFX/issues/742
+
+
+## 12. Second corrective action (2026-12-26)
+
+The clean local rebuild proved that GFX 1.6.2 still includes `esp32-hal-periman.h`; upstream issue #742 explicitly states that the change appeared after tag 1.6.2 and is incompatible with official PlatformIO `espressif32@6.12.0` / Arduino Core 2.0.17. The project now pins GFX 1.6.1 for both controller profiles. The upstream `v1.6.1` `Arduino_ESP32SPI.h` was checked and does not include `esp32-hal-periman.h`. The ST7789 and ILI9341 constructors used by this project are present in the v1.6.1 headers.
+
+The build output also showed that merely appending `-std=gnu++17` is insufficient because PlatformIO's default `-std=gnu++11` remains active later in the compiler command. Added `build_unflags = -std=gnu++11` in the common environment. This is intended to remove the default standard flag before applying GNU++17.
+
+**Verification pending:** these changes are repository-side corrective actions only. The operator must delete `.pio` and rebuild `stage-1`, `stage-1-ili9341`, and `stage-0`. Do not upload until all required builds pass.
