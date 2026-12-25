@@ -14,7 +14,7 @@ One firmware source tree and one application-facing display API support either c
 
 Controller selection is explicit at build time. No automatic controller detection is assumed because module MISO/readback may not be exposed or reliable. Controller-specific initialization is isolated in `src/app/display_manager.cpp`; application-facing API is `include/app/display_manager.hpp`.
 
-Library: `moononournation/GFX Library for Arduino@1.7.0`. The upstream library lists both ILI9341 and ST7789 support and ESP32 hardware SPI support. See the library registry and upstream README:
+Library: `moononournation/GFX Library for Arduino@1.6.2`, pinned for compatibility with Arduino-ESP32 2.0.17 in PlatformIO `espressif32@6.12.0`. Do not let the resolved dependency silently remain at 1.7.0. The upstream library lists both ILI9341 and ST7789 support and ESP32 hardware SPI support. See the library registry and upstream README:
 - https://registry.platformio.org/libraries/moononournation/GFX%20Library%20for%20Arduino
 - https://github.com/moononournation/Arduino_GFX
 
@@ -171,6 +171,6 @@ Repository corrective changes:
 - Common compiler flags now include `-std=gnu++17` for `inline constexpr` declarations.
 - Stage 1 `main.cpp` includes the display profile header conditionally.
 
-The fixes are committed but not yet rebuilt. Run all three builds before upload: `pio run -e stage-1`, `pio run -e stage-1-ili9341`, and `pio run -e stage-0`. See `REPORT-2026-12-26-build-failure-and-fix.md` for the complete evidence and corrective-action record.
+The fixes are committed but the operator's next local build still resolved GFX 1.7.0 and showed the pre-fix namespace/C++ standard errors. This indicates the local build is not yet using the current corrective checkout/configuration. Synchronize `main`, verify the active PlatformIO project root, remove the local `.pio` directory, and rebuild. See `REPORT-2026-12-26-build-failure-and-fix.md` and `REPORT-2026-12-26-second-build-attempt.md` for the evidence records.
 
 Reference: https://github.com/moononournation/Arduino_GFX/issues/742
