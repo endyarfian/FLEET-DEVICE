@@ -57,6 +57,7 @@ void printStartupReport() {
 #endif
     Serial.println("Relay command: FORCED LOW / OFF");
     Serial.println("========================================");
+    reportInitialInputs();
 }
 
 void monitorInputs() {
@@ -118,7 +119,6 @@ void loop() {
         lastStartupReportAt = now;
         --startupReportsRemaining;
         printStartupReport();
-        reportInitialInputs();
     }
 #endif
 
