@@ -203,3 +203,14 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - GPIO21 / `RELAY_CTRL` remains LOW/OFF; OEM starter path stays disconnected.
 - Electrical current limiting within the TFT module has not been independently measured or verified. During first power-up, stop if abnormal current, heating, rail sag or instability appears.
 - Immutable report: `firmware/tests/stage-1/REPORT-2026-12-26-gpio37-backlight-firmware.md`.
+
+
+### Stage 1 — ST7789 physical display bring-up (2026-12-26)
+**PASS — basic physical display initialization and rendering confirmed by operator.**
+- Operator's COM8 / 115200 serial log shows the Stage 1 TFT diagnostic heartbeat at five-second intervals, with the message explicitly stating the relay remains OFF.
+- Operator confirms the physical screen displays the text “FLEET DEVICE”, the Stage 1 label, module/controller information, and a color-bar pattern.
+- This is sufficient to mark the ST7789 basic bring-up PASS: the selected ST7789 firmware profile initializes the panel and renders visible graphics; the directly connected GPIO37 backlight behavior also results in an illuminated display in this test.
+- GPIO21 / RELAY_CTRL remains commanded OFF according to the serial heartbeat. OEM starter path remains disconnected.
+- Scope limitation: the submitted evidence does not establish a continuous 10-minute soak, exact color fidelity/RGB-BGR correctness, all-edge clipping/offset correctness, measured backlight current, or long-term GPIO37 electrical margin. Do not claim those checks passed.
+- The ILI9341 profile remains build-tested only; no physical ILI9341 result is supplied.
+- Immutable physical test record: `firmware/tests/stage-1/REPORT-2026-12-26-st7789-physical-bringup.md`.
