@@ -229,3 +229,28 @@ The operator subsequently verified the Stage 0 source-isolation correction. Curr
 All three environments have now passed build/link/image generation on the operator's local PlatformIO setup. This does not mean Stage 1 has passed physical display testing. ST7789 upload, initialization, rendering, color/orientation/offset, runtime and safe backlight validation remain pending. ILI9341 remains compile-tested only unless a physical ILI9341 module is separately tested.
 
 Do not proceed to TFT upload/wiring until module connector labels/order and electrical requirements are checked. Keep GPIO21 LOW/OFF, OEM starter path disconnected, and GPIO37 backlight undriven.
+
+
+## 16. TFT module connector order confirmed (2026-12-26)
+
+The operator visually checked both physical TFT module variants and confirmed the same printed connector order on each:
+
+VCC, GND, CS, RST, DC, SDI, SCK, LED, SDO.
+
+Carrier mapping for Main Board Rev 1.2D:
+
+| TFT module label | SPI / carrier function | ESP32-S3 carrier GPIO / rail |
+|---|---|---:|
+| VCC | Display supply | 3V3 (per carrier schematic; confirm module supply rating) |
+| GND | Ground | GND |
+| CS | Chip select | GPIO14 |
+| RST | Reset | GPIO15 |
+| DC | Data/command | GPIO16 |
+| SDI | SPI data input to TFT (host MOSI) | GPIO35 |
+| SCK | SPI clock | GPIO36 |
+| LED | Backlight input | GPIO37 carrier backlight net — **do not drive yet** |
+| SDO | SPI data output from TFT (host MISO) | GPIO43 |
+
+The matching connector order is now operator-confirmed for the two modules. It does not establish supply/logic voltage tolerance, continuity, backlight driver topology, current limit or active polarity. In particular, do not connect LED directly to an ESP32 GPIO or enable GPIO37 until the backlight circuit is understood. Verify module model/revision and electrical ratings, then inspect the carrier backlight path before applying power.
+
+The GPIO21 / RELAY_CTRL output must remain LOW/OFF and the OEM starter relay path disconnected during TFT bring-up.
