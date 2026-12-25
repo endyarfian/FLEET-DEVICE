@@ -16,86 +16,55 @@ enum class TftController : uint8_t {
     ILI9341
 };
 
-struct St7789Id {
-    uint8_t manufacturer;
-    uint8_t version;
-    uint8_t driver;
+struct RawProbeSnapshot {
+    static constexpr uint8_t SPEED_COUNT = 3;
+    static constexpr uint8_t BYTES_PER_READ = 8;
+    const uint32_t frequencies[SPEED_COUNT] = {100000, 500000, 1000000};
+    uint8_t idleMiso = 0xFF;
+    uint8_t st7789[SPEED_COUNT][BYTES_PER_READ]{};
+    uint8_t ili9341[SPEED_COUNT][BYTES_PER_READ]{};
 };
 
-struct Ili9341Id {
-    uint8_t id2;
-    uint8_t id3;
-};
+RawProbeSnapshot rawProbe;
 
-struct ProbeSnapshot {
-    St7789Id st7789First{};
-    St7789Id st7789Second{};
-    Ili9341Id ili9341First{};
-    Ili9341Id ili9341Second{};
-    bool st7789FirstValid = false;
-    bool st7789SecondValid = false;
-    bool ili9341FirstValid = false;
-    bool ili9341SecondValid = false;
-};
-
-ProbeSnapshot probeSnapshot;
-
-bool readSt7789Id(SPIClass& spi, St7789Id& id) {
-    uint8_t response[4] = {0x00, 0x00, 0x00, 0x00};
-
+void readSt7789Raw(SPIClass& spi, uint8_t* bytes) {
     digitalWrite(pins::TFT_CS, LOW);
     digitalWrite(pins::TFT_DC, LOW);
-    spi.transfer(0x04); // RDDID
+    spi.transfer(0x04); // ST7789 RDDID command
     digitalWrite(pins::TFT_DC, HIGH);
-    response[0] = spi.transfer(0x00); // dummy byte
-    response[1] = spi.transfer(0x00);
-    response[2] = spi.transfer(0x00);
-    response[3] = spi.transfer(0x00);
+    for (uint8_t i = 0; i < RawProbeSnapshot::BYTES_PER_READ; ++i) {
+        bytes[i] = spi.transfer(0x00);
+    }
     digitalWrite(pins::TFT_CS, HIGH);
-
-    id = {response[1], response[2], response[3]};
-    Serial.printf("[TFT][PROBE] ST7789 RDDID 04h: %02X %02X %02X (dummy %02X)\n",
-                  id.manufacturer, id.version, id.driver, response[0]);
-
-    // Common ST7789/ST7789V2 IDs. Some module variants use 0x81 instead of 0x85.
-    const bool knownManufacturer = (id.manufacturer == 0x85 || id.manufacturer == 0x81);
-    const bool knownDriver = (id.driver == 0x52 || id.driver == 0xB3);
-    return knownManufacturer && knownDriver;
 }
 
-uint8_t readIli9341IndexedId(SPIClass& spi, uint8_t index) {
-    // ILI9341 uses the 0xD9 index register to expose bytes from the 0xD3 ID register.
+void readIli9341Raw(SPIClass& spi, uint8_t* bytes) {
+    // ILI9341 indexed ID access: D9 index 0x12 (ID2), then D3 read.
     digitalWrite(pins::TFT_CS, LOW);
     digitalWrite(pins::TFT_DC, LOW);
     spi.transfer(0xD9);
     digitalWrite(pins::TFT_DC, HIGH);
-    spi.transfer(static_cast<uint8_t>(0x10 + index));
+    spi.transfer(0x12);
     digitalWrite(pins::TFT_DC, LOW);
     spi.transfer(0xD3);
     digitalWrite(pins::TFT_DC, HIGH);
-    spi.transfer(0x00); // dummy
-    const uint8_t value = spi.transfer(0x00);
+    for (uint8_t i = 0; i < RawProbeSnapshot::BYTES_PER_READ; ++i) {
+        bytes[i] = spi.transfer(0x00);
+    }
     digitalWrite(pins::TFT_CS, HIGH);
-    return value;
 }
 
-bool readIli9341Id(SPIClass& spi, Ili9341Id& id) {
-    id.id2 = readIli9341IndexedId(spi, 2);
-    id.id3 = readIli9341IndexedId(spi, 3);
-    Serial.printf("[TFT][PROBE] ILI9341 D3h indexed ID: %02X %02X\n", id.id2, id.id3);
-    return id.id2 == 0x93 && id.id3 == 0x41;
-}
-
-TftController detectController() {
-    SPIClass probeSpi(FSPI);
-
+void runRawDiagnostics() {
     pinMode(pins::TFT_CS, OUTPUT);
     pinMode(pins::TFT_DC, OUTPUT);
     pinMode(pins::TFT_RST, OUTPUT);
+    pinMode(pins::TFT_MISO, INPUT);
     digitalWrite(pins::TFT_CS, HIGH);
     digitalWrite(pins::TFT_DC, HIGH);
 
-    // Hardware reset before register probing.
+    // Sample the un-driven MISO level before SPI peripheral muxing.
+    rawProbe.idleMiso = static_cast<uint8_t>(digitalRead(pins::TFT_MISO));
+
     digitalWrite(pins::TFT_RST, HIGH);
     delay(5);
     digitalWrite(pins::TFT_RST, LOW);
@@ -103,46 +72,21 @@ TftController detectController() {
     digitalWrite(pins::TFT_RST, HIGH);
     delay(120);
 
+    SPIClass probeSpi(FSPI);
     probeSpi.begin(pins::TFT_SCK, pins::TFT_MISO, pins::TFT_MOSI, pins::TFT_CS);
-    probeSpi.beginTransaction(SPISettings(display::PROBE_SPI_FREQUENCY_HZ, MSBFIRST, SPI_MODE0));
 
-    probeSnapshot = {};
-    TftController detected = TftController::Unknown;
-
-    // Repeat the positive signature check to reject unstable/noisy readback.
-    const bool stFirst = readSt7789Id(probeSpi, probeSnapshot.st7789First);
-    const bool stSecond = readSt7789Id(probeSpi, probeSnapshot.st7789Second);
-    probeSnapshot.st7789FirstValid = stFirst;
-    probeSnapshot.st7789SecondValid = stSecond;
-    if (stFirst && stSecond &&
-        probeSnapshot.st7789First.manufacturer == probeSnapshot.st7789Second.manufacturer &&
-        probeSnapshot.st7789First.version == probeSnapshot.st7789Second.version &&
-        probeSnapshot.st7789First.driver == probeSnapshot.st7789Second.driver) {
-        detected = TftController::ST7789;
-    } else {
-        const bool iliFirst = readIli9341Id(probeSpi, probeSnapshot.ili9341First);
-        const bool iliSecond = readIli9341Id(probeSpi, probeSnapshot.ili9341Second);
-        probeSnapshot.ili9341FirstValid = iliFirst;
-        probeSnapshot.ili9341SecondValid = iliSecond;
-        if (iliFirst && iliSecond &&
-            probeSnapshot.ili9341First.id2 == probeSnapshot.ili9341Second.id2 &&
-            probeSnapshot.ili9341First.id3 == probeSnapshot.ili9341Second.id3) {
-            detected = TftController::ILI9341;
-        }
+    for (uint8_t speed = 0; speed < RawProbeSnapshot::SPEED_COUNT; ++speed) {
+        const SPISettings settings(rawProbe.frequencies[speed], MSBFIRST, SPI_MODE0);
+        probeSpi.beginTransaction(settings);
+        readSt7789Raw(probeSpi, rawProbe.st7789[speed]);
+        readIli9341Raw(probeSpi, rawProbe.ili9341[speed]);
+        probeSpi.endTransaction();
     }
 
-    probeSpi.endTransaction();
+    digitalWrite(pins::TFT_CS, HIGH);
+    digitalWrite(pins::TFT_DC, HIGH);
     probeSpi.end();
-
-    if (detected == TftController::ST7789) {
-        Serial.println("[TFT][DETECT] Controller identified: ST7789");
-    } else if (detected == TftController::ILI9341) {
-        Serial.println("[TFT][DETECT] Controller identified: ILI9341");
-    } else {
-        Serial.println("[TFT][DETECT] UNKNOWN — no trusted controller ID; refusing to guess");
-    }
-
-    return detected;
+    Serial.println("[TFT][RAW] SPI sweep complete; controller identification intentionally disabled");
 }
 
 Arduino_GFX* createDisplay(TftController controller) {
@@ -190,44 +134,23 @@ constexpr uint16_t COLOR_CYAN = 0x07FF;
 } // namespace
 
 bool DisplayManager::begin() {
-    // GPIO37 is directly connected to the module LED pin per operator confirmation.
-    // Enable it before probing so an UNKNOWN ID does not leave the panel dark.
+    // Keep the existing direct GPIO37 behavior for this diagnostic build.
     pinMode(pins::TFT_BACKLIGHT, OUTPUT);
     digitalWrite(pins::TFT_BACKLIGHT, HIGH);
     backlightEnabled_ = true;
-    Serial.printf("[TFT] Backlight direct GPIO%u: ON before controller probe\n",
+    Serial.printf("[TFT] Backlight GPIO%u: ON before raw SPI diagnostics\\n",
                   pins::TFT_BACKLIGHT);
-
-    Serial.println("[TFT] Runtime controller detection started");
-    Serial.printf("[TFT] Probe SPI=%lu Hz, CS=%u RST=%u DC=%u MOSI=%u SCK=%u MISO=%u\n",
-                  static_cast<unsigned long>(display::PROBE_SPI_FREQUENCY_HZ),
+    Serial.printf("[TFT] SPI pins: CS=%u RST=%u DC=%u MOSI=%u SCK=%u MISO=%u\\n",
                   pins::TFT_CS, pins::TFT_RST, pins::TFT_DC,
                   pins::TFT_MOSI, pins::TFT_SCK, pins::TFT_MISO);
 
-    const TftController controller = detectController();
-    if (controller == TftController::Unknown) {
-        controllerName_ = "UNKNOWN";
-        initialized_ = false;
-        Serial.println("[TFT] Driver init skipped: controller UNKNOWN; backlight remains ON");
-        return false;
-    }
+    runRawDiagnostics();
 
-    controllerName_ = (controller == TftController::ST7789) ? "ST7789" : "ILI9341";
-    gfx_ = createDisplay(controller);
-    if (gfx_ == nullptr) {
-        initialized_ = false;
-        Serial.println("[TFT] ERROR: display driver allocation failed; backlight remains ON");
-        return false;
-    }
-
-    Serial.printf("[TFT] Driver init starting: %s at %lu Hz; backlight remains ON\n",
-                  controllerName_,
-                  static_cast<unsigned long>(display::SPI_FREQUENCY_HZ));
-    initialized_ = gfx_->begin(display::SPI_FREQUENCY_HZ);
-    Serial.printf("[TFT] Driver init result: %s\n", initialized_ ? "SUCCESS" : "FAILED");
-    Serial.printf("[TFT] Backlight GPIO%u: %s\n",
-                  pins::TFT_BACKLIGHT, backlightEnabled_ ? "ON" : "OFF");
-    return initialized_;
+    // Do not guess a controller from unvalidated register-read signatures.
+    controllerName_ = "UNKNOWN";
+    initialized_ = false;
+    Serial.println("[TFT] Driver init intentionally skipped during SPI raw diagnostic");
+    return false;
 }
 
 const char* DisplayManager::controllerName() const {
@@ -243,24 +166,25 @@ bool DisplayManager::backlightEnabled() const {
 }
 
 void DisplayManager::printDiagnosticReport() const {
-    Serial.println("[TFT][BOOT-REPORT] ---- cached controller probe ----");
-    Serial.printf("[TFT][PROBE][ST7789] pass1=%s id=%02X %02X %02X; pass2=%s id=%02X %02X %02X\n",
-                  probeSnapshot.st7789FirstValid ? "MATCH" : "NO_MATCH",
-                  probeSnapshot.st7789First.manufacturer,
-                  probeSnapshot.st7789First.version,
-                  probeSnapshot.st7789First.driver,
-                  probeSnapshot.st7789SecondValid ? "MATCH" : "NO_MATCH",
-                  probeSnapshot.st7789Second.manufacturer,
-                  probeSnapshot.st7789Second.version,
-                  probeSnapshot.st7789Second.driver);
-    Serial.printf("[TFT][PROBE][ILI9341] pass1=%s id2=%02X id3=%02X; pass2=%s id2=%02X id3=%02X\n",
-                  probeSnapshot.ili9341FirstValid ? "MATCH" : "NO_MATCH",
-                  probeSnapshot.ili9341First.id2,
-                  probeSnapshot.ili9341First.id3,
-                  probeSnapshot.ili9341SecondValid ? "MATCH" : "NO_MATCH",
-                  probeSnapshot.ili9341Second.id2,
-                  probeSnapshot.ili9341Second.id3);
-    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s\n",
+    Serial.println("[TFT][BOOT-REPORT] ---- raw SPI diagnostic ----");
+    Serial.printf("[TFT][MISO] idle_level=%u (sampled before SPI begin)\\n",
+                  rawProbe.idleMiso);
+    for (uint8_t speed = 0; speed < RawProbeSnapshot::SPEED_COUNT; ++speed) {
+        Serial.printf("[TFT][RAW][%luHz][ST7789_RDDID_04]",
+                      static_cast<unsigned long>(rawProbe.frequencies[speed]));
+        for (uint8_t i = 0; i < RawProbeSnapshot::BYTES_PER_READ; ++i) {
+            Serial.printf(" %02X", rawProbe.st7789[speed][i]);
+        }
+        Serial.println();
+
+        Serial.printf("[TFT][RAW][%luHz][ILI9341_D9_12_D3]",
+                      static_cast<unsigned long>(rawProbe.frequencies[speed]));
+        for (uint8_t i = 0; i < RawProbeSnapshot::BYTES_PER_READ; ++i) {
+            Serial.printf(" %02X", rawProbe.ili9341[speed][i]);
+        }
+        Serial.println();
+    }
+    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s mode=RAW_ONLY\\n",
                   controllerName(),
                   initialized() ? "OK" : "NOT_OK",
                   backlightEnabled() ? "ON" : "OFF");
