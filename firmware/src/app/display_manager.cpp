@@ -189,10 +189,34 @@ bool DisplayManager::begin() {
 
     runRawDiagnostics();
 
-    // Do not guess a controller from unvalidated register-read signatures.
-    controllerName_ = "UNKNOWN";
+    // Accept only the complete signatures physically observed on both modules.
+    // Shared RDDST/RDDPM values are deliberately not used for identification.
+    const bool st7789Match =
+        rawProbe.st7789Id1 == 0x81 &&
+        rawProbe.st7789Id2 == 0x81 &&
+        rawProbe.st7789Id3 == 0xB3;
+
+    const bool ili9341Match =
+        rawProbe.ili9341D3Indexed[0] == 0x41 &&
+        rawProbe.ili9341D3Indexed[1] == 0x00 &&
+        rawProbe.ili9341D3Indexed[2] == 0x93 &&
+        rawProbe.ili9341D3Indexed[3] == 0x41;
+
+    if (st7789Match && !ili9341Match) {
+        controllerName_ = "ST7789";
+    } else if (ili9341Match && !st7789Match) {
+        controllerName_ = "ILI9341";
+    } else {
+        // Both-match and no-match states fail closed.
+        controllerName_ = "UNKNOWN";
+    }
+
     initialized_ = false;
-    Serial.println("[TFT] Driver init intentionally skipped during SPI raw diagnostic");
+    Serial.printf("[TFT][IDENTIFY] st7789_match=%s ili9341_match=%s selected=%s\\n",
+                  st7789Match ? "YES" : "NO",
+                  ili9341Match ? "YES" : "NO",
+                  controllerName_);
+    Serial.println("[TFT] Driver initialization intentionally skipped; identification-only test");
     return false;
 }
 
