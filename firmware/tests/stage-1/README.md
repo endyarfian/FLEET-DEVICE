@@ -457,3 +457,45 @@ pio device monitor -b 115200 --port COM8 --filter direct
 ```
 
 After upload, open the monitor and press RESET/EN once if needed. Capture the five replayed reports. Test one TFT module at a time and power down before swapping. GPIO21 remains LOW/OFF and the OEM starter path remains disconnected. No `hardware-design/` files or pin assignments changed.
+
+## 20. Stage 1 — SPI raw readback diagnostic (2026-12-26)
+
+**Implementation committed; local build, upload and physical capture are PENDING.**
+
+The operator supplied same-firmware runtime-probe logs for each module separately:
+- ST7789 module: ST7789 RDDID returned `C0 D9 FF` on both passes; ILI9341 indexed D3 returned `FF FF`.
+- ILI9341 module: ST7789 RDDID returned `00 00 00` on both passes; ILI9341 indexed D3 returned `FF FF`.
+
+These values do not establish a trusted controller ID. The former ID-based auto-detection has therefore been disabled for this diagnostic build; firmware intentionally leaves controller UNKNOWN and skips display-driver initialization.
+
+New raw diagnostic behavior:
+- Samples GPIO43/MISO idle logic level before starting the SPI peripheral (no internal pull-up/down is requested).
+- Resets the panel using the existing GPIO15 sequence.
+- Performs raw ST7789 RDDID (command 0x04) and ILI9341 indexed read (D9 index 0x12 followed by D3) transactions at 100 kHz, 500 kHz and 1 MHz, SPI mode 0, MSB first.
+- Captures and prints eight raw bytes from each read at each frequency. The bytes are diagnostic observations only; no signature is accepted.
+- Keeps GPIO37 behavior as in the current diagnostic baseline and reports the backlight state. This does not qualify the GPIO electrical margin.
+- Replays the cached report five times after boot using the existing startup-report mechanism. The SPI sweep itself runs once at boot.
+- No pin assignments, connector order, or `hardware-design/` files changed. GPIO21 remains forced LOW/OFF; OEM starter path remains disconnected.
+
+Expected output markers:
+```text
+[TFT][MISO] idle_level=...
+[TFT][RAW][100000Hz][ST7789_RDDID_04] ...
+[TFT][RAW][100000Hz][ILI9341_D9_12_D3] ...
+[TFT][RAW][500000Hz][ST7789_RDDID_04] ...
+[TFT][RAW][500000Hz][ILI9341_D9_12_D3] ...
+[TFT][RAW][1000000Hz][ST7789_RDDID_04] ...
+[TFT][RAW][1000000Hz][ILI9341_D9_12_D3] ...
+[TFT][RESULT] controller=UNKNOWN init=NOT_OK backlight=ON mode=RAW_ONLY
+```
+
+Operator procedure from `firmware/`:
+```powershell
+git pull --ff-only origin main
+pio run -e stage-1
+pio run -e stage-0
+pio run -e stage-1 -t upload
+pio device monitor -b 115200 --port COM8 --filter direct
+```
+
+Capture one complete report with the ST7789 installed, then power OFF before swapping to ILI9341 and capture another. Do not connect both modules simultaneously. Compare byte patterns across frequencies and modules; do not infer a controller from a single byte or force a driver. If possible, also verify powered-off continuity from TFT SDO to carrier GPIO43 and common ground. Stop if abnormal heating, current, rail sag, smell or instability occurs.
