@@ -415,3 +415,20 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - Accepted configuration remains 240×320, rotation 0, SPI 20 MHz; ST7789 signature `81 81 B3`; ILI9341 indexed D3 signature `41 00 93 41`; `display::ST7789_IPS = false`; connector order VCC, GND, CS, RST, DC, SDI, SCK, LED, SDO.
 - No firmware source, PlatformIO environment, pin assignment, wiring, or `hardware-design/` file changed in this documentation consolidation. No new build, upload, or physical test was performed.
 - GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains disconnected during diagnostics.
+
+
+## Stage 0 — final report completion (2026-12-26)
+
+**Operational result: PASS — explicitly accepted by operator.** The final test report has now been completed from the test results already supplied during the session; the operator is not expected to fill it in.
+
+- S0.1 PlatformIO build: PASS (operator reported successful build; a later regression build also completed successfully in 23.257 s).
+- S0.2 ESP-USB upload: PASS (operator reported successful upload).
+- S0.3 Serial Monitor: PASS (COM8 at 115200 baud; startup output/banner visible).
+- S0.4 Runtime/heartbeat: PASS for operator-accepted stage closure. Heartbeat around 5-second intervals and diagnostic loop were observed. Evidence limitation: a complete uninterrupted 10-minute log was not captured; COM8 disconnect/reconnect alone does not prove an MCU reset.
+- S0.5 Target/mode banner: PASS (correct LilyGO target and SAFE INPUT MONITOR mode).
+- S0.6 GPIO21 / TP201 safe state: PASS; operator measured 0 V relative to GND. Exact measurement phase and repeated reset/startup readings were not preserved.
+- S0.7 Diagnostic inputs: PASS; KEY_UP GPIO38, KEY_DOWN GPIO39, KEY_OK GPIO40 and KEY_BACK GPIO47 each observed ACTIVE and INACTIVE; heartbeat continued around every 5 seconds.
+- `firmware/tests/stage-0/REPORT-2026-12-26-final.md` is the authoritative completed report. `README.md` aligns with the accepted PASS and retains S0.4/S0.6 evidence qualifications.
+- `TEST_REPORT_TEMPLATE.md` is explicitly reserved for future retests; it is not a form the operator must fill for the completed Stage 0 session.
+- The later build regression report is build-only and does not claim a new upload or physical test.
+- Keep GPIO21 LOW/OFF and the OEM starter path disconnected. No hardware-design or firmware source changes were made during this documentation update.
