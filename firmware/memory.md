@@ -192,3 +192,14 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - Firmware remains unchanged for now: GPIO37 backlight is not enabled in Stage 1. GPIO21 / RELAY_CTRL remains LOW/OFF and starter path disconnected.
 - Status: physical TFT bring-up PENDING; direct backlight path identified by operator, electrical suitability not yet verified.
 - Immutable report: `firmware/tests/stage-1/REPORT-2026-12-26-gpio37-direct-backlight-clarification.md`.
+
+
+### Stage 1 — direct GPIO37 backlight enabled in firmware (2026-12-26)
+**Implementation committed; build/upload/physical validation PENDING.**
+- Operator confirms TFT module pin `LED` is connected directly to carrier GPIO37 and asks to proceed on the assumption that the module is designed for this MCU interface.
+- Stage 1 display manager now configures GPIO37 as output and holds it LOW during TFT initialization. If display initialization succeeds, GPIO37 is driven HIGH to turn the backlight ON. If initialization fails, it remains LOW.
+- No PWM/dimming added; this is a simple ON/OFF bring-up.
+- Stage 0 remains unchanged and excludes the TFT display manager.
+- GPIO21 / `RELAY_CTRL` remains LOW/OFF; OEM starter path stays disconnected.
+- Electrical current limiting within the TFT module has not been independently measured or verified. During first power-up, stop if abnormal current, heating, rail sag or instability appears.
+- Immutable report: `firmware/tests/stage-1/REPORT-2026-12-26-gpio37-backlight-firmware.md`.
