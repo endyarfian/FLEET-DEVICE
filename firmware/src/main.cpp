@@ -17,9 +17,10 @@ DebouncedInput keyBack(fleet::pins::KEY_BACK, true);
 
 uint32_t lastHeartbeatAt = 0;
 constexpr uint32_t HEARTBEAT_INTERVAL_MS = 5000;
+constexpr uint32_t USB_CDC_WAIT_TIMEOUT_MS = 5000;
 
 void printInputState(const char* label, bool active) {
-    Serial.printf("[INPUT] %s=%s\n", label, active ? "ACTIVE" : "INACTIVE");
+    Serial.printf("[INPUT] %s=%s\\n", label, active ? "ACTIVE" : "INACTIVE");
 }
 
 void reportInitialInputs() {
@@ -62,6 +63,13 @@ void setup() {
     digitalWrite(fleet::pins::RELAY_CTRL, LOW);
 
     Serial.begin(115200);
+
+    // Wait for the native USB CDC host, but never block startup indefinitely.
+    const uint32_t serialWaitStartedAt = millis();
+    while (!Serial &&
+           static_cast<uint32_t>(millis() - serialWaitStartedAt) < USB_CDC_WAIT_TIMEOUT_MS) {
+        delay(10);
+    }
 
     ignitionInput.begin();
     bypassInput.begin();
