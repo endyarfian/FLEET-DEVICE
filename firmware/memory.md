@@ -87,5 +87,18 @@ Operator reported successful build/upload, Serial 115200 and banner, keypad inpu
 - No upload or physical TFT test. GPIO21 remains LOW/OFF; OEM starter path disconnected; GPIO37 backlight remains undriven.
 - Stage 1 remains PENDING.
 
+### Stage 1 — third build attempt and second corrective action (2026-12-26)
+**Operator result: FAIL on GFX 1.6.2; second corrective action committed; verification pending.**
+- Operator removed the complete local `.pio` directory. PlatformIO freshly installed GFX 1.6.2, proving the local dependency now matched the previous pin.
+- Build still failed because GFX 1.6.2's `Arduino_ESP32SPI.h` includes `esp32-hal-periman.h`; upstream issue #742 explicitly identifies this include as introduced after tag 1.6.2 and missing from official `espressif32@6.12.0` / Arduino Core 2.0.17.
+- Upstream `v1.6.1` `Arduino_ESP32SPI.h` fetched and inspected: no periman include. Upstream v1.6.1 ST7789 and ILI9341 constructor declarations match the current call signatures.
+- C++17 warnings remained, indicating the default PlatformIO `-std=gnu++11` flag was still effective despite appending `-std=gnu++17`. Added common `build_unflags = -std=gnu++11` while retaining GNU++17 in build_flags.
+- Both TFT environments now pin GFX 1.6.1. Stage 0 inherits common build flag correction.
+- New immutable report: `firmware/tests/stage-1/REPORT-2026-12-26-third-build-attempt-and-fix.md`.
+- Stage README updated. No local build has verified these latest changes yet.
+- Next: remove `.pio`, build stage-1, stage-1-ili9341 and stage-0. Confirm dependency graph says GFX 1.6.1 and C++17 warnings are gone. If warnings persist, inspect verbose compiler command before further edits.
+- No upload or physical TFT test. GPIO21 LOW/OFF, OEM starter path disconnected, GPIO37 backlight remains undriven.
+- Stage 1 remains PENDING.
+
 ## Documentation contract
 Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutable dated report(s). Root `firmware/memory.md` is the cross-stage decision log.
