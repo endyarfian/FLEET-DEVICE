@@ -244,7 +244,7 @@ bool DisplayManager::backlightEnabled() const {
 
 void DisplayManager::printDiagnosticReport() const {
     Serial.println("[TFT][BOOT-REPORT] ---- cached controller probe ----");
-    Serial.printf("[TFT][PROBE][ST7789] pass1=%s id=%02X %02X %02X; pass2=%s id=%02X %02X %02X\\n",
+    Serial.printf("[TFT][PROBE][ST7789] pass1=%s id=%02X %02X %02X; pass2=%s id=%02X %02X %02X\n",
                   probeSnapshot.st7789FirstValid ? "MATCH" : "NO_MATCH",
                   probeSnapshot.st7789First.manufacturer,
                   probeSnapshot.st7789First.version,
@@ -253,14 +253,14 @@ void DisplayManager::printDiagnosticReport() const {
                   probeSnapshot.st7789Second.manufacturer,
                   probeSnapshot.st7789Second.version,
                   probeSnapshot.st7789Second.driver);
-    Serial.printf("[TFT][PROBE][ILI9341] pass1=%s id2=%02X id3=%02X; pass2=%s id2=%02X id3=%02X\\n",
+    Serial.printf("[TFT][PROBE][ILI9341] pass1=%s id2=%02X id3=%02X; pass2=%s id2=%02X id3=%02X\n",
                   probeSnapshot.ili9341FirstValid ? "MATCH" : "NO_MATCH",
                   probeSnapshot.ili9341First.id2,
                   probeSnapshot.ili9341First.id3,
                   probeSnapshot.ili9341SecondValid ? "MATCH" : "NO_MATCH",
                   probeSnapshot.ili9341Second.id2,
                   probeSnapshot.ili9341Second.id3);
-    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s\\n",
+    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s\n",
                   controllerName(),
                   initialized() ? "OK" : "NOT_OK",
                   backlightEnabled() ? "ON" : "OFF");
