@@ -154,3 +154,17 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - GPIO37 must remain undriven until the LED/backlight circuit is established. Do not infer that LED can connect directly to an ESP32 GPIO.
 - Next: record module model/revision and confirm VCC/logic requirements from its documentation or measured board topology; identify the LED/backlight circuit and polarity. Then perform a powered-off continuity/wiring review before Stage 1 upload.
 - Keep GPIO21 / RELAY_CTRL LOW/OFF and OEM starter relay path disconnected throughout TFT diagnostics.
+
+
+### Stage 1 — provisional TFT electrical operating assumptions (2026-12-26)
+**Decision recorded: use 3.3 V as the conservative provisional supply and logic level; module ratings remain undocumented and unverified.**
+- Operator has no module datasheet, exact manufacturer/model, revision, or printed electrical rating available.
+- For the first controlled bring-up, treat VCC as 3.3 V DC and all SPI/control inputs as 3.3 V logic. Do not apply 5 V to VCC or signal pins on the basis of assumption alone.
+- This is a conservative engineering operating assumption for direct ESP32-S3 interfacing, not a claim that the unidentified module is officially rated for 3.3 V or that every module variant is electrically identical.
+- Current physical test target remains the operator-identified ST7789 module. The alternate ILI9341 profile remains compile-tested only.
+- Keep the TFT backlight LED pin isolated/undriven until the carrier/module backlight circuit, current limiting, and polarity are verified. Do not connect the LED pin directly to GPIO37.
+- Use the confirmed module connector order VCC, GND, CS, RST, DC, SDI, SCK, LED, SDO and the schematic-derived carrier mapping already recorded above. Power must remain OFF during wiring and continuity checks.
+- Before first power, inspect the Main Board backlight path and check for shorts/continuity on the unpowered assembly. At first power, measure 3V3 rail and module current; stop if voltage collapses, current is abnormal, or any component heats unexpectedly.
+- GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter relay path remains disconnected.
+- New immutable record: tests/stage-1/REPORT-2026-12-26-provisional-electrical-assumptions.md.
+- Stage 1 physical qualification remains PENDING; this decision only closes the provisional voltage-selection question for a controlled test, not electrical verification.
