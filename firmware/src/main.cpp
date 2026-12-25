@@ -5,7 +5,6 @@
 
 #if defined(FLEET_STAGE_1_TFT)
 #include "app/display_manager.hpp"
-#include "config/display_config.hpp"
 #endif
 
 namespace {
@@ -51,8 +50,7 @@ void printStartupReport() {
     Serial.println("FLEET DEVICE — FIRMWARE DIAGNOSTICS");
     Serial.println("Target: LilyGO T-A7670X-S3 Standard");
 #if defined(FLEET_STAGE_1_TFT)
-    Serial.println("Mode: STAGE 1 — TFT DISPLAY DIAGNOSTIC");
-    Serial.printf("TFT controller profile: %s\n", fleet::display::CONTROLLER_NAME);
+    Serial.println("Mode: STAGE 1 — TFT AUTO-DETECT");
 #else
     Serial.println("Mode: SAFE INPUT MONITOR");
 #endif
@@ -96,9 +94,9 @@ void setup() {
 
 #if defined(FLEET_STAGE_1_TFT)
     if (!displayManager.begin()) {
-        Serial.println("[TFT] ERROR: display initialization failed");
+        Serial.println("[TFT] ERROR: controller detection or display initialization failed");
     } else {
-        Serial.println("[TFT] Initialization complete");
+        Serial.printf("[TFT] Ready: %s\n", displayManager.controllerName());
         displayManager.renderDiagnosticPattern();
     }
 #else
