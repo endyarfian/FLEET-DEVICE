@@ -7,8 +7,8 @@
 - Firmware root: `firmware/`.
 - Target: LilyGO T-A7670X-S3 Standard; ESP32-S3-WROOM-1, 16 MB flash, 2 MB PSRAM.
 - Framework/build: Arduino / PlatformIO, `espressif32@6.12.0`, Board ID `esp32-s3-wroom-1-n16r2`.
+- Official PlatformIO `espressif32@6.12.0` resolves Arduino-ESP32 2.0.17; it does not provide Arduino Core 3.x APIs.
 - Serial: 115200 baud; upload: 460800 baud.
-- PlatformIO environments are stage-based. Keep hardware target separate from stage names.
 
 ## Permanent engineering/repository rules
 1. Fetch current `main` before every repository change.
@@ -23,7 +23,7 @@
 10. Never claim a build or physical test passed unless the output/evidence exists.
 
 ## Schematic-derived carrier pin allocation
-Source document: `firmware/docs/HARDWARE_PIN_MAPPING.md`, netlist Main Board Rev 1.2D.
+Source: `firmware/docs/HARDWARE_PIN_MAPPING.md`, netlist Main Board Rev 1.2D.
 - GPIO21: `RELAY_CTRL`, LOW/OFF safe.
 - GPIO1: `IGN_SENSE`, active-low.
 - GPIO41: `BYPASS_SENSE`, active-low STARTER_NO live sense; not a key START request.
@@ -43,15 +43,17 @@ These are carrier net assignments, not physical pin order on a peripheral module
 ## Firmware architecture and environments
 - `stage-0`: safe input monitor baseline; retained for regression.
 - `stage-1`: TFT diagnostic firmware, selected profile ST7789.
-- `stage-1-ili9341`: alternate ILI9341 build profile using the same codebase.
-- Display library: `moononournation/GFX Library for Arduino@1.7.0`; upstream documentation lists ILI9341 and ST7789 support and ESP32 hardware SPI.
+- `stage-1-ili9341`: alternate ILI9341 build profile using the same source tree.
+- Platform: `espressif32@6.12.0` (Arduino-ESP32 2.0.17).
+- TFT library pinned to `moononournation/GFX Library for Arduino@1.6.2`. Version 1.7.0 includes `esp32-hal-periman.h` in its ESP32 SPI databus implementation; that header is absent from the current Arduino-ESP32 2.0.17 package. Upstream issue #742 documents the same PlatformIO/framework mismatch. Do not upgrade the library without deliberately migrating and validating the framework.
+- C++ language standard explicitly set to `gnu++17` to support existing `inline constexpr` pin/config declarations.
 - Common display API: `firmware/include/app/display_manager.hpp`.
 - Controller/panel settings: `firmware/include/config/display_config.hpp`.
 - Driver implementation: `firmware/src/app/display_manager.cpp`.
 - Stage 1 test main is selected with `FLEET_STAGE_1_TFT`; controller macros must select exactly one profile.
 - Initial SPI frequency: 20 MHz (conservative starting point; validate on actual wiring).
-- ST7789 profile defaults: 240×320, rotation 0, IPS=true, offsets 0/0/0/0. These are provisional panel-profile values, not yet confirmed for the exact module.
-- ILI9341 profile defaults: 240×320, rotation 0, IPS=false, default offsets 0. Must be compile-checked and physically tested with an ILI9341 module.
+- ST7789 defaults: 240×320, rotation 0, IPS=true, offsets 0/0/0/0. Provisional pending exact panel validation.
+- ILI9341 defaults: 240×320, rotation 0, IPS=false, default offsets 0. Compile and physical tests pending.
 - TFT backlight is deliberately not driven in current Stage 1 code.
 - GPIO21 is forced LOW before other peripheral initialization; no Stage 1 code path drives it HIGH.
 
@@ -62,25 +64,17 @@ These are carrier net assignments, not physical pin order on a peripheral module
 Operator reported successful build/upload, Serial 115200 and banner, keypad inputs UP/DOWN/OK/BACK active/inactive, heartbeat ~5 s, and TP201/GPIO21 = 0 V. Captured logs did not conclusively evidence a continuous uninterrupted 10-minute run; COM8 reconnect alone does not prove MCU reset. See `firmware/tests/stage-0/REPORT-2026-12-26-final.md`. Stage closed by operator decision; do not reopen unless new evidence warrants it.
 
 ### Stage 1 — TFT
-**Status: IMPLEMENTED IN REPOSITORY; BUILD AND HARDWARE TEST PENDING.**
+**Status: IMPLEMENTED; FIRST BUILD FAILED; COMPATIBILITY FIX COMMITTED; REBUILD PENDING.**
 - On 2026-12-26 operator confirmed the current test module uses ST7789.
-- The same source tree contains both ST7789 and ILI9341 compile-time profiles.
-- Current default `stage-1` selects ST7789; `stage-1-ili9341` selects ILI9341.
-- No claim yet that either environment compiles on operator's machine; no Stage 1 build log supplied.
-- No physical TFT initialization, image, color, orientation, offset, backlight, or runtime test has been reported.
-- Need verify exact module pin labels/order, supply/logic compatibility, backlight topology/polarity, MISO availability, panel offsets, RGB/BGR and inversion.
+- Same source tree contains both ST7789 and ILI9341 compile-time profiles.
+- First build using GFX 1.7.0 failed: missing `esp32-hal-periman.h` against official `espressif32@6.12.0` / Arduino-ESP32 2.0.17. This is a library/framework compatibility issue, not evidence of TFT wiring failure.
+- First build also found `fleet::display::CONTROLLER_NAME` undeclared in `main.cpp`; `config/display_config.hpp` was not included. Fixed with a conditional include.
+- Existing `inline constexpr` declarations produced C++17 warnings. Added `-std=gnu++17` to common build flags.
+- GFX dependency pinned to 1.6.2. Rebuild must confirm compatibility.
+- No successful post-fix build yet. No physical TFT initialization, image, color, orientation, offset, backlight, or runtime test reported.
+- Verify module pin labels/order, supply/logic compatibility, backlight topology/polarity, MISO availability, panel offsets, RGB/BGR and inversion.
 - Keep relay command OFF and OEM starter path disconnected.
-- Stage 1 passes full dual-controller qualification only after both controller variants are physically tested. If only ST7789 is available, report ST7789 hardware result and keep ILI9341 NOT TESTED; overall dual-controller qualification remains PENDING.
-
-### Stage 2 — RTC
-NOT STARTED. See RTC peripheral context above.
-
-### Stage 3 — Fingerprint
-NOT STARTED. Verify exact R503 variant, UART baud/direction, wake behavior and power before implementation.
+- Full dual-controller qualification requires physical tests of both controllers. If only ST7789 is available, record it independently and keep ILI9341 NOT TESTED.
 
 ## Documentation contract
-Each stage folder must have:
-- `README.md`: scope, prerequisites, safety, procedure, expected outcomes, pass/fail criteria, troubleshooting and evidence checklist.
-- `TEST_REPORT_TEMPLATE.md`: reusable template.
-- Dated immutable report for each session, including incomplete/progress sessions.
-Root `firmware/memory.md` is the cross-stage decision log.
+Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutable dated report(s). Root `firmware/memory.md` is the cross-stage decision log.
