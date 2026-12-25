@@ -254,3 +254,44 @@ Carrier mapping for Main Board Rev 1.2D:
 The matching connector order is now operator-confirmed for the two modules. It does not establish supply/logic voltage tolerance, continuity, backlight driver topology, current limit or active polarity. In particular, do not connect LED directly to an ESP32 GPIO or enable GPIO37 until the backlight circuit is understood. Verify module model/revision and electrical ratings, then inspect the carrier backlight path before applying power.
 
 The GPIO21 / RELAY_CTRL output must remain LOW/OFF and the OEM starter relay path disconnected during TFT bring-up.
+
+
+## 17. Provisional electrical assumptions when module rating is unavailable
+
+The operator has no datasheet, exact manufacturer/model, revision, or official electrical rating for the currently identified ST7789 module. For a controlled first bring-up, use the following **provisional assumptions**, not as a substitute for a manufacturer rating:
+
+| Item | Initial operating assumption | Restriction |
+|---|---|---|
+| TFT VCC | **3.3 V DC** | Do not apply 5 V based on an undocumented assumption. |
+| SPI/control logic | **3.3 V** | Direct ESP32-S3 logic only; do not expose pins to 5 V. |
+| SPI clock | 20 MHz | Already configured as a conservative starting point. |
+| Backlight LED pin | Isolated / undriven | Do not connect directly to GPIO37; verify driver, current path and polarity first. |
+| Module current | Unknown | Measure during first power-up; no current rating is inferred. |
+
+The 3.3 V choice is a conservative interface assumption for the ESP32-S3 system. It does **not** prove the unidentified module's official supply range, internal regulator arrangement, or absolute maximum ratings. Stop if the module does not start normally, the 3V3 rail sags, current is unexpectedly high, or any component heats abnormally.
+
+### Updated connector wiring reference
+
+The operator visually confirmed this physical order on both module variants: VCC, GND, CS, RST, DC, SDI, SCK, LED, SDO.
+
+| Module pin | Connect to | State for first test |
+|---|---|---|
+| VCC | Main Board 3V3 | Connect only after unpowered short/continuity review. |
+| GND | Main Board GND | Common ground. |
+| CS | GPIO14 | Connected per schematic. |
+| RST | GPIO15 | Connected per schematic. |
+| DC | GPIO16 | Connected per schematic. |
+| SDI | GPIO35 / MOSI | Connected per schematic. |
+| SCK | GPIO36 | Connected per schematic. |
+| LED | GPIO37 carrier backlight net | **Leave isolated; do not drive.** |
+| SDO | GPIO43 / MISO | Connect per schematic; readback is not assumed to work until tested. |
+
+### Mandatory pre-power sequence
+1. Disconnect USB and all other power sources before wiring.
+2. Keep the OEM starter relay path disconnected. Do not connect a starter load for this test.
+3. Verify connector orientation and GND continuity; check for shorts between VCC-GND and adjacent pins.
+4. Inspect/trace the carrier backlight circuit before connecting the module LED pin. Keep GPIO37 undriven.
+5. Confirm GPIO21 / RELAY_CTRL is configured LOW/OFF in the diagnostic firmware.
+6. Only then perform a controlled 3.3 V first-power test, measuring the 3V3 rail and module current. Stop on abnormal current, voltage sag, smell, or heating.
+
+These assumptions do not change the firmware profile or constitute a physical test PASS. ST7789 upload/render/runtime remains PENDING; ILI9341 remains compile-only unless separately tested.
