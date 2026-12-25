@@ -289,3 +289,14 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - No pin map, connector order, or `hardware-design/` file changed. GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter path remains disconnected.
 - New immutable report: `tests/stage-1/REPORT-2026-12-26-spi-register-read-matrix.md`.
 - Next: operator pulls main, builds `stage-1` and `stage-0`, uploads one image and captures the full matrix with each module separately. Build/upload/physical verification are still PENDING.
+
+
+### Stage 1 — indexed controller ID follow-up (2026-12-26)
+**Implementation committed; build/upload/physical verification PENDING.**
+- Operator's ILI9341 matrix: RDDST 0x09 = `00 30 80...`; RDDPM 0x0A = `08...`; direct D3 mostly zero; indexed D9 parameter 0x12 then D3 = `93 FF...`.
+- Operator's ST7789 matrix: RDDID 0x04 = `40 C0 D9 FF 80...`; RDDST and RDDPM same initial bytes as ILI9341; direct/indexed D3 zero.
+- Protocol interpretation: D9 selector 0x12 addresses indexed byte 2 (0x10 + index). Thus ILI9341's 0x93 is a plausible single ID4 byte; FF tail is not evidence of eleven valid bytes. Reference SPI read library describes ID4 as indexed and demonstrates a four-byte sample `41 00 93 41`; use this as a lead, not a pass criterion without operator readback.
+- Firmware now probes ILI9341 D3 indexed bytes 0..3 using D9 parameters 0x10..0x13, with D9 selector and D3 read in separate CS transactions. It also probes ST7789 RDID1/2/3 commands DA/DB/DC individually.
+- Existing raw reads retained; controller remains UNKNOWN and driver init skipped. No hardware-design, wiring, connector, or pin changes. GPIO21 remains LOW/OFF; OEM starter path disconnected.
+- Build/upload/physical verification PENDING. Await new four-byte ILI9341 indexed sequence and three-byte ST7789 RDID sequence from both modules.
+- New immutable report: `tests/stage-1/REPORT-2026-12-26-indexed-controller-id-followup.md`.
