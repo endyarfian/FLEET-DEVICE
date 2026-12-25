@@ -240,3 +240,17 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - Documentation updated in tests/stage-1/README.md; immutable implementation record: tests/stage-1/REPORT-2026-12-26-runtime-auto-detect-implementation.md.
 - Next operator action: fast-forward pull main, remove stale .pio if needed, run pio run -e stage-1 and pio run -e stage-0; then upload the SAME stage-1 image with each physical module in turn and send complete [TFT][PROBE] / [TFT][DETECT] logs.
 - Do not claim auto-detection PASS until both physical modules are correctly identified and render the diagnostic pattern using this same image.
+
+
+### Stage 1 — backlight-first diagnostic revision (2026-12-26)
+**Implementation committed; build/upload/physical verification PENDING.**
+- Operator tested runtime auto-detect firmware at commit 844a44c. COM8 output showed only the five-second Stage 1 heartbeat; no startup banner, `[TFT]`, `[TFT][PROBE]` or `[TFT][DETECT]` lines were captured. Both TFT modules were reported completely dark.
+- Code review found GPIO37 was configured only after a trusted controller ID had been detected and a driver object allocated. Thus an UNKNOWN result would return before GPIO37 was configured/enabled, leaving the directly connected backlight pin undriven. This is a credible failure mode, not yet confirmed as the sole root cause.
+- Revised Stage 1 `DisplayManager::begin()` to configure GPIO37 OUTPUT and drive it HIGH before reset/probe. Backlight remains ON for UNKNOWN controller and for driver-init failure, specifically to distinguish backlight visibility from controller-readback/driver-init issues.
+- Added DisplayManager state accessors for controller name, driver initialization result and backlight state.
+- Added recurring five-second `[TFT][STATUS]` serial reporting in the Stage 1 loop so the state can be observed after late USB CDC monitor attachment.
+- GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter path must remain disconnected. No hardware-design files or pin assignments changed.
+- Direct GPIO37-to-LED current and module current-limiting remain unmeasured. Stop immediately if abnormal heating, current, 3V3 rail sag, smell or instability appears.
+- New immutable report: `tests/stage-1/REPORT-2026-12-26-backlight-first-diagnostic-revision.md`.
+- Next: pull latest main; run `pio run -e stage-1` and `pio run -e stage-0`; if both pass, upload Stage 1 and capture recurring `[TFT][STATUS]` plus probe lines with each TFT module, one at a time.
+- This is an implementation correction only. Do not claim build, auto-detect, backlight electrical qualification or physical display PASS until fresh operator evidence is received.
