@@ -344,3 +344,25 @@ The operator confirms TFT module pin `LED` is wired directly to carrier GPIO37. 
 This is ON/OFF only; PWM dimming is not part of this basic bring-up. Stage 0 is unaffected. GPIO21 / `RELAY_CTRL` remains LOW/OFF.
 
 The module's internal backlight current limiting has not been independently measured. On first power-up, watch for abnormal current, heating, 3V3 rail sag or instability and switch off if observed. Build/upload and physical TFT behavior remain to be verified by the operator.
+
+
+## 21. Physical bring-up result — ST7789 (2026-12-26)
+
+**PASS — basic display initialization and visible rendering.**
+
+Operator evidence:
+- COM8 serial monitor at 115200 baud.
+- Stage 1 diagnostic heartbeat repeats every five seconds and reports that the relay remains OFF.
+- Physical TFT visibly displays “FLEET DEVICE”, Stage 1 identification, module/controller information, and the color-bar pattern.
+
+This confirms the selected ST7789 profile can initialize the connected panel and render the Stage 1 diagnostic screen. The display is illuminated with the current direct GPIO37 backlight implementation.
+
+Remaining limitations (not claimed PASS):
+- A continuous 10-minute runtime/soak was not demonstrated in the submitted evidence.
+- Exact color fidelity, RGB/BGR order, panel offsets, edge clipping and all-corner geometry have not been separately qualified.
+- Backlight current and GPIO37 electrical margin have not been measured.
+- The ILI9341 profile remains compile-tested only; physical ILI9341 testing is still required for dual-controller qualification.
+
+Safety: serial heartbeat reports relay OFF; keep GPIO21 / RELAY_CTRL LOW/OFF and the OEM starter path disconnected during further diagnostics.
+
+See `REPORT-2026-12-26-st7789-physical-bringup.md`.
