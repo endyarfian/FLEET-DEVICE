@@ -254,3 +254,15 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - New immutable report: `tests/stage-1/REPORT-2026-12-26-backlight-first-diagnostic-revision.md`.
 - Next: pull latest main; run `pio run -e stage-1` and `pio run -e stage-0`; if both pass, upload Stage 1 and capture recurring `[TFT][STATUS]` plus probe lines with each TFT module, one at a time.
 - This is an implementation correction only. Do not claim build, auto-detect, backlight electrical qualification or physical display PASS until fresh operator evidence is received.
+
+### Stage 1 — five-repeat boot diagnostic logging (2026-12-26)
+**Implementation committed; build and hardware verification pending.**
+- Operator's latest COM8 output contained only the recurring compact status and heartbeat lines; the initial banner and raw probe logs were not visible in the capture.
+- Stage 1 now caches the two ST7789 RDDID read results and two ILI9341 indexed-ID read results during the single boot probe.
+- Added `DisplayManager::printDiagnosticReport()` to replay the cached raw bytes, match flags, and final controller/init/backlight state without re-probing or resetting the display.
+- After setup, firmware reprints the full startup/input report plus cached TFT probe report five additional times at 2-second intervals. It also retains the five-second compact status and heartbeat.
+- This change is specifically intended to make boot diagnostics visible when the USB CDC monitor attaches late. The probe is still performed once; repeated output does not imply repeated hardware transactions.
+- No pin mapping or `hardware-design/` change. GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter path remains disconnected.
+- The current operator observation remains: both panels show white, while serial status says controller UNKNOWN, init NOT_OK, backlight ON. This does not prove either controller or module is defective; raw SPI response bytes are now required.
+- Immutable report: `tests/stage-1/REPORT-2026-12-26-five-repeat-boot-diagnostics.md`.
+- Next: pull latest main; run `pio run -e stage-1` and `pio run -e stage-0`; upload Stage 1 and capture all five replay reports. Build/upload/physical validation are not yet confirmed.
