@@ -373,3 +373,39 @@ See `REPORT-2026-12-26-st7789-physical-bringup.md`.
 **PASS — basic physical initialization and rendering confirmed by operator.** The operator's COM8 / 115200 log shows the Stage 1 heartbeat every five seconds and reports that the relay remains OFF. The operator confirms the screen displays “FLEET DEVICE”, the Stage 1 label, module/controller information, and diagnostic color bars. This confirms basic ST7789 initialization and visible rendering, including an illuminated screen with the current GPIO37 direct-backlight implementation.
 
 This result does not establish a continuous 10-minute soak, exact RGB/BGR fidelity, edge/offset/clipping accuracy, measured backlight current, or long-term GPIO37 electrical margin. ILI9341 remains build-tested only; its physical validation is NOT TESTED. See `REPORT-2026-12-26-st7789-physical-bringup.md`.
+
+## 22. Runtime controller auto-detection implementation (2026-12-26)
+
+**Implementation committed; clean build and bench verification PENDING.**
+
+Stage 1 now uses one build environment (stage-1) and probes the display controller at boot through TFT MISO/SDO before constructing the Arduino_GFX driver.
+
+Detection sequence:
+1. Hold CS inactive and reset the panel.
+2. Start a temporary SPI probe at 1 MHz, SPI mode 0.
+3. Read ST7789 RDDID command 0x04 twice. Accept common signatures with manufacturer byte 0x85 or 0x81 and driver byte 0x52 or 0xB3, only when both reads match.
+4. If no ST7789 signature is found, read ILI9341 ID bytes through its 0xD9 indexed-read / 0xD3 register sequence twice. Require ID bytes 0x93 and 0x41 and matching repeated reads.
+5. Stop the probe bus and construct the matching Arduino_GFX driver.
+6. If no trusted signature is obtained, report UNKNOWN and do not guess or initialize either driver.
+
+The controller signatures are based on the ST7789 RDDID register and documented/observed ILI9341 indexed ID reads. Real modules may omit or alter readback, so the UNKNOWN path is intentional. A module that cannot return an ID over MISO will require a future explicit fallback strategy; it must not be silently classified.
+
+Serial diagnostics include raw probe bytes, selected controller, probe frequency and pin map. GPIO21 remains forced LOW/OFF. Existing GPIO37 behavior is retained: LOW during display initialization and HIGH only after successful driver initialization, per the current operator-confirmed direct connection. Backlight electrical current margin remains a separate unresolved hardware qualification item.
+
+### New build/test procedure
+
+From firmware:
+
+    pio run -e stage-1
+    pio run -e stage-0
+
+Only stage-1 remains for both display types. The former stage-1-ili9341 environment has been removed.
+
+Test the same generated Stage 1 firmware image on each module separately:
+- ST7789 module: expect [TFT][DETECT] Controller identified: ST7789.
+- ILI9341 module: expect [TFT][DETECT] Controller identified: ILI9341.
+- Confirm the diagnostic pattern renders correctly on both.
+- If detection prints UNKNOWN, save all [TFT][PROBE] lines. Do not change wiring or force a driver until the readback is understood.
+- Keep OEM starter path disconnected and verify GPIO21 / TP201 remains LOW/OFF.
+
+The user has now reported that both ST7789 and ILI9341 modules have displayed the diagnostic pattern under their respective earlier controller-specific builds. That is prior physical evidence for both panels, but it does not yet verify the new runtime auto-detection implementation.
