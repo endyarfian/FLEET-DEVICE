@@ -58,9 +58,21 @@ bool DisplayManager::begin() {
     Serial.printf("[TFT] CS=%u RST=%u DC=%u MOSI=%u SCK=%u MISO=%u\n",
                   pins::TFT_CS, pins::TFT_RST, pins::TFT_DC,
                   pins::TFT_MOSI, pins::TFT_SCK, pins::TFT_MISO);
-    Serial.println("[TFT] Backlight GPIO is not configured in this test profile");
+    // The carrier routes TFT_BL directly to the module's LED pin.
+    // Keep it OFF during initialization; enable only after TFT init succeeds.
+    digitalWrite(pins::TFT_BACKLIGHT, LOW);
+    pinMode(pins::TFT_BACKLIGHT, OUTPUT);
+    Serial.printf("[TFT] Backlight direct GPIO%u: OFF during init\\n", pins::TFT_BACKLIGHT);
 
-    return gfx->begin(display::SPI_FREQUENCY_HZ);
+    const bool initialized = gfx->begin(display::SPI_FREQUENCY_HZ);
+    if (initialized) {
+        digitalWrite(pins::TFT_BACKLIGHT, HIGH);
+        Serial.printf("[TFT] Backlight GPIO%u: ON\\n", pins::TFT_BACKLIGHT);
+    } else {
+        digitalWrite(pins::TFT_BACKLIGHT, LOW);
+        Serial.println("[TFT] Backlight remains OFF because display init failed");
+    }
+    return initialized;
 }
 
 void DisplayManager::renderDiagnosticPattern() {
