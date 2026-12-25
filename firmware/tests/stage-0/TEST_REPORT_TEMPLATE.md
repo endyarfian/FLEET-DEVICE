@@ -12,7 +12,9 @@
 - OS:
 - PlatformIO Core version:
 - PlatformIO IDE version (jika digunakan):
-- Environment: `T-A7670X-S3-Standard`
+- Environment: `stage-0`
+- Hardware target: LilyGO T-A7670X-S3 Standard
+- Board ID: `esp32-s3-wroom-1-n16r2`
 - LilyGO board marking:
 - LilyGO PCB revision:
 - Main Board revision:
