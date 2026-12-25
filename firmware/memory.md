@@ -64,20 +64,21 @@ These are carrier net assignments, not physical pin order on a peripheral module
 Operator reported successful build/upload, Serial 115200 and banner, keypad inputs UP/DOWN/OK/BACK active/inactive, heartbeat ~5 s, and TP201/GPIO21 = 0 V. Captured logs did not conclusively evidence a continuous uninterrupted 10-minute run; COM8 reconnect alone does not prove MCU reset. See `firmware/tests/stage-0/REPORT-2026-12-26-final.md`. Stage closed by operator decision; do not reopen unless new evidence warrants it.
 
 ### Stage 1 — TFT
-**Status: IMPLEMENTED; FIRST BUILD FAILED; COMPATIBILITY FIX COMMITTED; REBUILD PENDING.**
+**Build status: BOTH CONTROLLER PROFILES PASS (operator logs 2026-12-26). Physical TFT validation: PENDING.**
 - On 2026-12-26 operator confirmed the current test module uses ST7789.
 - Same source tree contains both ST7789 and ILI9341 compile-time profiles.
 - First build using GFX 1.7.0 failed: missing `esp32-hal-periman.h` against official `espressif32@6.12.0` / Arduino-ESP32 2.0.17. This is a library/framework compatibility issue, not evidence of TFT wiring failure.
 - First build also found `fleet::display::CONTROLLER_NAME` undeclared in `main.cpp`; `config/display_config.hpp` was not included. Fixed with a conditional include.
 - Existing `inline constexpr` declarations produced C++17 warnings. Added `-std=gnu++17` to common build flags.
-- GFX dependency pinned to 1.6.2. Rebuild must confirm compatibility.
-- No successful post-fix build yet. No physical TFT initialization, image, color, orientation, offset, backlight, or runtime test reported.
+- GFX dependency pinned to 1.6.0 after testing upstream compatibility against Arduino-ESP32 2.0.17.
+- Operator logs confirm `stage-1` ST7789 and `stage-1-ili9341` ILI9341 builds both SUCCESS with GFX 1.6.0. Memory/flash results are recorded in the dated report.
+- Build success does not establish physical TFT initialization, image, color, orientation, offset, backlight, or runtime behavior; those remain untested.
 - Verify module pin labels/order, supply/logic compatibility, backlight topology/polarity, MISO availability, panel offsets, RGB/BGR and inversion.
 - Keep relay command OFF and OEM starter path disconnected.
 - Full dual-controller qualification requires physical tests of both controllers. If only ST7789 is available, record it independently and keep ILI9341 NOT TESTED.
 
 ### Stage 1 — second local build attempt (2026-12-26)
-**Result: LOCAL BUILD FAIL; corrective repository state not yet verified locally.**
+**Historical result: LOCAL BUILD FAIL; superseded by subsequent corrected builds.**
 - Operator successfully ran the three `-t clean` commands; these only removed build outputs and do not establish dependency/source synchronization.
 - Subsequent `pio run -e stage-1` still resolved GFX Library for Arduino 1.7.0, emitted C++17 inline-variable warnings, and reported `fleet::display` undeclared plus missing `esp32-hal-periman.h`.
 - Current `main` was fetched and inspected: `platformio.ini` specifies GFX 1.6.2 and `-std=gnu++17`; `main.cpp` includes `config/display_config.hpp` for Stage 1; that header declares `fleet::display::CONTROLLER_NAME`.
@@ -88,7 +89,7 @@ Operator reported successful build/upload, Serial 115200 and banner, keypad inpu
 - Stage 1 remains PENDING.
 
 ### Stage 1 — third build attempt and second corrective action (2026-12-26)
-**Operator result: FAIL on GFX 1.6.2; second corrective action committed; verification pending.**
+**Historical result: FAIL on GFX 1.6.2; superseded by later dependency corrections.**
 - Operator removed the complete local `.pio` directory. PlatformIO freshly installed GFX 1.6.2, proving the local dependency now matched the previous pin.
 - Build still failed because GFX 1.6.2's `Arduino_ESP32SPI.h` includes `esp32-hal-periman.h`; upstream issue #742 explicitly identifies this include as introduced after tag 1.6.2 and missing from official `espressif32@6.12.0` / Arduino Core 2.0.17.
 - Upstream `v1.6.1` `Arduino_ESP32SPI.h` fetched and inspected: no periman include. Upstream v1.6.1 ST7789 and ILI9341 constructor declarations match the current call signatures.
@@ -105,7 +106,7 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 
 
 ### Stage 1 — fourth build attempt and third corrective action (2026-12-26)
-**Operator result: FAIL on GFX 1.6.1; GFX 1.6.0 compatibility correction committed; verification pending.**
+**Historical result: FAIL on GFX 1.6.1; superseded by successful GFX 1.6.0 builds.**
 - Operator fast-forwarded local checkout to commit 973549c. Attempted to remove .pio, but Windows refused to remove .pio/libdeps/stage-1.lock because another process held it; the directory was not fully deleted.
 - The subsequent build nevertheless resolved GFX Library for Arduino 1.6.1.
 - Positive evidence: the missing esp32-hal-periman.h error is gone; no GNU++17 inline-variable warnings appear; the previous fleet::display namespace error does not recur.
@@ -116,3 +117,16 @@ Each stage folder must have `README.md`, `TEST_REPORT_TEMPLATE.md`, and immutabl
 - Next: stop any PlatformIO process holding the lock, then rebuild stage-1; if it passes, separately build stage-1-ili9341 and stage-0. Do not infer results for unrun environments.
 - No upload or physical TFT test. GPIO21 LOW/OFF; OEM starter path disconnected; GPIO37 backlight undriven.
 - Stage 1 remains PENDING.
+
+
+### Stage 1 — fifth build results and Stage 0 source-isolation fix (2026-12-26)
+**Operator result: Stage 1 ST7789 PASS (build); Stage 1 ILI9341 PASS (build); Stage 0 FAIL; source-filter correction committed, verification pending.**
+- Operator pulled commit 8460feb and ran all three environments.
+- `stage-1`: SUCCESS, GFX 1.6.0, RAM 19,028 / 327,680 bytes (5.8%), Flash 297,133 / 3,145,728 bytes (9.4%), duration 86.70 s.
+- `stage-1-ili9341`: SUCCESS, GFX 1.6.0, RAM 19,028 / 327,680 bytes (5.8%), Flash 297,057 / 3,145,728 bytes (9.4%), duration 90.75 s.
+- Both Stage 1 profiles compiled application code and GFX, linked firmware.elf and generated firmware.bin. No upload or physical TFT test is evidenced.
+- `stage-0`: FAIL because PlatformIO compiled `src/app/display_manager.cpp` even though Stage 0 did not enable TFT. Since Stage 0 intentionally has no GFX dependency, it failed to find `Arduino_GFX_Library.h`.
+- Corrective repository change: `build_src_filter` in `[env:stage-0]` now includes normal sources but excludes `app/display_manager.cpp`. This preserves Stage 0 as a GFX-free input-monitor baseline.
+- Next: pull latest main and rerun `pio run -e stage-0`; provide output. Stage 0 result must be verified independently.
+- Stage 1 compile status PASS for both controller profiles; Stage 1 hardware status remains PENDING. No upload or physical display validation. GPIO21 LOW/OFF, OEM starter path disconnected, GPIO37 backlight undriven.
+- Immutable report: `firmware/tests/stage-1/REPORT-2026-12-26-fifth-build-results-and-stage0-fix.md`.
