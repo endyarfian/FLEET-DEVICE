@@ -423,3 +423,37 @@ Revision committed after that observation:
 - This revision does not alter hardware-design files or TFT wiring.
 
 **Verification:** repository implementation only. PlatformIO build, upload and physical tests are PENDING until the operator runs the commands in the next report. Do not mark runtime auto-detection or either panel PASS based on this code change alone.
+
+## 19. Repeatable boot diagnostics — five replays (2026-12-26)
+
+**Implementation committed; local build/upload verification PENDING.** The operator's latest COM8 capture showed only recurring `[TFT][STATUS] controller=UNKNOWN init=NOT_OK backlight=ON` and heartbeat lines. The boot-time banner and raw probe details were not captured after monitor attachment.
+
+Stage 1 now:
+- Prints a full startup/input report once during setup.
+- Prints the initial cached TFT probe report immediately after the detection attempt.
+- Replays the startup/input report and cached raw probe results **five additional times**, every 2 seconds after setup, so a late-attached USB CDC monitor can capture them.
+- Includes both ST7789 read attempts (manufacturer/version/driver bytes) and both ILI9341 indexed-ID attempts (ID2/ID3 bytes), along with match flags and final controller/init/backlight state.
+- Keeps the existing five-second compact `[TFT][STATUS]` and heartbeat messages.
+
+The probe itself is not repeated during these report replays; only the cached results are printed. This avoids repeatedly resetting or sending commands to the panel just to reproduce logs. If the raw bytes are all zero or all 0xFF, the next investigation should focus on MISO/SDO electrical readback and SPI transaction behavior. If bytes are non-default but signatures are unrecognized, investigate controller-specific ID behavior.
+
+Expected recurring report markers:
+```text
+FLEET DEVICE — FIRMWARE DIAGNOSTICS
+Mode: STAGE 1 — TFT AUTO-DETECT
+[TFT][BOOT-REPORT] ---- cached controller probe ----
+[TFT][PROBE][ST7789] pass1=... id=...; pass2=... id=...
+[TFT][PROBE][ILI9341] pass1=... id2=...; pass2=... id2=...
+[TFT][RESULT] controller=... init=... backlight=...
+```
+
+Operator verification:
+```powershell
+git pull --ff-only origin main
+pio run -e stage-1
+pio run -e stage-0
+pio run -e stage-1 -t upload
+pio device monitor -b 115200 --port COM8 --filter direct
+```
+
+After upload, open the monitor and press RESET/EN once if needed. Capture the five replayed reports. Test one TFT module at a time and power down before swapping. GPIO21 remains LOW/OFF and the OEM starter path remains disconnected. No `hardware-design/` files or pin assignments changed.
