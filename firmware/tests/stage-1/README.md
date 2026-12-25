@@ -796,3 +796,32 @@ Remaining checks:
 5. Separately qualify GPIO37 backlight drive/current and SPI operating margin.
 
 Safety: GPIO21 / RELAY_CTRL must remain LOW/OFF; OEM starter path disconnected. GPIO37 is driven HIGH by current Stage 1 firmware; its direct-drive current/electrical margin are not qualified. Stop on abnormal heating, current, 3V3 sag, smell or instability.
+
+
+## 27. Physical display and 10-minute stability acceptance (2026-12-26)
+
+**PASS — functional TFT validation**
+
+The operator reports that both the ST7789 and ILI9341 modules, tested using the same runtime auto-detect firmware, meet these checks:
+- Text is white on a black background.
+- Four corner markers are visible: green, red, blue, and white.
+- A 1 px white perimeter line is visible.
+- The displays remained on and visually stable for 10 minutes.
+
+**Backlight current measurement:** explicitly waived by the operator and not required for this Stage 1 functional acceptance.
+
+### Acceptance boundary
+- This PASS covers operator-reported display function, visual polarity, corner/perimeter rendering, and the 10-minute functional soak for both tested modules.
+- No photographs or instrument logs were supplied with this update; the evidence is the operator's direct test report.
+- Backlight current consumption was not measured, by decision.
+- GPIO37 directly drives the TFT LED/backlight pin in the tested setup. Its electrical current margin and long-term reliability remain unqualified. Functional display PASS must not be interpreted as electrical design qualification or production safety approval.
+- SPI margin outside the tested configured operating condition is not characterized.
+- No firmware, pin mapping, wiring, or hardware-design/ files were changed in this acceptance update.
+
+### Safety constraints retained
+- GPIO21 / RELAY_CTRL remains LOW/OFF.
+- Keep the OEM starter relay path disconnected during diagnostics.
+- display::ST7789_IPS = false remains the accepted setting.
+- Stop testing if abnormal heating, rail sag, smell, or instability occurs.
+
+Immutable report: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-acceptance.md.
