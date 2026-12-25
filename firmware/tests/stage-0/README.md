@@ -36,3 +36,32 @@ Stage 0 was closed as PASS by explicit operator decision. The final report prese
 **STAGE RESULT: PASS — OPERATOR ACCEPTED.**
 
 Use `REPORT-2026-12-26-final.md` for the detailed record. Do not rewrite historical evidence as if unrecorded tests had been performed.
+
+
+## Build regression verification — 2026-12-26
+
+**Result: PASS — operator-provided PlatformIO log.**
+
+The operator pulled repository commit 0fec0ad and reran:
+
+```powershell
+pio run -e stage-0
+```
+
+| Item | Result |
+|---|---:|
+| PlatformIO environment | stage-0 |
+| Build result | **SUCCESS** |
+| Duration | 23.257 s |
+| RAM | 18,988 / 327,680 bytes (5.8%) |
+| Flash | 260,725 / 3,145,728 bytes (8.3%) |
+| Dependency scan | No dependencies |
+| Project source compiled | src/main.cpp |
+| TFT display translation unit | Excluded as intended |
+| Firmware image | firmware.bin generated |
+
+This verifies the source-isolation correction: Stage 0 no longer compiles src/app/display_manager.cpp and therefore does not require Arduino_GFX. The build completed through link and ESP32-S3 image generation.
+
+**Scope limitation:** this is a build-only regression check. No upload, serial boot, keypad, heartbeat, or GPIO voltage test was performed in this run. The earlier Stage 0 hardware/functional result remains operator-accepted PASS as documented in REPORT-2026-12-26-final.md.
+
+See REPORT-2026-12-26-build-regression-verification.md for the immutable test record.
