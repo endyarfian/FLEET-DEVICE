@@ -773,3 +773,26 @@ Record both serial initialization results and photographs. If ST7789 remains inv
 GPIO21 / RELAY_CTRL must remain LOW/OFF; keep the OEM starter path disconnected. GPIO37 remains driven HIGH by the current Stage 1 diagnostic firmware; direct-drive current and electrical margin are not qualified. Stop on abnormal heating, current, 3V3 sag, smell or instability.
 
 No `hardware-design/` files, pin assignments, connector order or wiring changed. Build, upload and physical visual confirmation are PENDING.
+
+
+## 26. Stage 1 — operator visual confirmation after ST7789 inversion correction (2026-12-26)
+
+**Color consistency: PASS by operator confirmation. Full Stage 1 physical qualification: PENDING.**
+
+The operator confirmed that the ST7789 and ILI9341 colors are now uniform after the ST7789 IPS/inversion profile was changed to `false`.
+
+This closes the specific color-inversion discrepancy observed in the previous test. No additional firmware or hardware changes were made in this step.
+
+Evidence boundary:
+- Confirmed: the operator reports that the displayed colors are now consistent between the two panels.
+- Not independently established by this short confirmation: exact six-bar order, text/background polarity, geometry/rotation/offset/clipping, corner markers, 10-minute continuous soak, SPI frequency margin, or backlight electrical qualification.
+- Keep `display::ST7789_IPS = false`. Do not add further inversion commands or RGB/BGR changes without new test evidence.
+
+Remaining checks:
+1. Confirm text is white on black on both modules.
+2. Confirm all six color bars and all four corner markers, orientation, offsets and clipping.
+3. Capture the serial identification and successful driver initialization for each module.
+4. Perform a 10-minute uninterrupted soak.
+5. Separately qualify GPIO37 backlight drive/current and SPI operating margin.
+
+Safety: GPIO21 / RELAY_CTRL must remain LOW/OFF; OEM starter path disconnected. GPIO37 is driven HIGH by current Stage 1 firmware; its direct-drive current/electrical margin are not qualified. Stop on abnormal heating, current, 3V3 sag, smell or instability.
