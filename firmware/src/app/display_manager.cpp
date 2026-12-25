@@ -121,7 +121,7 @@ void runRawDiagnostics() {
     digitalWrite(pins::TFT_CS, HIGH);
     digitalWrite(pins::TFT_DC, HIGH);
     probeSpi.end();
-    Serial.println("[TFT][RAW-MATRIX] complete; controller identification remains disabled");
+    Serial.println("[TFT][RAW-MATRIX] complete; evaluating controller signatures");
 }
 
 void printRawBytes(const char* label, const uint8_t* bytes) {
@@ -211,13 +211,41 @@ bool DisplayManager::begin() {
         controllerName_ = "UNKNOWN";
     }
 
-    initialized_ = false;
     Serial.printf("[TFT][IDENTIFY] st7789_match=%s ili9341_match=%s selected=%s\n",
                   st7789Match ? "YES" : "NO",
                   ili9341Match ? "YES" : "NO",
                   controllerName_);
-    Serial.println("[TFT] Driver initialization intentionally skipped; identification-only test");
-    return false;
+
+    if (st7789Match == ili9341Match) {
+        initialized_ = false;
+        Serial.println("[TFT][INIT] skipped: controller signature is UNKNOWN or ambiguous");
+        return false;
+    }
+
+    const TftController selectedController =
+        st7789Match ? TftController::ST7789 : TftController::ILI9341;
+
+    gfx_ = createDisplay(selectedController);
+    if (gfx_ == nullptr) {
+        initialized_ = false;
+        Serial.println("[TFT][INIT] failed: display driver allocation returned null");
+        return false;
+    }
+
+    Serial.printf("[TFT][INIT] controller=%s spi_hz=%lu\n",
+                  controllerName_,
+                  static_cast<unsigned long>(display::SPI_FREQUENCY_HZ));
+
+    initialized_ = gfx_->begin(display::SPI_FREQUENCY_HZ);
+    if (!initialized_) {
+        Serial.println("[TFT][INIT] driver begin returned false");
+        delete gfx_;
+        gfx_ = nullptr;
+        return false;
+    }
+
+    Serial.printf("[TFT][INIT] success controller=%s\n", controllerName_);
+    return true;
 }
 
 const char* DisplayManager::controllerName() const {
@@ -246,7 +274,7 @@ void DisplayManager::printDiagnosticReport() const {
                   rawProbe.ili9341D3Indexed[0], rawProbe.ili9341D3Indexed[1],
                   rawProbe.ili9341D3Indexed[2], rawProbe.ili9341D3Indexed[3]);
     Serial.println("[TFT][MATRIX][ALIGNMENT] raw streams retained for diagnostics; controller match uses complete indexed ID signatures");
-    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s mode=IDENTIFICATION_ONLY\n",
+    Serial.printf("[TFT][RESULT] controller=%s init=%s backlight=%s mode=RUNTIME_INIT\n",
                   controllerName(),
                   initialized() ? "OK" : "NOT_OK",
                   backlightEnabled() ? "ON" : "OFF");
