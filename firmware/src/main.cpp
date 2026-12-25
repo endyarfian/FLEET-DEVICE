@@ -52,7 +52,7 @@ void printStartupReport() {
     Serial.println("FLEET DEVICE — FIRMWARE DIAGNOSTICS");
     Serial.println("Target: LilyGO T-A7670X-S3 Standard");
 #if defined(FLEET_STAGE_1_TFT)
-    Serial.println("Mode: STAGE 1 — TFT AUTO-DETECT");
+    Serial.println("Mode: STAGE 1 — TFT SPI RAW DIAGNOSTIC");
 #else
     Serial.println("Mode: SAFE INPUT MONITOR");
 #endif
