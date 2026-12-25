@@ -3,6 +3,10 @@
 #include "app/debounced_input.hpp"
 #include "config/pins.hpp"
 
+#if defined(FLEET_STAGE_1_TFT)
+#include "app/display_manager.hpp"
+#endif
+
 namespace {
 
 using fleet::DebouncedInput;
@@ -23,6 +27,10 @@ constexpr uint32_t HEARTBEAT_INTERVAL_MS = 5000;
 constexpr uint32_t STARTUP_REPORT_INTERVAL_MS = 2000;
 constexpr uint32_t USB_CDC_WAIT_TIMEOUT_MS = 5000;
 
+#if defined(FLEET_STAGE_1_TFT)
+fleet::DisplayManager displayManager;
+#endif
+
 void printInputState(const char* label, bool active) {
     Serial.printf("[INPUT] %s=%s\n", label, active ? "ACTIVE" : "INACTIVE");
 }
@@ -41,45 +49,34 @@ void printStartupReport() {
     Serial.println("========================================");
     Serial.println("FLEET DEVICE — FIRMWARE DIAGNOSTICS");
     Serial.println("Target: LilyGO T-A7670X-S3 Standard");
+#if defined(FLEET_STAGE_1_TFT)
+    Serial.println("Mode: STAGE 1 — TFT DISPLAY DIAGNOSTIC");
+    Serial.printf("TFT controller profile: %s\n", fleet::display::CONTROLLER_NAME);
+#else
     Serial.println("Mode: SAFE INPUT MONITOR");
+#endif
     Serial.println("Relay command: FORCED LOW / OFF");
     Serial.println("========================================");
-    reportInitialInputs();
 }
 
 void monitorInputs() {
-    if (ignitionInput.update()) {
-        printInputState("IGNITION", ignitionInput.isActive());
-    }
-    if (bypassInput.update()) {
-        printInputState("BYPASS_STARTER_FEED", bypassInput.isActive());
-    }
-    if (keyUp.update()) {
-        printInputState("KEY_UP", keyUp.isActive());
-    }
-    if (keyDown.update()) {
-        printInputState("KEY_DOWN", keyDown.isActive());
-    }
-    if (keyOk.update()) {
-        printInputState("KEY_OK", keyOk.isActive());
-    }
-    if (keyBack.update()) {
-        printInputState("KEY_BACK", keyBack.isActive());
-    }
+    if (ignitionInput.update()) printInputState("IGNITION", ignitionInput.isActive());
+    if (bypassInput.update()) printInputState("BYPASS_STARTER_FEED", bypassInput.isActive());
+    if (keyUp.update()) printInputState("KEY_UP", keyUp.isActive());
+    if (keyDown.update()) printInputState("KEY_DOWN", keyDown.isActive());
+    if (keyOk.update()) printInputState("KEY_OK", keyOk.isActive());
+    if (keyBack.update()) printInputState("KEY_BACK", keyBack.isActive());
 }
 
 } // namespace
 
 void setup() {
-    // Establish the OFF output latch before enabling the relay GPIO as output.
-    // This diagnostic firmware intentionally contains no relay-ON command.
+    // Keep relay output inactive before any peripheral initialization.
     digitalWrite(fleet::pins::RELAY_CTRL, LOW);
     pinMode(fleet::pins::RELAY_CTRL, OUTPUT);
     digitalWrite(fleet::pins::RELAY_CTRL, LOW);
 
     Serial.begin(115200);
-
-    // Wait for the native USB CDC host, but never block startup indefinitely.
     const uint32_t serialWaitStartedAt = millis();
     while (!Serial &&
            static_cast<uint32_t>(millis() - serialWaitStartedAt) < USB_CDC_WAIT_TIMEOUT_MS) {
@@ -93,9 +90,19 @@ void setup() {
     keyOk.begin();
     keyBack.begin();
 
-    delay(30); // Short startup settling only; no periodic blocking operation.
-
     printStartupReport();
+
+#if defined(FLEET_STAGE_1_TFT)
+    if (!displayManager.begin()) {
+        Serial.println("[TFT] ERROR: display initialization failed");
+    } else {
+        Serial.println("[TFT] Initialization complete");
+        displayManager.renderDiagnosticPattern();
+    }
+#else
+    Serial.println("[MODE] SAFE INPUT MONITOR");
+#endif
+
     lastStartupReportAt = millis();
     lastHeartbeatAt = millis();
 }
@@ -105,17 +112,22 @@ void loop() {
 
     const uint32_t now = millis();
 
-    // Repeat the startup report briefly so it is still visible if the USB
-    // serial monitor attaches just after reset or reconnects during boot.
+#if !defined(FLEET_STAGE_1_TFT)
     if (startupReportsRemaining > 0 &&
         static_cast<uint32_t>(now - lastStartupReportAt) >= STARTUP_REPORT_INTERVAL_MS) {
         lastStartupReportAt = now;
         --startupReportsRemaining;
         printStartupReport();
+        reportInitialInputs();
     }
+#endif
 
     if (static_cast<uint32_t>(now - lastHeartbeatAt) >= HEARTBEAT_INTERVAL_MS) {
         lastHeartbeatAt = now;
+#if defined(FLEET_STAGE_1_TFT)
+        Serial.println("[HEARTBEAT] stage-1 TFT diagnostic running; relay remains OFF");
+#else
         Serial.println("[HEARTBEAT] diagnostic loop running; relay remains OFF");
+#endif
     }
 }
