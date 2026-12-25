@@ -1,6 +1,6 @@
 # Stage 1 — TFT Display Bring-up (ST7789 first, ILI9341 supported)
 
-**Status:** Firmware implementation committed; build and physical testing pending.  
+**Status:** Both controller profiles compile successfully (operator evidence 2026-12-26); physical TFT testing pending.  
 **Target:** LilyGO T-A7670X-S3 Standard + Main Board Rev 1.2D.  
 **Display:** 2.8-inch, 240×320, SPI.  
 **Current physical module identified by operator:** ST7789.  
@@ -159,7 +159,7 @@ For dual-controller qualification, repeat the physical test for ILI9341. If only
 
 ## 10. Current status
 
-Firmware source and both controller profiles have been added to the repository. **No PlatformIO build result or physical display test is claimed yet.** The next action is to build `stage-1` locally and provide the complete build output, then verify the module wiring before upload.
+Operator-provided PlatformIO logs on 2026-12-26 confirm successful builds for `stage-1` (ST7789 profile) and `stage-1-ili9341` (ILI9341 profile), both using GFX 1.6.0 and `espressif32@6.12.0`. This verifies compile/link/image generation for both profiles only. It does not verify display wiring, upload, initialization, rendering, backlight, or runtime. See `REPORT-2026-12-26-fifth-build-results-and-stage0-fix.md`.
 
 
 ## 11. Build compatibility note (added 2026-12-26)
@@ -199,3 +199,18 @@ Repository action:
 - Keep the existing Arduino framework/platform and GNU++17 flag correction unchanged.
 
 Verification remains pending. The next clean build must show GFX 1.6.0 and compile both display profiles. No upload or physical TFT test is authorized by this build-only correction. Keep GPIO21 LOW/OFF, starter path disconnected, and GPIO37 backlight undriven.
+
+
+## 14. Fifth build results and Stage 0 isolation correction (2026-12-26)
+
+Operator logs confirm:
+- `stage-1` (ST7789): SUCCESS, GFX 1.6.0, RAM 19,028 bytes (5.8%), Flash 297,133 bytes (9.4%), build duration 86.70 s.
+- `stage-1-ili9341`: SUCCESS, GFX 1.6.0, RAM 19,028 bytes (5.8%), Flash 297,057 bytes (9.4%), build duration 90.75 s.
+- Both profiles compile/link and generate firmware images. This is compile-time verification, not physical display validation.
+- `stage-0`: FAIL because PlatformIO compiled `src/app/display_manager.cpp` despite the TFT feature being disabled in `main.cpp`; Stage 0 has no GFX dependency, so the translation unit cannot find `Arduino_GFX_Library.h`.
+
+Repository correction:
+- Add `build_src_filter` to `env:stage-0`, including the normal source tree but excluding `app/display_manager.cpp`. Stage 0 remains free of GFX dependency and TFT code.
+- This is a source-selection fix, not a change to Stage 1 behavior.
+
+Verification pending: pull latest main and rerun `pio run -e stage-0`. The two Stage 1 builds are recorded PASS at build level. No upload or physical TFT test has been performed. Keep GPIO21 LOW/OFF, starter path disconnected, and GPIO37 undriven.
