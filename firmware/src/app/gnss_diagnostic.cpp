@@ -18,6 +18,12 @@ constexpr uint8_t MODEM_POWER_SAVE_MODE_PIN = 42;
 constexpr uint32_t GPS_BAUD = 9600;
 constexpr uint32_t STATUS_INTERVAL_MS = 5000;
 constexpr uint32_t FIX_FRESHNESS_MS = 3000;
+constexpr uint8_t MODEM_UART_RX_PIN = 5;
+constexpr uint8_t MODEM_UART_TX_PIN = 4;
+constexpr uint32_t MODEM_BAUD = 115200;
+constexpr uint32_t GNSS_STANDBY_SETTLE_MS = 1200;
+constexpr uint32_t MODEM_AT_TIMEOUT_MS = 2000;
+constexpr uint32_t MODEM_ATI_TIMEOUT_MS = 3500;
 
 bool isGga(const char* sentence) {
     return strstr(sentence, "GGA,") != nullptr;
@@ -224,7 +230,95 @@ void GnssDiagnostic::printStatus(uint32_t now) {
     }
 }
 
+
+bool GnssDiagnostic::readModemResponse(char* response, size_t capacity, uint32_t timeoutMs) {
+    if (response == nullptr || capacity < 2) return false;
+    size_t length = 0;
+    response[0] = '\0';
+    const uint32_t startedAt = millis();
+    while (static_cast<uint32_t>(millis() - startedAt) < timeoutMs) {
+        while (Serial1.available() && length < capacity - 1) {
+            const int value = Serial1.read();
+            if (value >= 0) {
+                response[length++] = static_cast<char>(value);
+                response[length] = '\0';
+            }
+        }
+        if (strstr(response, "\nOK\r\n") != nullptr ||
+            strstr(response, "\nERROR\r\n") != nullptr) break;
+        delay(5);
+    }
+    return strstr(response, "OK") != nullptr;
+}
+
+void GnssDiagnostic::runGnssStandbyAtTest() {
+    if (standbyAtTestRun_) {
+        Serial.println("[GNSS-AT][INFO] One-shot test already ran; GPIO0 was restored HIGH.");
+        return;
+    }
+    standbyAtTestRun_ = true;
+    Serial.println();
+    Serial.println("[GNSS-AT] Controlled GNSS standby + modem UART test starting.");
+    Serial.println("[GNSS-AT][SAFETY] Do NOT power off or reset during this short test.");
+    Serial.println("[GNSS-AT][SAFETY] GPIO21 remains LOW/OFF. No PWRKEY or RESET pulse.");
+
+    digitalWrite(GPS_SHIELD_WAKE_PIN, LOW);
+    Serial.println("[GNSS-AT] GPIO0=LOW; requesting L76K standby.");
+    delay(GNSS_STANDBY_SETTLE_MS);
+
+    Serial1.begin(MODEM_BAUD, SERIAL_8N1, MODEM_UART_RX_PIN, MODEM_UART_TX_PIN);
+    Serial1.setTimeout(10);
+    while (Serial1.available()) (void)Serial1.read();
+
+    Serial.println("[MODEM-AT][TX] AT");
+    Serial1.print("AT\r\n");
+    char response[512] = {};
+    const bool atOk = readModemResponse(response, sizeof(response), MODEM_AT_TIMEOUT_MS);
+    Serial.printf("[MODEM-AT][RX] %s\n", response[0] ? response : "<no response>");
+    Serial.printf("[MODEM-AT][RESULT] AT: %s\n", atOk ? "PASS" : "FAIL");
+
+    bool atiOk = false;
+    if (atOk) {
+        while (Serial1.available()) (void)Serial1.read();
+        Serial.println("[MODEM-AT][TX] ATI");
+        Serial1.print("ATI\r\n");
+        memset(response, 0, sizeof(response));
+        atiOk = readModemResponse(response, sizeof(response), MODEM_ATI_TIMEOUT_MS);
+        Serial.printf("[MODEM-AT][RX] %s\n", response[0] ? response : "<no response>");
+        Serial.printf("[MODEM-AT][RESULT] ATI: %s\n", atiOk ? "PASS" : "FAIL");
+    } else {
+        Serial.println("[MODEM-AT][SKIP] ATI skipped because AT did not return OK.");
+    }
+
+    Serial1.end();
+    digitalWrite(GPS_SHIELD_WAKE_PIN, HIGH);
+    Serial.println("[GNSS-AT] GPIO0=HIGH; external L76K wake requested again.");
+    Serial.println("[GNSS-AT] Allow NMEA and a fresh outdoor fix to resume.");
+    Serial.printf("[GNSS-AT][SUMMARY] AT=%s ATI=%s; no modem power-key/reset sequence used.\n",
+                  atOk ? "PASS" : "FAIL", atiOk ? "PASS" : (atOk ? "FAIL" : "NOT_RUN"));
+}
+
 void GnssDiagnostic::update() {
+    while (Serial.available()) {
+        const char value = static_cast<char>(Serial.read());
+        if (value == '\r') continue;
+        if (value == '\n') {
+            usbCommand_[usbCommandLength_] = '\0';
+            if (strcmp(usbCommand_, "GNSS_AT_TEST") == 0) {
+                runGnssStandbyAtTest();
+            } else if (usbCommandLength_ > 0) {
+                Serial.printf("[COMMAND] Unknown command: %s\n", usbCommand_);
+                Serial.println("[COMMAND] Supported: GNSS_AT_TEST");
+            }
+            usbCommandLength_ = 0;
+        } else if (usbCommandLength_ < sizeof(usbCommand_) - 1) {
+            usbCommand_[usbCommandLength_++] = value;
+        } else {
+            usbCommandLength_ = 0;
+            Serial.println("[COMMAND] Input too long; discarded.");
+        }
+    }
+
     while (Serial2.available()) {
         const int value = Serial2.read();
         if (value >= 0) consumeByte(static_cast<char>(value));
