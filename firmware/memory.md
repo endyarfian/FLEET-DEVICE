@@ -532,3 +532,13 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - Build, upload, and physical retest of this correction remain PENDING. Existing outdoor quality-1 results were collected with the earlier firmware and do not validate the corrected parser.
 - Next: build/upload `stage-2-gnss`; verify outdoor quality-1 still reports VALID and any quality-6 sample reports NO_FIX. After this, plan a controlled GNSS stop followed by modem AT verification. Do not toggle GPIO0 or alter RF wiring until the vendor shield wake and board routing behavior are reviewed.
 - GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains physically disconnected. No `hardware-design/` files changed.
+
+
+### Stage 2 — corrected GNSS quality parser physical validation (2026-12-27)
+- Operator deployed the corrected `stage-2-gnss` firmware and supplied COM8 serial output.
+- Observed quality 0 → `NO_FIX quality=0(INVALID_NO_FIX)`; quality 6 → `NO_FIX quality=6(ESTIMATED_DEAD_RECKONING)` despite five satellites; subsequent quality 1 → repeated `VALID quality=1` with 5–7 satellites. This physically validates the targeted rejection/acceptance behavior.
+- NMEA counters increased (105→464 sentences, GGA 9→39, RMC 8→38); PPS increased 0→17; heartbeat continued; one cumulative checksum error did not stop valid traffic.
+- Quality 2–5 and 7–8 did not occur in this log and remain untested. Exact TTFF not measured. Modem AT after GNSS stop remains not tested.
+- The repeated startup banner is the intentional five-report startup sequence in `firmware/src/main.cpp` (2-second intervals), not proof of repeated MCU resets.
+- Immutable report: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-quality-classification-physical-validation.md`; README updated.
+- Next: inspect vendor external GPS shield wake implementation and Main Board GPIO0 routing before designing a controlled standby/stop test; GPIO0 is a strapping pin. Do not toggle it casually. Keep GPIO21 LOW/OFF and OEM starter relay path physically disconnected. No hardware-design files changed.
