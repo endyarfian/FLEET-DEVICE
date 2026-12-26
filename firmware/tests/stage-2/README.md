@@ -1,6 +1,6 @@
 # Stage 2 — GPS / GNSS Validation
 
-**Status: modem AT prerequisite PASS; indoor NMEA reception PASS; outdoor L76K position acquisition PASS; recovery after manual power cycle OBSERVED. Updated GGA quality classification committed; build/upload of the correction and modem AT after GNSS stop remain PENDING.**
+**Status: modem AT prerequisite PASS; indoor NMEA reception PASS; outdoor L76K position acquisition PASS; recovery after manual power cycle OBSERVED; corrected GGA quality 0/6 rejection and quality-1 acceptance physically validated PASS. GNSS stop followed by modem AT remains PENDING.**
 
 ## 1. Objective
 
@@ -191,7 +191,7 @@ Implementation details and validation boundary are recorded in `REPORT-2026-12-2
 - GPIO42 HIGH and DTR GPIO7 LOW preserve the accepted modem awake/power configuration. No PWRKEY or RESET pulse.
 - NMEA checksum validation plus GGA/RMC parsing. A fix is VALID only with a fresh valid GGA and fresh active RMC; stale data is NO_FIX.
 - Status every 5 seconds. Indoor no-fix is expected; NMEA reception is the indoor communication criterion.
-- Original firmware build/upload and physical GNSS execution were completed by the operator. Indoor NMEA reception, outdoor quality-1 fix, and PPS detection are PASS from supplied logs. Exact TTFF is unavailable. Build/upload of the latest quality-classification correction and post-GNSS modem AT recovery remain PENDING.
+- Original firmware build/upload and physical GNSS execution were completed by the operator. Indoor NMEA reception, outdoor quality-1 fix, PPS detection, and the corrected parser's observed quality-0/quality-6 rejection plus quality-1 acceptance are PASS from supplied logs. Exact TTFF is unavailable. Post-GNSS modem AT recovery remains PENDING.
 - GPIO48/GPIO45 also serve optional modem RTS/CTS only after deliberate solder-pad changes; factory default is GPS routing. Do not enable hardware flow control on those nets.
 - GPIO21 / RELAY_CTRL remains LOW/OFF. No hardware-design changes.
 
@@ -239,3 +239,21 @@ An operator-supplied log showed valid quality-1 GPS fixes before COM8 disconnect
 Classify this as **recovery after manual power cycle: OBSERVED**. It is not a deliberate signal-loss/reacquisition test; that test remains NOT TESTED.
 
 The intermediate GGA quality-6 sample is estimated/dead reckoning, not a standard position fix. Firmware correction is committed: only quality 1–5 are accepted; quality 6, 7 and 8 are explicitly rejected and labeled in NO_FIX status. Build, upload and physical retest of the corrected parser remain PENDING.
+
+
+## 15. Corrected GGA quality parser — physical validation (2026-12-27)
+
+**PASS — corrected quality handling observed on deployed firmware.** Immutable evidence: `REPORT-2026-12-27-gnss-quality-classification-physical-validation.md`.
+
+The operator's COM8 log demonstrates:
+- GGA quality 0 → `NO_FIX quality=0(INVALID_NO_FIX)`.
+- GGA quality 6 → `NO_FIX quality=6(ESTIMATED_DEAD_RECKONING)`, even while five satellites were reported.
+- Subsequent GGA quality 1 → repeated `VALID quality=1` with 5–7 satellites and fresh RMC.
+- PPS count increased to 17; NMEA/GGA/RMC counters and heartbeat continued.
+- One cumulative checksum error remained isolated while checksum-valid traffic continued.
+
+This physically validates the key quality-6 rejection and quality-1 acceptance behavior. Quality 2–5 and 7–8 were not present in the supplied log and remain untested. The source correction is in `firmware/src/app/gnss_diagnostic.cpp`.
+
+The repeated startup banner in the excerpt is expected: `main.cpp` intentionally prints five startup reports at 2-second intervals. It is not evidence by itself of repeated resets.
+
+**Next test:** controlled GNSS standby/stop followed by modem AT responsiveness. Before implementing a test command, verify the external shield's GPIO0 wake behavior and avoid toggling it casually; GPIO0 is an ESP32-S3 strapping pin. GPIO21 remains forced LOW/OFF and the OEM starter relay path must remain physically disconnected.
