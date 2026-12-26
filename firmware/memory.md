@@ -542,3 +542,15 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - The repeated startup banner is the intentional five-report startup sequence in `firmware/src/main.cpp` (2-second intervals), not proof of repeated MCU resets.
 - Immutable report: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-quality-classification-physical-validation.md`; README updated.
 - Next: inspect vendor external GPS shield wake implementation and Main Board GPIO0 routing before designing a controlled standby/stop test; GPIO0 is a strapping pin. Do not toggle it casually. Keep GPIO21 LOW/OFF and OEM starter relay path physically disconnected. No hardware-design files changed.
+
+
+### Stage 2 — GNSS standby request and modem AT interaction (2026-12-27)
+**PASS — modem AT and ATI remain responsive while GPIO0 is LOW requesting external L76K standby. Actual receiver low-power entry/current reduction remains NOT TESTED.**
+- Operator's `MODEM_AT_LIVE_TEST` with GPIO0 HIGH and GNSS VALID returned no AT response; GNSS continued producing valid quality-1 fixes.
+- Operator then ran `MODEM_AT_WAKE_TEST`. Exactly one LilyGO vendor PWRKEY sequence (LOW 100 ms → HIGH 100 ms → LOW) was sent. AT attempts 1–2 had no response; `+CPIN: READY` appeared during attempt 3; AT returned OK on attempt 4. ATI PASS identified SIMCOM A7670G-LLSE, revision V1.11.2. Unique IMEI deliberately omitted. GPIO0 remained HIGH and no RESET pulse was used.
+- Following the wake sequence, operator ran `GNSS_AT_TEST`: GPIO0 LOW for 1.2 seconds, then AT and ATI both returned OK without PWRKEY or RESET. Firmware restored GPIO0 HIGH. The following GNSS report was VALID quality 1, 7 satellites; counters: 1,432 sentences, 1,429 checksum-valid, 3 checksum-invalid, GGA 119, RMC 119, PPS 91.
+- Conclusion: the modem UART remains responsive during the tested GPIO0 LOW standby request. The earlier AT no-response state is most consistent with the modem not yet completing its PWRKEY startup/readiness sequence; this is a supported interpretation, not a proven internal root cause.
+- This does not prove L76K entered verified low-power mode, current reduction, or cessation of NMEA during standby. The synchronous test pauses normal GNSS parsing during the AT transaction. LTE registration/data connectivity and controlled modem restart/recovery remain NOT TESTED.
+- Immutable report: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-standby-modem-at-interaction.md`; Stage 2 README section 16 updated.
+- Do not repeat the one-shot PWRKEY command within the same boot. GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains physically disconnected. No `hardware-design/` files changed.
+- Next: design a non-invasive timestamped observation to distinguish GPIO0 standby request from actual receiver output cessation and wake recovery; do not claim power-saving without current/output evidence.
