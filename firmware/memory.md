@@ -458,3 +458,14 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - New immutable report: `firmware/tests/stage-2/REPORT-2026-12-26-modem-at-diagnostic-preparation.md`.
 - Validation status: source and environment committed; compile NOT RUN; upload NOT RUN; AT response NOT TESTED; modem restart/recovery NOT TESTED; GNSS NOT STARTED.
 - Next operator step: fast-forward `main`, build/upload `stage-2-at-prereq`, open ESP USB serial at 115200 and preserve the full `AT`, `ATI`, `AT+SIMCOMATI` output. Do not use Modem-USB for ESP firmware upload. If AT does not answer, stop and review board revision/power sequence before any PWRKEY action.
+
+
+## Stage 2 modem power-up diagnostic update — 2026-12-27
+- Operator reports powering the LilyGO T-A7670X-S3 Standard through ESP-USB using a laptop USB 3.0 port and a 5V/2A adapter; DONE indicator is green, but NET and STATE remain off and the prior passive UART diagnostic returned no AT response.
+- Official LilyGO Standard-series `utilities.h` maps modem UART RX/TX GPIO5/GPIO4, DTR GPIO7, PWRKEY GPIO46, and power-save mode GPIO42. GPIO42 is documented as 1=power-save disabled, 0=enabled. Official ATdebug uses DTR LOW and a PWRKEY pulse LOW 100ms → HIGH 100ms → LOW for A7670-family devices.
+- Updated `stage-2-at-prereq` diagnostic to set GPIO42 HIGH, DTR GPIO7 LOW, and PWRKEY GPIO46 idle LOW. It probes AT up to 10 times before power-on; only after all fail, sends one 100ms PWRKEY pulse and waits 3s, then retries AT up to 10 times. If still no response, it stops without further power cycling. On AT success it requests ATI and AT+SIMCOMATI.
+- GPIO21 / RELAY_CTRL remains initialized LOW/OFF in main setup; no GNSS pins, reset, or ring signals are driven.
+- Firmware changes committed to GitHub:
+  - `firmware/src/app/modem_at_diagnostic.cpp`: commit `faaabd08e970bc9f22c193ec8f04dd15e513b4ab`
+  - `firmware/include/app/modem_at_diagnostic.hpp`: commit `46d5a3159cfaa06fe6c2b884e73ec192b5539005`
+- Build, upload, and physical execution of this revised diagnostic have NOT yet been performed/verified. Keep Stage 2 modem gate pending until the operator supplies the new serial log and LED observations.
