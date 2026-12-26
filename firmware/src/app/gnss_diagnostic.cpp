@@ -27,6 +27,19 @@ bool isRmc(const char* sentence) {
     return strstr(sentence, "RMC,") != nullptr;
 }
 
+size_t splitCsvFields(char* line, char* fields[], size_t capacity) {
+    if (line == nullptr || fields == nullptr || capacity == 0) return 0;
+    size_t count = 1;
+    fields[0] = line;
+    for (char* p = line; *p != '\\0' && count < capacity; ++p) {
+        if (*p == ',') {
+            *p = '\\0';
+            fields[count++] = p + 1;
+        }
+    }
+    return count;
+}
+
 } // namespace
 
 void GnssDiagnostic::begin() {
@@ -86,7 +99,7 @@ double GnssDiagnostic::parseCoordinate(const char* value, const char* hemisphere
 }
 
 void GnssDiagnostic::parseGga(char* sentence) {
-    // Copy into a local token buffer because strtok mutates the input line.
+    // Copy into a local token buffer because CSV tokenization modifies the local copy.
     char copy[128];
     strncpy(copy, sentence, sizeof(copy) - 1);
     copy[sizeof(copy) - 1] = '\0';
@@ -94,11 +107,7 @@ void GnssDiagnostic::parseGga(char* sentence) {
     if (star) *star = '\0';
 
     char* fields[16] = {};
-    size_t count = 0;
-    for (char* token = strtok(copy, ","); token && count < 16;
-         token = strtok(nullptr, ",")) {
-        fields[count++] = token;
-    }
+    const size_t count = splitCsvFields(copy, fields, 16);
     if (count < 10) return;
 
     ++ggaCount_;
@@ -127,11 +136,7 @@ void GnssDiagnostic::parseRmc(char* sentence) {
     if (star) *star = '\0';
 
     char* fields[16] = {};
-    size_t count = 0;
-    for (char* token = strtok(copy, ","); token && count < 16;
-         token = strtok(nullptr, ",")) {
-        fields[count++] = token;
-    }
+    const size_t count = splitCsvFields(copy, fields, 16);
     if (count < 10) return;
 
     ++rmcCount_;
