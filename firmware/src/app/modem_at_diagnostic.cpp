@@ -1,5 +1,7 @@
 #include "app/modem_at_diagnostic.hpp"
 
+#include <cstring>
+
 namespace fleet {
 namespace {
 constexpr uint8_t MODEM_RX_PIN = 5; // ESP32 RX <- modem TX
