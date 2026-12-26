@@ -294,3 +294,22 @@ Firmware source commits:
 - `2b87cf8d56f4bd261a32e8dbc9014faa9fc0c6aa` — output line-ending correction.
 
 **Status: IMPLEMENTED; build, upload and physical execution PENDING.** No hardware-design files changed. GPIO21 remains required LOW/OFF and the OEM starter relay path must remain physically disconnected.
+
+
+## 18. GNSS standby output observation — physical validation (2026-12-27)
+
+**PASS — NMEA output stopped during GPIO0 LOW request and resumed after GPIO0 HIGH request.** Immutable evidence: `REPORT-2026-12-27-gnss-standby-output-observation.md`.
+
+Operator's COM8 / 115200 log from `GNSS_STANDBY_OBSERVE` records:
+- Baseline, GPIO0 HIGH, 10 seconds: 120 NMEA sentences, 120 checksum-valid, 0 checksum-invalid, 10 GGA, 10 RMC, 10 PPS.
+- Standby request, GPIO0 LOW, 10 seconds: **0 NMEA, 0 GGA, 0 RMC**, and one PPS edge.
+- Wake request, GPIO0 HIGH, 20 seconds: 235 NMEA sentences, 234 checksum-valid, 1 checksum-invalid, 20 GGA, 19 RMC, 0 PPS.
+- Before the test, GNSS was VALID quality 1 with five satellites. During the LOW interval, output stopped. After HIGH was restored, NMEA/GGA/RMC output resumed.
+- No VALID position fix returned during the 20-second wake interval or the remainder of the supplied log; status became NO_FIX (first stale/invalid quality 1, then quality 0 / INVALID_NO_FIX, zero satellites). Therefore **output recovery PASS; valid-fix reacquisition PENDING**.
+- Heartbeat continued; firmware reported GPIO21 LOW/OFF. The observation itself issued no PWRKEY or RESET pulse. GPIO0 automatically returned HIGH and remained HIGH.
+
+This is strong behavioral evidence that GPIO0 LOW requests cessation of L76K output and GPIO0 HIGH requests output resumption on the tested assembly. It is **not** proof of a specified low-power state or measured power saving: no supply-current measurement was taken. The single PPS edge during LOW and zero PPS edges during the 20-second wake phase are recorded without inferring exact PPS transition timing.
+
+Next: keep GPIO0 HIGH, continue outdoor observation until a fresh VALID fix returns, and record elapsed recovery time if possible. If power-saving qualification is required, measure receiver/shield supply current at a defined point. Do not pulse PWRKEY/RESET or alter wiring for this follow-up without a separately reviewed test.
+
+GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains physically disconnected. No `hardware-design/` files changed.
