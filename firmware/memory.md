@@ -446,3 +446,15 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - No firmware source, PlatformIO environment, GPIO initialization, wiring or hardware-design files changed. No build/upload/physical test performed.
 - Stage 2 remains PREPARED with execution BLOCKED. GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter relay path disconnected.
 - Immutable record: `firmware/tests/stage-2/REPORT-2026-12-26-H799-architecture-identification.md`.
+
+
+### Stage 2 — passive modem AT prerequisite firmware prepared (2026-12-26)
+**Repository implementation committed; build/upload and physical modem response NOT YET TESTED.**
+- Official LilyGO Standard-series guide and `examples/ATdebug/utilities.h` confirm modem UART ESP32 RX GPIO5 / TX GPIO4, default baud 115200, and modem PWRKEY GPIO46. This diagnostic uses only the UART; it does not drive GPIO46.
+- Added `firmware/include/app/modem_at_diagnostic.hpp` and `firmware/src/app/modem_at_diagnostic.cpp`. The non-blocking diagnostic sends `AT` three times, then `ATI` and `AT+SIMCOMATI`, and prints raw responses to ESP USB Serial at 115200.
+- Added PlatformIO environment `stage-2-at-prereq`; existing `stage-0` and `stage-1` remain separate and unchanged in purpose.
+- No PWRKEY pulse, RESET, DTR, RING, GPS UART/PPS/wake GPIO, auto-baud scan, modem firmware update, SIM/network configuration or GNSS command is performed. If the modem is not already powered/responding, the probe stops; power sequencing must be separately reviewed before toggling controls.
+- GPIO21 / RELAY_CTRL remains forced LOW/OFF before peripheral initialization. OEM starter path remains disconnected. No `hardware-design/` changes.
+- New immutable report: `firmware/tests/stage-2/REPORT-2026-12-26-modem-at-diagnostic-preparation.md`.
+- Validation status: source and environment committed; compile NOT RUN; upload NOT RUN; AT response NOT TESTED; modem restart/recovery NOT TESTED; GNSS NOT STARTED.
+- Next operator step: fast-forward `main`, build/upload `stage-2-at-prereq`, open ESP USB serial at 115200 and preserve the full `AT`, `ATI`, `AT+SIMCOMATI` output. Do not use Modem-USB for ESP firmware upload. If AT does not answer, stop and review board revision/power sequence before any PWRKEY action.
