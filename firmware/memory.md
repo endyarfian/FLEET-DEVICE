@@ -512,3 +512,12 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - Exact TTFF cannot be calculated because no receiver power-on/start timestamp was supplied. A deliberate loss-of-fix/reacquisition test remains NOT TESTED. Modem AT responsiveness after stopping GNSS remains NOT TESTED. Physical GPIO21 relay voltage/contact state was not measured; the log only reports the firmware command remains forced LOW/OFF.
 - Immutable report: `firmware/tests/stage-2/REPORT-2026-12-27-outdoor-gnss-fix.md`; Stage 2 README updated.
 - Safety: GPIO21 / RELAY_CTRL must remain LOW/OFF; OEM starter relay path remains physically disconnected. No hardware-design changes.
+
+
+### Stage 2 — GNSS reconnect / post-restart recovery observation (2026-12-27)
+- Operator log showed valid quality-1 GPS fixes before COM8 serial disconnect; after reconnect, diagnostic banner reappeared and counters restarted at low values. This suggests MCU/diagnostic restart, but cause is unknown and must not be attributed to GNSS.
+- After apparent restart, receiver reported NO_FIX then recovered to repeated GGA quality-1 fixes with 5–7 satellites; PPS counter increased to 18. Last supplied coordinate: `-7.614169, 110.374291`.
+- Recovery after apparent restart: OBSERVED. Deliberate signal-loss/reacquisition remains NOT TESTED because no controlled RF/antenna interruption was performed.
+- One intermediate GGA quality 6 sample is estimated/dead reckoning, not ordinary GPS fix; firmware must distinguish it from quality 1. Review GNSS fix classification before further qualification.
+- Immutable evidence: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-reconnect-observation.md`; Stage 2 README updated.
+- COM8 error cause remains unknown. Physical relay voltage/contact state not measured; OEM starter relay path remains physically disconnected.
