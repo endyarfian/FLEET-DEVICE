@@ -34,7 +34,7 @@ Controlled diagnostic prepared (not yet physically validated):
 Required evidence:
 1. Exact LilyGO board PCB revision and exact modem SKU recorded from the module marking/order record.
 2. LTE antenna and SIM setup recorded; ESP USB is distinguished from Modem-USB.
-3. Modem UART responds repeatably to `AT` using the passive probe.
+3. Modem UART responds repeatably to `AT` before or after the guarded one-time power-up sequence.
 4. `ATI` / `AT+SIMCOMATI` output identifies the installed modem SKU and firmware.
 5. Verify the guarded PWRKEY power-up sequence and record the post-power-up AT response.
 6. After the initial read-only probe, perform a separately reviewed controlled modem restart/recovery test; do not combine it with this first probe.
