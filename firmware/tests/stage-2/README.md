@@ -313,3 +313,25 @@ This is strong behavioral evidence that GPIO0 LOW requests cessation of L76K out
 Next: keep GPIO0 HIGH, continue outdoor observation until a fresh VALID fix returns, and record elapsed recovery time if possible. If power-saving qualification is required, measure receiver/shield supply current at a defined point. Do not pulse PWRKEY/RESET or alter wiring for this follow-up without a separately reviewed test.
 
 GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains physically disconnected. No `hardware-design/` files changed.
+
+
+## 19. GNSS wake valid-fix reacquisition — follow-up (2026-12-27)
+
+**PASS — fresh quality-1 position fix reacquired after GPIO0 HIGH wake request. PPS wake recovery remains NOT OBSERVED.** Immutable evidence: `REPORT-2026-12-27-gnss-wake-reacquisition-follow-up.md`.
+
+The operator continued the same COM8 / 115200 session after the 20-second wake observation:
+- NMEA output continued at approximately 60 sentences per 5-second status interval.
+- At 01:37:17, GGA quality 1 was fresh but RMC was stale/inactive; the parser correctly retained NO_FIX.
+- At 01:37:22 and 01:37:27, quality 6 (estimated/dead reckoning) was correctly rejected.
+- At 01:37:32.750, a fresh `VALID quality=1` fix returned with 6 satellites at latitude `-7.614101`, longitude `110.374183`; another VALID quality-1 report followed at 01:37:37.750.
+- Wake request began at 01:35:08.733; first subsequent VALID fix appeared about 144 seconds later. This is the observed recovery interval in this session, not a guaranteed TTFF.
+- PPS counter remained 23 from 01:35:02 through 01:37:37; no post-wake PPS edge was observed, including after valid fixes returned.
+
+Updated Stage 2 classification:
+- GPIO0 LOW / NMEA output cessation: PASS.
+- GPIO0 HIGH / NMEA output recovery: PASS.
+- Valid quality-1 fix reacquisition after wake: PASS (observed after approximately 144 s).
+- PPS wake recovery: NOT OBSERVED; investigate separately.
+- Verified low-power entry / current reduction: NOT TESTED; no current measurement.
+
+The missing PPS cause is not established. Review the PPS signal path, board routing and edge-detection implementation against vendor documentation before further physical testing. Keep GPIO0 HIGH; do not issue PWRKEY/RESET pulses or alter wiring as part of this follow-up. GPIO21 remains LOW/OFF and OEM starter relay path remains physically disconnected. No `hardware-design/` files changed.
