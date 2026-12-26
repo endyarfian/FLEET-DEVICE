@@ -1,0 +1,43 @@
+#pragma once
+
+#include <Arduino.h>
+
+namespace fleet {
+
+class GnssDiagnostic {
+public:
+    void begin();
+    void update();
+
+private:
+    void consumeByte(char value);
+    void processSentence(char* sentence);
+    bool validateChecksum(const char* sentence) const;
+    void parseGga(char* sentence);
+    void parseRmc(char* sentence);
+    static double parseCoordinate(const char* value, const char* hemisphere);
+    void printStatus(uint32_t now);
+
+    char line_[128] = {};
+    size_t lineLength_ = 0;
+    uint32_t sentencesSeen_ = 0;
+    uint32_t checksumPass_ = 0;
+    uint32_t checksumFail_ = 0;
+    uint32_t ggaCount_ = 0;
+    uint32_t rmcCount_ = 0;
+    uint32_t lastStatusAt_ = 0;
+    uint32_t lastGgaAt_ = 0;
+    uint32_t lastActiveRmcAt_ = 0;
+    uint32_t ppsCount_ = 0;
+    bool previousPpsLevel_ = false;
+    bool ggaFix_ = false;
+    bool rmcActive_ = false;
+    uint8_t fixQuality_ = 0;
+    uint8_t satellites_ = 0;
+    double latitude_ = 0.0;
+    double longitude_ = 0.0;
+    char utcTime_[16] = {};
+    char utcDate_[16] = {};
+};
+
+} // namespace fleet
