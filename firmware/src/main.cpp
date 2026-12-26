@@ -5,6 +5,8 @@
 
 #if defined(FLEET_STAGE_1_TFT)
 #include "app/display_manager.hpp"
+#elif defined(FLEET_STAGE_2_AT_PREREQ)
+#include "app/modem_at_diagnostic.hpp"
 #endif
 
 namespace {
@@ -31,6 +33,8 @@ constexpr uint32_t USB_CDC_WAIT_TIMEOUT_MS = 5000;
 
 #if defined(FLEET_STAGE_1_TFT)
 fleet::DisplayManager displayManager;
+#elif defined(FLEET_STAGE_2_AT_PREREQ)
+fleet::ModemAtDiagnostic modemAtDiagnostic;
 #endif
 
 void printInputState(const char* label, bool active) {
@@ -53,6 +57,8 @@ void printStartupReport() {
     Serial.println("Target: LilyGO T-A7670X-S3 Standard");
 #if defined(FLEET_STAGE_1_TFT)
     Serial.println("Mode: STAGE 1 — TFT RUNTIME AUTO-DETECT");
+#elif defined(FLEET_STAGE_2_AT_PREREQ)
+    Serial.println("Mode: STAGE 2 — PASSIVE MODEM AT PREREQUISITE");
 #else
     Serial.println("Mode: SAFE INPUT MONITOR");
 #endif
@@ -102,6 +108,8 @@ void setup() {
         displayManager.renderDiagnosticPattern();
     }
     displayManager.printDiagnosticReport();
+#elif defined(FLEET_STAGE_2_AT_PREREQ)
+    modemAtDiagnostic.begin();
 #else
     Serial.println("[MODE] SAFE INPUT MONITOR");
 #endif
@@ -116,6 +124,10 @@ void loop() {
     monitorInputs();
 
     const uint32_t now = millis();
+
+#if defined(FLEET_STAGE_2_AT_PREREQ)
+    modemAtDiagnostic.update();
+#endif
 
 #if defined(FLEET_STAGE_1_TFT)
     if (startupReportsRemaining > 0 &&
@@ -146,6 +158,8 @@ void loop() {
         lastHeartbeatAt = now;
 #if defined(FLEET_STAGE_1_TFT)
         Serial.println("[HEARTBEAT] stage-1 TFT runtime test running; relay remains OFF");
+#elif defined(FLEET_STAGE_2_AT_PREREQ)
+        Serial.println("[HEARTBEAT] stage-2 modem AT prerequisite running; relay remains OFF");
 #else
         Serial.println("[HEARTBEAT] diagnostic loop running; relay remains OFF");
 #endif
