@@ -272,3 +272,25 @@ The operator supplied three sequential diagnostic results:
 Interpretation: modem AT/ATI is independent of the tested GPIO0 standby request in this state. The earlier AT failure is most consistent with the modem not yet having completed its PWRKEY startup/readiness sequence. This does not prove L76K low-power current reduction or actual cessation of NMEA output during standby; those remain NOT TESTED. It also does not prove LTE registration/data service or a controlled modem restart/recovery.
 
 The one-shot wake command must not be repeated within the same boot. Keep GPIO21 LOW/OFF and the OEM starter relay path physically disconnected. No hardware-design changes.
+
+
+## 17. Non-blocking GNSS standby output observation — firmware command added
+
+A new one-shot USB serial command, `GNSS_STANDBY_OBSERVE`, is implemented in `stage-2-gnss` to observe receiver output continuously while the GPIO0 wake request changes. This avoids the prior synchronous AT test's blind interval.
+
+Procedure when physically validating:
+- Wait for GNSS `VALID` outdoors with a clear sky view before issuing the command.
+- Send `GNSS_STANDBY_OBSERVE` through the ESP USB Serial Monitor (not PowerShell).
+- Firmware records a 10-second baseline with GPIO0 HIGH, a 10-second standby-request interval with GPIO0 LOW, then a 20-second wake-request interval with GPIO0 HIGH.
+- NMEA parsing, checksum validation, GGA/RMC counters, PPS edge counting, and the normal loop continue during all phases. The modem UART is not reconfigured or used by this observation.
+- At each phase end, firmware prints interval deltas for NMEA, checksum-valid/invalid, GGA, RMC and PPS.
+- GPIO0 remains HIGH after completion. The command is one-shot per boot. Do not power off/reset while GPIO0 is LOW; the observation automatically restores HIGH after the 10-second LOW interval.
+
+**Important interpretation limit:** cessation/resumption of NMEA/PPS is evidence of output behavior in response to the GPIO0 request, not a measurement of current and not independent proof of a specified low-power state. No standby current or supply measurement is included.
+
+Firmware source commits:
+- `fd47ad5d991f91768500857eb29eafd7b649d270` — non-blocking observation state machine.
+- `a4c75718282db1fddfa0f47ad68935193aac688e` — state declarations.
+- `2b87cf8d56f4bd261a32e8dbc9014faa9fc0c6aa` — output line-ending correction.
+
+**Status: IMPLEMENTED; build, upload and physical execution PENDING.** No hardware-design files changed. GPIO21 remains required LOW/OFF and the OEM starter relay path must remain physically disconnected.
