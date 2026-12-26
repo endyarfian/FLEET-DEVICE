@@ -564,3 +564,15 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - Source commits: `fd47ad5d991f91768500857eb29eafd7b649d270` (state machine), `a4c75718282db1fddfa0f47ad68935193aac688e` (header), `2b87cf8d56f4bd261a32e8dbc9014faa9fc0c6aa` (format line ending). Stage 2 README section 17 updated in `281ec52f8629d3552a612dc08a3dcff941f2c997`.
 - Build, upload and physical execution are PENDING; do not claim test PASS until operator supplies output. No `hardware-design/` files changed.
 - Test outdoors with clear sky and wait for VALID before issuing command. Do not power off/reset while GPIO0 is LOW. GPIO21 remains LOW/OFF; OEM starter relay path remains physically disconnected.
+
+
+### Stage 2 — physical GNSS standby output observation (2026-12-27)
+- Operator executed `GNSS_STANDBY_OBSERVE` outdoors after a VALID quality-1 fix with five satellites.
+- Baseline GPIO0 HIGH / 10 s: 120 NMEA, 120 checksum-valid, 0 bad, 10 GGA, 10 RMC, 10 PPS.
+- GPIO0 LOW standby request / 10 s: 0 NMEA, 0 GGA, 0 RMC; one PPS edge.
+- GPIO0 HIGH wake request / 20 s: 235 NMEA, 234 checksum-valid, 1 bad, 20 GGA, 19 RMC, 0 PPS. Thus output cessation during LOW and output resumption after HIGH are physically observed on this assembly.
+- A fresh VALID fix did not return during the 20-second wake interval or subsequent supplied log. Output recovery PASS; valid-fix reacquisition after wake remains PENDING. Do not infer a receiver fault from this alone; continue outdoor observation and record recovery time.
+- No supply-current measurement was taken. The test demonstrates GPIO0-related output behavior, not verified low-power state or quantified power saving. One PPS edge occurred during LOW; no PPS edge occurred during the wake interval.
+- Firmware reported GPIO21 LOW/OFF; heartbeat continued; no PWRKEY/RESET pulse was issued by this command; GPIO0 automatically returned HIGH. OEM starter relay path remains physically disconnected.
+- Immutable physical report: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-standby-output-observation.md`; Stage 2 README section 18 updated.
+- No `hardware-design/` changes. Next: keep GPIO0 HIGH and wait outdoors for a fresh VALID fix; if power-saving qualification is required, measure receiver/shield supply current at a defined point.
