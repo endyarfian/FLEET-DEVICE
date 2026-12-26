@@ -257,3 +257,18 @@ This physically validates the key quality-6 rejection and quality-1 acceptance b
 The repeated startup banner in the excerpt is expected: `main.cpp` intentionally prints five startup reports at 2-second intervals. It is not evidence by itself of repeated resets.
 
 **Next test:** controlled GNSS standby/stop followed by modem AT responsiveness. Before implementing a test command, verify the external shield's GPIO0 wake behavior and avoid toggling it casually; GPIO0 is an ESP32-S3 strapping pin. GPIO21 remains forced LOW/OFF and the OEM starter relay path must remain physically disconnected.
+
+
+## 16. GNSS standby request and modem AT interaction (2026-12-27)
+
+**PASS — modem AT and ATI remain responsive while GPIO0 is LOW requesting external L76K standby.** Immutable evidence: `REPORT-2026-12-27-gnss-standby-modem-at-interaction.md`.
+
+The operator supplied three sequential diagnostic results:
+
+1. With GPIO0 HIGH and GNSS VALID, `MODEM_AT_LIVE_TEST` returned no AT response. GNSS continued receiving valid quality-1 fixes.
+2. `MODEM_AT_WAKE_TEST` sent one LilyGO vendor PWRKEY sequence (LOW 100 ms → HIGH 100 ms → LOW), then AT succeeded on attempt 4 and ATI identified SIMCOM A7670G-LLSE, V1.11.2. A `+CPIN: READY` unsolicited message appeared before AT success. GNSS remained live and later reported VALID.
+3. With the modem already responsive, `GNSS_AT_TEST` asserted GPIO0 LOW, waited 1.2 seconds, then AT and ATI both returned OK without another PWRKEY or any RESET pulse. GPIO0 was restored HIGH. The following GNSS report was VALID quality 1 with 7 satellites; counters showed 1,432 sentences, 1,429 checksum-valid, 3 checksum-invalid, GGA 119, RMC 119, PPS 91.
+
+Interpretation: modem AT/ATI is independent of the tested GPIO0 standby request in this state. The earlier AT failure is most consistent with the modem not yet having completed its PWRKEY startup/readiness sequence. This does not prove L76K low-power current reduction or actual cessation of NMEA output during standby; those remain NOT TESTED. It also does not prove LTE registration/data service or a controlled modem restart/recovery.
+
+The one-shot wake command must not be repeated within the same boot. Keep GPIO21 LOW/OFF and the OEM starter relay path physically disconnected. No hardware-design changes.
