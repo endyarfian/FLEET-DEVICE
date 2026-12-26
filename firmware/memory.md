@@ -501,3 +501,14 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - The GNSS firmware therefore assumes the factory-default external GPS routing. Do not enable modem hardware flow control on GPIO48/GPIO45. Only a board previously modified for RTS/CTS needs its solder-pad configuration restored.
 - The guide marks GPIO0 and GPIO45 as ESP32-S3 strapping pins. Firmware configures GPIO0 wake and Serial2 only after startup; this follows the vendor external GPS shield example. Preserve the attached shield's original hardware configuration.
 - NMEA CSV parsing was hardened to preserve empty fields, which occur in no-fix NMEA sentences; GGA/RMC field positions remain correct when optional fields are blank.
+
+
+### Stage 2 — external L76K outdoor position fix PASS (2026-12-27)
+- Operator supplied outdoor GNSS serial evidence showing transition from `NO_FIX` to repeated `VALID` reports.
+- First visible valid report: GGA quality 1, 8 satellites, latitude `-7.614384`, longitude `110.374043`, UTC `174103.000`, date `261226`.
+- Subsequent samples maintained 8–9 satellites. Across the supplied valid samples, latitude ranged `-7.614391..-7.614318`, longitude ranged `110.373993..110.374081`; this small variation is consistent with normal GNSS position variation.
+- PPS counter increased from 1 to 36. At the last supplied sample: 2,750 NMEA sentences, 2,749 checksum-valid, 1 checksum-invalid, 259 GGA and 259 RMC.
+- NMEA reception, outdoor acquisition, position fields, active RMC/fresh GGA, PPS detection, and repeated valid fix during the supplied excerpt are accepted PASS.
+- Exact TTFF cannot be calculated because no receiver power-on/start timestamp was supplied. A deliberate loss-of-fix/reacquisition test remains NOT TESTED. Modem AT responsiveness after stopping GNSS remains NOT TESTED. Physical GPIO21 relay voltage/contact state was not measured; the log only reports the firmware command remains forced LOW/OFF.
+- Immutable report: `firmware/tests/stage-2/REPORT-2026-12-27-outdoor-gnss-fix.md`; Stage 2 README updated.
+- Safety: GPIO21 / RELAY_CTRL must remain LOW/OFF; OEM starter relay path remains physically disconnected. No hardware-design changes.
