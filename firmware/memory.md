@@ -554,3 +554,13 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - Immutable report: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-standby-modem-at-interaction.md`; Stage 2 README section 16 updated.
 - Do not repeat the one-shot PWRKEY command within the same boot. GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains physically disconnected. No `hardware-design/` files changed.
 - Next: design a non-invasive timestamped observation to distinguish GPIO0 standby request from actual receiver output cessation and wake recovery; do not claim power-saving without current/output evidence.
+
+
+### Stage 2 — non-blocking GNSS standby output observation command implemented (2026-12-27)
+- Added one-shot USB serial command `GNSS_STANDBY_OBSERVE` to `stage-2-gnss`.
+- The command is a non-blocking state machine: 10 s GPIO0 HIGH baseline, 10 s GPIO0 LOW standby request, then 20 s GPIO0 HIGH wake request. GNSS UART parsing, NMEA checksum validation, GGA/RMC counters, PPS edge counting, heartbeat and main loop continue throughout; modem UART is not touched.
+- Each phase reports interval deltas for NMEA, checksum-valid/invalid, GGA, RMC and PPS. GPIO0 automatically returns HIGH after the LOW interval and remains HIGH at completion. Command is one-shot per boot.
+- This avoids the synchronous blind interval in the earlier GNSS_AT_TEST. Output cessation/resumption can support a behavioral observation but cannot prove current reduction or a specified low-power state.
+- Source commits: `fd47ad5d991f91768500857eb29eafd7b649d270` (state machine), `a4c75718282db1fddfa0f47ad68935193aac688e` (header), `2b87cf8d56f4bd261a32e8dbc9014faa9fc0c6aa` (format line ending). Stage 2 README section 17 updated in `281ec52f8629d3552a612dc08a3dcff941f2c997`.
+- Build, upload and physical execution are PENDING; do not claim test PASS until operator supplies output. No `hardware-design/` files changed.
+- Test outdoors with clear sky and wait for VALID before issuing command. Do not power off/reset while GPIO0 is LOW. GPIO21 remains LOW/OFF; OEM starter relay path remains physically disconnected.
