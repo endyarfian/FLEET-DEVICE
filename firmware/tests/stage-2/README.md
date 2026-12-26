@@ -335,3 +335,28 @@ Updated Stage 2 classification:
 - Verified low-power entry / current reduction: NOT TESTED; no current measurement.
 
 The missing PPS cause is not established. Review the PPS signal path, board routing and edge-detection implementation against vendor documentation before further physical testing. Keep GPIO0 HIGH; do not issue PWRKEY/RESET pulses or alter wiring as part of this follow-up. GPIO21 remains LOW/OFF and OEM starter relay path remains physically disconnected. No `hardware-design/` files changed.
+
+
+## 20. PPS wake investigation — interrupt capture and GSA fix-dimension telemetry
+
+The previous physical run showed NMEA/GGA/RMC output and a valid quality-1 fix returning after GPIO0 HIGH, but the PPS counter did not advance. Code review found that the original firmware polled GPIO17 with `digitalRead()` in the main loop and counted LOW-to-HIGH transitions. This differed from LilyGO's official T-A7670X-S3 external-GPS example, which configures GPIO17 as INPUT and attaches a RISING interrupt.
+
+The diagnostic firmware has now been updated:
+- GPIO17 PPS capture uses `attachInterrupt(digitalPinToInterrupt(17), ..., RISING)`, matching the vendor example. The ISR only increments a volatile 32-bit counter; the main loop snapshots it for reporting.
+- NMEA GSA sentences are now parsed. Status output reports GSA count, `GSA_DIM=NO_FIX|2D|3D|UNKNOWN`, and whether GSA data is fresh. This distinguishes a position solution from the reported 2D/3D fix dimension; GSA telemetry does not change the existing GGA+RMC VALID gate.
+- Status output now includes `PPS_LEVEL=0|1` as a sampled instantaneous GPIO17 level in addition to the interrupt edge count.
+- No PPS configuration/write command is sent to the L76K. No PWRKEY, RESET, GPIO0 standby transition, or wiring change is part of this diagnostic refinement.
+
+Reference basis:
+- LilyGO T-A7670X-S3 Standard pin map identifies GPS PPS as GPIO17 and external GPS shield wake as GPIO0.
+- LilyGO's official `S3_StandardSeries_External_GPS_Shield` example uses `pinMode(MODEM_GPS_PPS_PIN, INPUT)` and `attachInterrupt(..., RISING)`.
+- Quectel L76K hardware design specifies a 100 ms 1PPS time-pulse width and identifies the module's 1PPS pin.
+- Quectel L76K protocol specification lists GSA among the default NMEA standard messages.
+
+References:
+- https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/blob/main/docs/en/esp32s3/a7670x-s3-standard/README.MD
+- https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/blob/main/examples/S3_StandardSeries_External_GPS_Shield/S3_StandardSeries_External_GPS_Shield.ino
+- https://files.waveshare.com/upload/d/db/Quectel_L76K_Hardware_Design_V1.0.pdf
+- https://uelectronics.com/wp-content/uploads/2026/01/Quectel_L76K_GNSS_Protocol_Specification_V1.1.pdf
+
+**Status: CODE IMPLEMENTED; build, upload and physical validation PENDING.** This is a diagnostic improvement, not a claim that PPS hardware recovery is fixed. If the interrupt count remains zero while GSA_DIM=3D and a valid fix is present, next isolate GPIO17 electrical level/routing and compare against the module's 1PPS output. No `hardware-design/` files changed. GPIO21 remains LOW/OFF; OEM starter relay path remains physically disconnected.
