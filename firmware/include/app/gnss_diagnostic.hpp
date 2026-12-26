@@ -20,6 +20,9 @@ private:
     bool readModemResponse(char* response, size_t capacity, uint32_t timeoutMs);
     void runModemAtTest(bool requestGnssStandby);
     void runModemAtWakeTest();
+    void startStandbyObservation();
+    void updateStandbyObservation(uint32_t now);
+    void printStandbyPhase(const char* phase, uint32_t now);
 
     char line_[128] = {};
     char usbCommand_[32] = {};
@@ -27,6 +30,15 @@ private:
     bool standbyAtTestRun_ = false;
     bool liveAtTestRun_ = false;
     bool wakeAtTestRun_ = false;
+    uint8_t standbyObservationState_ = 0;
+    uint32_t standbyObservationStartedAt_ = 0;
+    uint32_t standbyPhaseStartedAt_ = 0;
+    uint32_t standbyPhaseStartSentences_ = 0;
+    uint32_t standbyPhaseStartChecksumPass_ = 0;
+    uint32_t standbyPhaseStartChecksumFail_ = 0;
+    uint32_t standbyPhaseStartPps_ = 0;
+    uint32_t standbyPhaseStartGga_ = 0;
+    uint32_t standbyPhaseStartRmc_ = 0;
     size_t lineLength_ = 0;
     uint32_t sentencesSeen_ = 0;
     uint32_t checksumPass_ = 0;
