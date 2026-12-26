@@ -251,20 +251,35 @@ bool GnssDiagnostic::readModemResponse(char* response, size_t capacity, uint32_t
     return strstr(response, "OK") != nullptr;
 }
 
-void GnssDiagnostic::runGnssStandbyAtTest() {
-    if (standbyAtTestRun_) {
-        Serial.println("[GNSS-AT][INFO] One-shot test already ran; GPIO0 was restored HIGH.");
-        return;
+void GnssDiagnostic::runModemAtTest(bool requestGnssStandby) {
+    if (requestGnssStandby) {
+        if (standbyAtTestRun_) {
+            Serial.println("[GNSS-AT][INFO] One-shot standby test already ran; GPIO0 was restored HIGH.");
+            return;
+        }
+        standbyAtTestRun_ = true;
+        Serial.println();
+        Serial.println("[GNSS-AT] Controlled GNSS standby + modem UART test starting.");
+    } else {
+        if (liveAtTestRun_) {
+            Serial.println("[MODEM-AT][INFO] One-shot live-GNSS baseline test already ran.");
+            return;
+        }
+        liveAtTestRun_ = true;
+        Serial.println();
+        Serial.println("[MODEM-AT] Live-GNSS baseline + modem UART test starting.");
     }
-    standbyAtTestRun_ = true;
-    Serial.println();
-    Serial.println("[GNSS-AT] Controlled GNSS standby + modem UART test starting.");
-    Serial.println("[GNSS-AT][SAFETY] Do NOT power off or reset during this short test.");
-    Serial.println("[GNSS-AT][SAFETY] GPIO21 remains LOW/OFF. No PWRKEY or RESET pulse.");
 
-    digitalWrite(GPS_SHIELD_WAKE_PIN, LOW);
-    Serial.println("[GNSS-AT] GPIO0=LOW; requesting L76K standby.");
-    delay(GNSS_STANDBY_SETTLE_MS);
+    Serial.println("[MODEM-AT][SAFETY] Do NOT power off or reset during this short test.");
+    Serial.println("[MODEM-AT][SAFETY] GPIO21 remains LOW/OFF. No PWRKEY or RESET pulse.");
+
+    if (requestGnssStandby) {
+        digitalWrite(GPS_SHIELD_WAKE_PIN, LOW);
+        Serial.println("[GNSS-AT] GPIO0=LOW; requesting L76K standby.");
+        delay(GNSS_STANDBY_SETTLE_MS);
+    } else {
+        Serial.println("[MODEM-AT] GPIO0 remains HIGH; L76K stays awake for baseline.");
+    }
 
     Serial1.begin(MODEM_BAUD, SERIAL_8N1, MODEM_UART_RX_PIN, MODEM_UART_TX_PIN);
     Serial1.setTimeout(10);
@@ -291,24 +306,30 @@ void GnssDiagnostic::runGnssStandbyAtTest() {
     }
 
     Serial1.end();
-    digitalWrite(GPS_SHIELD_WAKE_PIN, HIGH);
-    Serial.println("[GNSS-AT] GPIO0=HIGH; external L76K wake requested again.");
-    Serial.println("[GNSS-AT] Allow NMEA and a fresh outdoor fix to resume.");
-    Serial.printf("[GNSS-AT][SUMMARY] AT=%s ATI=%s; no modem power-key/reset sequence used.\n",
+    if (requestGnssStandby) {
+        digitalWrite(GPS_SHIELD_WAKE_PIN, HIGH);
+        Serial.println("[GNSS-AT] GPIO0=HIGH; external L76K wake requested again.");
+        Serial.println("[GNSS-AT] Allow NMEA and a fresh outdoor fix to resume.");
+    } else {
+        Serial.println("[MODEM-AT] GPIO0 stayed HIGH; GNSS was not intentionally interrupted.");
+    }
+    Serial.printf("[MODEM-AT][SUMMARY] mode=%s AT=%s ATI=%s; no modem power-key/reset sequence used.\n",
+                  requestGnssStandby ? "GNSS_STANDBY" : "GNSS_LIVE",
                   atOk ? "PASS" : "FAIL", atiOk ? "PASS" : (atOk ? "FAIL" : "NOT_RUN"));
 }
-
 void GnssDiagnostic::update() {
     while (Serial.available()) {
         const char value = static_cast<char>(Serial.read());
         if (value == '\r') continue;
         if (value == '\n') {
             usbCommand_[usbCommandLength_] = '\0';
-            if (strcmp(usbCommand_, "GNSS_AT_TEST") == 0) {
-                runGnssStandbyAtTest();
+            if (strcmp(usbCommand_, "MODEM_AT_LIVE_TEST") == 0) {
+                runModemAtTest(false);
+            } else if (strcmp(usbCommand_, "GNSS_AT_TEST") == 0) {
+                runModemAtTest(true);
             } else if (usbCommandLength_ > 0) {
                 Serial.printf("[COMMAND] Unknown command: %s\n", usbCommand_);
-                Serial.println("[COMMAND] Supported: GNSS_AT_TEST");
+                Serial.println("[COMMAND] Supported: MODEM_AT_LIVE_TEST, GNSS_AT_TEST");
             }
             usbCommandLength_ = 0;
         } else if (usbCommandLength_ < sizeof(usbCommand_) - 1) {
