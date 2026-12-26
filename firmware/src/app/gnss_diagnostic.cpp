@@ -26,12 +26,33 @@ constexpr uint32_t GNSS_STANDBY_SETTLE_MS = 1200;
 constexpr uint32_t MODEM_AT_TIMEOUT_MS = 2000;
 constexpr uint32_t MODEM_ATI_TIMEOUT_MS = 3500;
 
+// Match LilyGO's official external-GPS example: count PPS on a hardware
+// rising-edge interrupt rather than polling digitalRead() in the main loop.
+volatile uint32_t gpsPpsInterruptCount = 0;
+
+void IRAM_ATTR onGpsPpsRisingEdge() {
+    ++gpsPpsInterruptCount;
+}
+
 bool isGga(const char* sentence) {
     return strstr(sentence, "GGA,") != nullptr;
 }
 
 bool isRmc(const char* sentence) {
     return strstr(sentence, "RMC,") != nullptr;
+}
+
+bool isGsa(const char* sentence) {
+    return strstr(sentence, "GSA,") != nullptr;
+}
+
+const char* fixDimensionLabel(uint8_t dimension) {
+    switch (dimension) {
+        case 1: return "NO_FIX";
+        case 2: return "2D";
+        case 3: return "3D";
+        default: return "UNKNOWN";
+    }
 }
 
 // NMEA GGA quality 1-5 represent positioning fixes. Quality 6 is
@@ -84,7 +105,9 @@ void GnssDiagnostic::begin() {
     digitalWrite(GPS_SHIELD_WAKE_PIN, HIGH);
 
     pinMode(GPS_PPS_PIN, INPUT);
-    previousPpsLevel_ = digitalRead(GPS_PPS_PIN);
+    gpsPpsInterruptCount = 0;
+    ppsCount_ = 0;
+    attachInterrupt(digitalPinToInterrupt(GPS_PPS_PIN), onGpsPpsRisingEdge, RISING);
 
     Serial2.begin(GPS_BAUD, SERIAL_8N1, GPS_UART_RX_PIN, GPS_UART_TX_PIN);
     Serial2.setTimeout(10);
@@ -96,7 +119,8 @@ void GnssDiagnostic::begin() {
                   static_cast<unsigned long>(GPS_BAUD));
     Serial.println("[GNSS] GPIO0=HIGH (external shield awake); GPIO17=PPS input.");
     Serial.println("[GNSS] Modem DTR=LOW; power-save GPIO42=HIGH; PWRKEY/RESET untouched.");
-    Serial.println("[GNSS] NMEA checksum and GGA/RMC fix validation enabled.");
+    Serial.println("[GNSS] NMEA checksum and GGA/RMC fix validation enabled; GSA 2D/3D mode observed.");
+    Serial.println("[GNSS] PPS counting uses GPIO17 rising-edge interrupt, matching LilyGO vendor example.");
     Serial.println("[SAFETY] GPIO21 RELAY_CTRL remains forced LOW/OFF.");
 }
 
@@ -156,6 +180,24 @@ void GnssDiagnostic::parseGga(char* sentence) {
     lastGgaAt_ = millis();
 }
 
+void GnssDiagnostic::parseGsa(char* sentence) {
+    char copy[128];
+    strncpy(copy, sentence, sizeof(copy) - 1);
+    copy[sizeof(copy) - 1] = '\0';
+    char* star = strchr(copy, '*');
+    if (star) *star = '\0';
+
+    char* fields[20] = {};
+    const size_t count = splitCsvFields(copy, fields, 20);
+    if (count < 3) return;
+
+    const int dimension = atoi(fields[2]);
+    fixDimension_ = dimension >= 1 && dimension <= 3
+        ? static_cast<uint8_t>(dimension) : 0;
+    ++gsaCount_;
+    lastGsaAt_ = millis();
+}
+
 void GnssDiagnostic::parseRmc(char* sentence) {
     char copy[128];
     strncpy(copy, sentence, sizeof(copy) - 1);
@@ -183,6 +225,7 @@ void GnssDiagnostic::processSentence(char* sentence) {
 
     if (isGga(sentence)) parseGga(sentence);
     else if (isRmc(sentence)) parseRmc(sentence);
+    else if (isGsa(sentence)) parseGsa(sentence);
 }
 
 void GnssDiagnostic::consumeByte(char value) {
@@ -217,7 +260,11 @@ void GnssDiagnostic::printStatus(uint32_t now) {
                   static_cast<unsigned long>(checksumFail_),
                   static_cast<unsigned long>(ggaCount_),
                   static_cast<unsigned long>(rmcCount_),
-                  static_cast<unsigned long>(ppsCount_));
+                  static_cast<unsigned long>(gsaCount_),
+                  fixDimensionLabel(fixDimension_),
+                  gsaFresh ? "YES" : "NO",
+                  static_cast<unsigned long>(ppsCount_),
+                  ppsLevel);
     if (fix) {
         Serial.printf("[GNSS][FIX] VALID quality=%u satellites=%u lat=%.6f lon=%.6f UTC=%s date=%s\n",
                       fixQuality_, satellites_, latitude_, longitude_,
@@ -495,9 +542,8 @@ void GnssDiagnostic::update() {
         if (value >= 0) consumeByte(static_cast<char>(value));
     }
 
-    const bool ppsLevel = digitalRead(GPS_PPS_PIN);
-    if (ppsLevel && !previousPpsLevel_) ++ppsCount_;
-    previousPpsLevel_ = ppsLevel;
+    // Read the ISR counter once per loop. A 32-bit aligned read is atomic on ESP32.
+    ppsCount_ = gpsPpsInterruptCount;
 
     const uint32_t now = millis();
     updateStandbyObservation(now);
