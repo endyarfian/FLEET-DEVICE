@@ -1,6 +1,6 @@
 # Stage 2 — GPS / GNSS Validation
 
-**Status: modem AT prerequisite PASS (2026-12-27); external L76K identified in operator photo; GNSS diagnostic firmware IMPLEMENTED. Build/upload and physical tests remain PENDING.**
+**Status: modem AT prerequisite PASS; indoor NMEA reception PASS; outdoor L76K position acquisition PASS; recovery after manual power cycle OBSERVED. Updated GGA quality classification committed; build/upload of the correction and modem AT after GNSS stop remain PENDING.**
 
 ## 1. Objective
 
@@ -191,7 +191,7 @@ Implementation details and validation boundary are recorded in `REPORT-2026-12-2
 - GPIO42 HIGH and DTR GPIO7 LOW preserve the accepted modem awake/power configuration. No PWRKEY or RESET pulse.
 - NMEA checksum validation plus GGA/RMC parsing. A fix is VALID only with a fresh valid GGA and fresh active RMC; stale data is NO_FIX.
 - Status every 5 seconds. Indoor no-fix is expected; NMEA reception is the indoor communication criterion.
-- Build, upload, indoor NMEA, outdoor fix/TTFF, PPS and post-GNSS modem AT recovery remain PENDING.
+- Original firmware build/upload and physical GNSS execution were completed by the operator. Indoor NMEA reception, outdoor quality-1 fix, and PPS detection are PASS from supplied logs. Exact TTFF is unavailable. Build/upload of the latest quality-classification correction and post-GNSS modem AT recovery remain PENDING.
 - GPIO48/GPIO45 also serve optional modem RTS/CTS only after deliberate solder-pad changes; factory default is GPS routing. Do not enable hardware flow control on those nets.
 - GPIO21 / RELAY_CTRL remains LOW/OFF. No hardware-design changes.
 
@@ -234,8 +234,8 @@ This closes outdoor acquisition and position validation for this session. It doe
 
 ## 14. GNSS reconnect / post-restart recovery observation (2026-12-27)
 
-A further operator-supplied log showed valid quality-1 GPS fixes before a COM8 serial disconnect, followed by a new diagnostic banner and reset NMEA counters after reconnect. The receiver initially returned NO_FIX, then recovered to repeated quality-1 fixes with 5–7 satellites and PPS count increasing to 18. This is recorded in `REPORT-2026-12-27-gnss-reconnect-observation.md`.
+An operator-supplied log showed valid quality-1 GPS fixes before COM8 disconnected. The operator subsequently clarified that the device was manually powered OFF, so the disconnect was intentional and was not an unexpected MCU restart or spontaneous serial fault. After the device was powered ON, the receiver returned to NO_FIX and then recovered to repeated quality-1 fixes with 5–7 satellites and PPS count increasing to 18. The original raw-session report is retained at `REPORT-2026-12-27-gnss-reconnect-observation.md`; the clarification and corrected interpretation are recorded in `REPORT-2026-12-27-gnss-quality-classification-correction.md` and `firmware/memory.md`.
 
-Classify this as **recovery observed after apparent diagnostic/MCU restart**, not as a controlled loss-of-fix/reacquisition test. The COM error and counter reset suggest a restart but do not establish its cause. The deliberate loss-of-fix/reacquisition test remains NOT TESTED.
+Classify this as **recovery after manual power cycle: OBSERVED**. It is not a deliberate signal-loss/reacquisition test; that test remains NOT TESTED.
 
-One intermediate GGA report had quality 6 (estimated/dead reckoning), which must not be accepted as an ordinary GPS fix. Subsequent quality-1 reports are valid GPS-fix evidence. Review/fix firmware classification so quality 6 is separately represented.
+The intermediate GGA quality-6 sample is estimated/dead reckoning, not a standard position fix. Firmware correction is committed: only quality 1–5 are accepted; quality 6, 7 and 8 are explicitly rejected and labeled in NO_FIX status. Build, upload and physical retest of the corrected parser remain PENDING.
