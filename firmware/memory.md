@@ -587,3 +587,14 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - Combined result: GPIO0 LOW NMEA cessation PASS; GPIO0 HIGH NMEA recovery PASS; valid-fix reacquisition after wake PASS; PPS wake recovery NOT OBSERVED; verified low-power/current reduction NOT TESTED.
 - Immutable report: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-wake-reacquisition-follow-up.md`; Stage 2 README section 19 updated.
 - Next: review L76K PPS output configuration, physical signal routing and firmware edge detection against vendor documentation before another physical test. Keep GPIO0 HIGH. No PWRKEY/RESET pulse or wiring change. GPIO21 remains LOW/OFF; OEM starter relay path physically disconnected. No `hardware-design/` changes.
+
+
+### Stage 2 — PPS diagnostic refinement implemented (2026-12-27)
+- Review of `gnss_diagnostic.cpp` found PPS GPIO17 was polled using `digitalRead()` in the main loop and rising edges were counted in software. LilyGO's official T-A7670X-S3 external GPS example instead configures GPIO17 INPUT and attaches a RISING interrupt. This mismatch is a plausible detection weakness, not a proven cause of the prior zero PPS count.
+- Updated PPS capture to an IRAM rising-edge ISR that increments a volatile 32-bit counter; the main loop snapshots the counter. Added instantaneous `PPS_LEVEL` to periodic status.
+- Added NMEA GSA parsing and status telemetry for GSA count, freshness and 2D/3D fix dimension. This is diagnostic only and does not change the existing GGA+RMC VALID decision.
+- Reference verification: LilyGO board documentation maps GPS PPS to GPIO17 and external GPS shield wake to GPIO0; official external GPS example uses a rising-edge interrupt. Quectel L76K hardware design specifies a 100 ms 1PPS pulse. L76K protocol default NMEA messages include GSA.
+- No PPS configuration command was sent; no PWRKEY/RESET, GPIO0 standby transition, wiring change, or hardware-design edit was made.
+- Source commits: `2d5853ee73afc206ff7488066aef611cd7ecb061` (ISR and GSA parser), `d8b807bde70469ee863928a29694e1e9d34c618e` (header), `6ca260ea3c39092d69d44a7c1aeab3b44a3e0f3d` (GSA/PPS status output fix).
+- Stage 2 README section 20 records the diagnostic change. Build, upload and physical validation are PENDING; do not claim PPS recovery until logs show edge counts advancing.
+- Next: operator fast-forward pull, build `stage-2-gnss`, upload to COM8, then run passive outdoor observation with GPIO0 HIGH. Expect `GSA_DIM=...`, `GSA_FRESH=...`, `PPS=...`, and `PPS_LEVEL=...` in status. Do not run `GNSS_STANDBY_OBSERVE` yet. GPIO21 remains LOW/OFF; OEM starter relay path remains physically disconnected.
