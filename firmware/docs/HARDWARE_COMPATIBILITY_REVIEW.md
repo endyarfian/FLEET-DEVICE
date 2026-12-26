@@ -77,12 +77,14 @@ The product family has multiple modem SKUs:
 - A7670SA-FASE (H801): built-in GPS/GNSS.
 - A7670E-LASE (H800-01): no built-in GPS/GNSS.
 - A7670SA-LASE (H801-01): no built-in GPS/GNSS.
-- A7670G-LLSE (H799): no internal GPS; GPS option uses external Quectel L76K.
+- A7670G-LLSE (H799): no internal GPS; H799 GPS version uses external Quectel L76K and LilyGO's `S3_StandardSeries_External_GPS_Shield` example.
 - A7670G-LLSE (H799-01): no GPS module option.
+
+The operator has identified the installed modem SKU as **H799**. The selected GNSS architecture is therefore external L76K, not modem-internal GNSS. Physical presence/marking of the L76K and antenna connection still require visual verification; H799-01 must not be treated as equivalent.
 
 Before GPS test firmware is enabled, identify the actual modem SKU using module label/order record and `AT+SIMCOMATI`. Do not assume that a GNSS antenna connector means the modem has a GNSS receiver.
 
-For the supported GPS path, follow the vendor's required GNSS antenna power configuration and variant-specific example. The external L76K path is not interchangeable with the internal GNSS AT-command path.
+For H799, follow LilyGO's `S3_StandardSeries_External_GPS_Shield` example only; the vendor says other GPS examples are not applicable. The example uses a separate GPS UART and GPS shield wake pin, not the modem-internal GNSS AT-command path. LilyGO documents GPS UART GPIO48/45, PPS GPIO17 and external shield wake GPIO0. GPIO48/45 are also associated with modem RTS/CTS pads; inspect the actual PCB revision and solder bridges before enabling either interface. The vendor example notes the modem GPS connection must be disconnected from the ESP for this shield example. Do not apply internal-GNSS antenna-power AT commands to the external L76K path unless a separate vendor instruction for H799 explicitly requires them.
 
 ## 6. Required evidence before enabling each peripheral
 
