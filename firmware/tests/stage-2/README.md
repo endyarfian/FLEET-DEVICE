@@ -1,6 +1,6 @@
 # Stage 2 — GPS / GNSS Validation
 
-**Status: PREPARED — execution BLOCKED pending modem/GNSS identification and modem AT prerequisite.**
+**Status: H799 architecture identified; execution BLOCKED pending modem AT prerequisite and physical L76K / board-revision verification.**
 
 ## 1. Objective
 
@@ -36,6 +36,14 @@ Do not proceed to GNSS command testing until this gate passes.
 
 ### Gate B — identify the GNSS hardware path
 
+**Selected path for this device: H799 / A7670G-LLSE with external Quectel L76K.** LilyGO's current T-A7670X-S3 Standard table identifies H799 as having no built-in GPS and lists Quectel L76K as the external GPS option. The vendor explicitly says H799 GPS orders use the external GPS shield example only; other GPS examples are not applicable. This identifies the intended architecture, but does not by itself prove that the L76K module is physically populated on this particular board. Confirm the L76K module marking/population and GNSS antenna connection before powering or initializing it. H799-01 is a different no-GPS option and must not be conflated with H799.
+
+Vendor references:
+- Board guide: `https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/blob/main/docs/en/esp32s3/a7670x-s3-standard/README.MD`
+- Required example: `https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/blob/main/examples/S3_StandardSeries_External_GPS_Shield/S3_StandardSeries_External_GPS_Shield.ino`
+
+
+
 The modem family may have different GNSS implementations. The compatibility review records these possibilities:
 
 | Modem SKU family | GNSS architecture |
@@ -44,7 +52,7 @@ The modem family may have different GNSS implementations. The compatibility revi
 | A7670SA-FASE (H801) | Internal GNSS |
 | A7670E-LASE (H800-01) | No built-in GNSS |
 | A7670SA-LASE (H801-01) | No built-in GNSS |
-| A7670G-LLSE (H799) | No internal GNSS; optional external Quectel L76K path |
+| A7670G-LLSE (H799) | No internal GNSS; external Quectel L76K GPS option (H799 GPS version) |
 | A7670G-LLSE (H799-01) | No GNSS module option |
 
 These are identification leads from the repository compatibility review, not a substitute for reading the actual module marking and vendor documentation.
@@ -57,14 +65,15 @@ If the installed SKU has no GNSS and no external L76K, mark GNSS execution BLOCK
 
 ## 4. GPIO and interface constraints
 
-From `firmware/docs/HARDWARE_COMPATIBILITY_REVIEW.md`:
-- LilyGO modem UART: ESP32 GPIO4 / GPIO5.
-- GPS UART: ESP32 GPIO48 / GPIO45.
-- GPS PPS: GPIO17.
-- GPS shield wake GPIO0 is documented only for the external-GPS variant.
-- GPS UART pins may overlap with modem RTS/CTS configuration depending on the exact board variant. Resolve this before enabling a GPS UART.
+From the LilyGO Standard guide and the H799 external-GPS example:
+- Modem UART: ESP32 GPIO4 / GPIO5.
+- External GPS UART: ESP32 GPIO48 / GPIO45; GPS PPS: GPIO17.
+- External GPS shield wake: GPIO0; vendor states LOW = standby and HIGH = operating. GPIO0 is a strapping pin, so do not drive it until board revision, reset behavior and the attached shield circuit are checked.
+- LilyGO documents GPIO48/45 as modem RTS/CTS-associated pads as well as GPS RX/TX. The guide says RTS/CTS are not connected by default and describes solder-pad changes needed to use hardware flow control. Inspect the actual board revision and rear solder bridges before assigning these UART signals. Do not enable modem RTS/CTS flow control while the same nets are used for GPS.
+- The vendor example explicitly states that the modem GPS connection must be disconnected from the ESP for the external-GPS shield example. Follow its exact board/shield topology; do not copy an internal-GNSS modem example.
+- The vendor example starts the external GPS UART at 9600 baud, despite a nearby comment mentioning 115200; use the actual `SerialGPS.begin(9600, ...)` line as the example's initial baud setting, then verify the physical L76K output.
 - Carrier GPIO assignments remain sourced from `HARDWARE_PIN_MAPPING.md`; do not reassign them by assumption.
-- Do not initialize a GPS UART, PPS, antenna power, or wake signal until the exact board revision and selected GNSS architecture are confirmed.
+- Do not initialize GPS UART, PPS, or wake until exact PCB revision, solder-pad topology and physical L76K population are confirmed.
 
 ## 5. Test sequence
 
@@ -113,9 +122,9 @@ If the receiver architecture or antenna prerequisite is absent, result is BLOCKE
 
 ## 8. Current blockers and next action
 
-**Execution is not yet authorized by available evidence.** The repository does not currently record the exact LilyGO PCB revision, modem SKU, `AT+SIMCOMATI` output, or whether an external L76K is populated.
+**Execution is not yet authorized by available evidence.** The operator has identified the modem SKU as H799, selecting the external Quectel L76K architecture. Still missing: exact LilyGO PCB revision, `AT+SIMCOMATI` output, physical confirmation that the L76K is populated, antenna/connector verification, and confirmation of GPS/RTS-CTS solder-pad topology. The modem AT prerequisite remains mandatory.
 
-Next action: complete the modem AT prerequisite and provide the module marking / SKU plus `AT+SIMCOMATI` response. Then select the correct internal-GNSS or external-L76K test implementation. Only after that should a dedicated `stage-2` PlatformIO environment and source code be added.
+Next action: complete the modem AT prerequisite and verify the L76K module/antenna and PCB solder-pad topology. Then create a dedicated `stage-2` PlatformIO environment and external-GPS test implementation based strictly on LilyGO's `S3_StandardSeries_External_GPS_Shield` example. No internal-GNSS A7670 AT commands should be used for H799.
 
 ## 9. Operator result summary
 
