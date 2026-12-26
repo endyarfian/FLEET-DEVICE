@@ -483,3 +483,14 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - Build output was not separately supplied; firmware runtime execution is evidenced by the new diagnostic banner and full state-machine output. Controlled modem restart/recovery remains NOT TESTED.
 - GNSS remains BLOCKED pending exact LilyGO PCB revision, physical L76K population/marking, antenna/connector verification, GPIO48/45 solder-pad routing, and GPIO0 wake/reset topology. No GNSS commands or GNSS firmware have been run.
 - Immutable physical result: `firmware/tests/stage-2/REPORT-2026-12-27-modem-at-prerequisite.md`; Stage 2 guide updated.
+
+
+### Stage 2 — external L76K GNSS diagnostic firmware implemented (2026-12-27)
+- Operator supplied a photograph showing the installed external receiver module marked `L76K` and an attached coax RF lead. This supports the H799 / A7670G-LLSE external Quectel L76K path; it does not prove antenna performance or UART routing.
+- Added `stage-2-gnss` PlatformIO environment and modular `GnssDiagnostic` implementation in `include/app/gnss_diagnostic.hpp` and `src/app/gnss_diagnostic.cpp`.
+- Follows LilyGO `S3_StandardSeries_External_GPS_Shield` actual `SerialGPS.begin(9600, SERIAL_8N1, MODEM_GPS_TX_PIN, MODEM_GPS_RX_PIN)` call: Arduino RX=GPIO45, TX=GPIO48, 9600 baud. GPIO0 external shield wake HIGH is configured after ESP32 startup; GPIO17 PPS is polled for rising edges.
+- Sets modem DTR GPIO7 LOW and power-save GPIO42 HIGH; does not pulse PWRKEY or RESET. GPIO21 / RELAY_CTRL remains forced LOW/OFF.
+- NMEA checksum validation and GGA/RMC parsing implemented. A valid fix requires fresh GGA fix-quality/coordinates and fresh active RMC; stale/incomplete data reports NO_FIX. Status interval 5 seconds. No additional GPS library dependency.
+- Photo does not establish GPIO48/GPIO45 solder-pad routing. LilyGO documents shared GPS UART / modem RTS-CTS-associated nets and says modem GPS connection must be disconnected from ESP for the external shield example. Retain routing/flow-control as a hardware qualification item; do not infer receiver failure from no NMEA until this is resolved.
+- Implementation commit: see `REPORT-2026-12-27-gnss-firmware-implementation.md`.
+- Source implementation committed; PlatformIO build NOT RUN by repository integration; upload and indoor/outdoor physical tests NOT RUN. No GNSS PASS claimed.
