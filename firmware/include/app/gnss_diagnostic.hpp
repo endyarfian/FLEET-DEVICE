@@ -15,6 +15,7 @@ private:
     bool validateChecksum(const char* sentence) const;
     void parseGga(char* sentence);
     void parseRmc(char* sentence);
+    void parseGsa(char* sentence);
     static double parseCoordinate(const char* value, const char* hemisphere);
     void printStatus(uint32_t now);
     bool readModemResponse(char* response, size_t capacity, uint32_t timeoutMs);
@@ -45,15 +46,17 @@ private:
     uint32_t checksumFail_ = 0;
     uint32_t ggaCount_ = 0;
     uint32_t rmcCount_ = 0;
+    uint32_t gsaCount_ = 0;
     uint32_t lastStatusAt_ = 0;
     uint32_t lastGgaAt_ = 0;
     uint32_t lastActiveRmcAt_ = 0;
+    uint32_t lastGsaAt_ = 0;
     uint32_t ppsCount_ = 0;
-    bool previousPpsLevel_ = false;
     bool ggaFix_ = false;
     bool rmcActive_ = false;
     uint8_t fixQuality_ = 0;
     uint8_t satellites_ = 0;
+    uint8_t fixDimension_ = 0;
     double latitude_ = 0.0;
     double longitude_ = 0.0;
     char utcTime_[16] = {};
