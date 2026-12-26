@@ -18,12 +18,13 @@ private:
     static double parseCoordinate(const char* value, const char* hemisphere);
     void printStatus(uint32_t now);
     bool readModemResponse(char* response, size_t capacity, uint32_t timeoutMs);
-    void runGnssStandbyAtTest();
+    void runModemAtTest(bool requestGnssStandby);
 
     char line_[128] = {};
     char usbCommand_[32] = {};
     size_t usbCommandLength_ = 0;
     bool standbyAtTestRun_ = false;
+    bool liveAtTestRun_ = false;
     size_t lineLength_ = 0;
     uint32_t sentencesSeen_ = 0;
     uint32_t checksumPass_ = 0;
