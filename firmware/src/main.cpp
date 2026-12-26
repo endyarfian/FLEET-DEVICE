@@ -58,7 +58,7 @@ void printStartupReport() {
 #if defined(FLEET_STAGE_1_TFT)
     Serial.println("Mode: STAGE 1 — TFT RUNTIME AUTO-DETECT");
 #elif defined(FLEET_STAGE_2_AT_PREREQ)
-    Serial.println("Mode: STAGE 2 — PASSIVE MODEM AT PREREQUISITE");
+    Serial.println("Mode: STAGE 2 — MODEM POWER-UP + AT PREREQUISITE");
 #else
     Serial.println("Mode: SAFE INPUT MONITOR");
 #endif
