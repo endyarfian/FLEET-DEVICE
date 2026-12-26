@@ -31,9 +31,9 @@ size_t splitCsvFields(char* line, char* fields[], size_t capacity) {
     if (line == nullptr || fields == nullptr || capacity == 0) return 0;
     size_t count = 1;
     fields[0] = line;
-    for (char* p = line; *p != '\\0' && count < capacity; ++p) {
+    for (char* p = line; *p != '\0' && count < capacity; ++p) {
         if (*p == ',') {
-            *p = '\\0';
+            *p = '\0';
             fields[count++] = p + 1;
         }
     }
