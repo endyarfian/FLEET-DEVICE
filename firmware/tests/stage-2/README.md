@@ -1,6 +1,6 @@
 # Stage 2 — GPS / GNSS Validation
 
-**Status: H799 architecture identified; execution BLOCKED pending modem AT prerequisite and physical L76K / board-revision verification.**
+**Status: modem AT prerequisite PASS (2026-12-27); GNSS execution BLOCKED pending physical L76K / board-revision verification.**
 
 ## 1. Objective
 
@@ -150,3 +150,31 @@ TEST STAGE-2 SUMMARY
 [PASS] S2.9 — modem AT responsive after GNSS stop
 STAGE RESULT: PASS | FAIL | BLOCKED
 ```
+
+
+## 10. Latest result — modem power-up and AT prerequisite (2026-12-27)
+
+**PASS — guarded modem power-up, AT communication, and identity queries.** See immutable evidence: `REPORT-2026-12-27-modem-at-prerequisite.md`.
+
+Operator's COM8 / 115200 ESP-USB log establishes:
+- Initial AT probes 1/10 through 10/10 returned no valid response.
+- The diagnostic executed exactly one vendor-defined PWRKEY pulse, then waited for modem boot.
+- Post-power-on probes 1/10 and 2/10 returned no valid response; probe 3/10 returned `AT` / `OK`.
+- `ATI` PASS: SIMCOM INCORPORATED, model `A7670G-LLSE`, revision `V1.11.2`.
+- `AT+SIMCOMATI` PASS: model `A7670G-LLSE`, revision `A124B02A7670M7`, build `A7670M7_B02V01_251111`.
+- Operator confirms the returned IMEI matches the physical modem sticker. The unique IMEI is not repeated in project documentation.
+- The recurring diagnostic heartbeat continued and reported the relay remained OFF.
+
+This confirms the modem AT prerequisite and supports the H799 / A7670G-LLSE identification. It does **not** prove LTE registration, SIM readiness, data connectivity, GNSS availability, or physical L76K population. A separate controlled restart/recovery test remains NOT TESTED. The build output was not included in the supplied evidence, although the new diagnostic firmware was demonstrably running.
+
+### Remaining GNSS gates
+
+1. Record exact LilyGO PCB revision.
+2. Physically verify external Quectel L76K population and module marking.
+3. Verify GNSS antenna and connector.
+4. Inspect GPIO48/GPIO45 solder-pad routing and RTS/CTS conflict.
+5. Verify GPIO0 external shield wake topology and reset/strapping implications.
+6. Review and execute a separate controlled modem restart/recovery test.
+7. Only then proceed with the H799 external-L76K vendor example.
+
+GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains disconnected. No GNSS firmware or hardware-design change was made.
