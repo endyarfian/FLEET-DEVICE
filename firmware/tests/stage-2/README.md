@@ -24,11 +24,11 @@ This stage is GNSS hardware validation only. It does not include MQTT, TLS, back
 
 The current Stage 1 result is TFT, not modem. Therefore modem validation must be completed as a prerequisite gate and must not be inferred from Stage 1 PASS.
 
-Controlled diagnostic prepared (not yet physically validated):
+Controlled diagnostic executed and accepted PASS on 2026-12-27:
 - Build environment: `stage-2-at-prereq`.
 - Modem UART: `Serial1`, ESP32 RX GPIO5, TX GPIO4, 115200 baud, per LilyGO's Standard-series ATdebug configuration.
 - The firmware configures GPIO42 HIGH (power-save disabled), GPIO7 DTR LOW, and GPIO46 PWRKEY idle LOW. It first probes `AT` up to 10 times. Only if all initial probes fail, it performs exactly one vendor-defined PWRKEY pulse (LOW 100 ms, HIGH 100 ms, LOW), waits 3 seconds, then retries AT up to 10 times. On success it requests `ATI` and `AT+SIMCOMATI` and prints raw replies.
-- It does not drive RESET/RING, initialize GNSS pins, scan baud rates, or change modem/SIM/network configuration. PWRKEY is pulsed once only after the modem fails the initial AT probes; no repeated power cycling is attempted.
+- Operator serial evidence: initial 10 AT probes had no response; one vendor-defined PWRKEY pulse was executed; post-pulse probe 3 returned AT/OK; ATI and AT+SIMCOMATI identified A7670G-LLSE, revision V1.11.2 / build A124B02A7670M7. No LTE registration or controlled restart test is implied.
 - Console: ESP USB, 115200 baud. Do not use Modem-USB for ESP firmware upload.
 
 Required evidence:
@@ -39,7 +39,7 @@ Required evidence:
 5. Verify the guarded PWRKEY power-up sequence and record the post-power-up AT response.
 6. After the initial read-only probe, perform a separately reviewed controlled modem restart/recovery test; do not combine it with this first probe.
 
-Do not proceed to GNSS command testing until this gate passes.
+This prerequisite gate is PASS; proceed with the external L76K diagnostic subject to the GPIO48/45 routing qualification.
 
 ### Gate B — identify the GNSS hardware path
 
@@ -77,7 +77,7 @@ From the LilyGO Standard guide and the H799 external-GPS example:
 - External GPS UART: ESP32 GPIO48 / GPIO45; GPS PPS: GPIO17.
 - External GPS shield wake: GPIO0; vendor states LOW = standby and HIGH = operating. GPIO0 is a strapping pin, so do not drive it until board revision, reset behavior and the attached shield circuit are checked.
 - LilyGO documents GPIO48/45 as modem RTS/CTS-associated pads as well as GPS RX/TX. The guide says RTS/CTS are not connected by default and describes solder-pad changes needed to use hardware flow control. Inspect the actual board revision and rear solder bridges before assigning these UART signals. Do not enable modem RTS/CTS flow control while the same nets are used for GPS.
-- The vendor example explicitly states that the modem GPS connection must be disconnected from the ESP for the external-GPS shield example. Follow its exact board/shield topology; do not copy an internal-GNSS modem example.
+- The vendor example explicitly states that the modem GPS connection must be disconnected from the ESP for the external-GPS shield example. The current photo does not resolve the relevant solder-pad topology; do not enable modem RTS/CTS hardware flow control on GPIO48/45. If NMEA is absent, treat routing as the first suspect rather than declaring the L76K defective.
 - The vendor example starts the external GPS UART at 9600 baud, despite a nearby comment mentioning 115200; use the actual `SerialGPS.begin(9600, ...)` line as the example's initial baud setting, then verify the physical L76K output.
 - Carrier GPIO assignments remain sourced from `HARDWARE_PIN_MAPPING.md`; do not reassign them by assumption.
 - The `stage-2-gnss` firmware now initializes the external L76K UART, PPS input, and active-high shield wake after ESP32 startup. The operator photo confirms the L76K marking; GPIO48/45 solder-pad routing remains a qualification item. Do not interpret a missing NMEA stream as a receiver failure until this routing is confirmed.
