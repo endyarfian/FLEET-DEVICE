@@ -76,7 +76,7 @@ From the LilyGO Standard guide and the H799 external-GPS example:
 - Modem UART: ESP32 GPIO4 / GPIO5.
 - External GPS UART: ESP32 GPIO48 / GPIO45; GPS PPS: GPIO17.
 - External GPS shield wake: GPIO0; vendor states LOW = standby and HIGH = operating. GPIO0 is a strapping pin, so do not drive it until board revision, reset behavior and the attached shield circuit are checked.
-- LilyGO documents GPIO48/45 as modem RTS/CTS-associated pads as well as GPS RX/TX. The guide says RTS/CTS are not connected by default and describes solder-pad changes needed to use hardware flow control. Inspect the actual board revision and rear solder bridges before assigning these UART signals. Do not enable modem RTS/CTS flow control while the same nets are used for GPS.
+- LilyGO documents GPIO48/45 as GPS RX/TX and also as optional modem RTS/CTS. The vendor guide explicitly states modem RTS/CTS are NOT connected by default; they are connected only after bridging the RTS/CTS solder pads on the PCB back and separating GPS TX/RX pads. The diagnostic uses the factory-default GPS routing and does not enable modem hardware flow control. If this board was previously modified for RTS/CTS, restore the vendor GPS routing before testing.
 - The vendor example explicitly states that the modem GPS connection must be disconnected from the ESP for the external-GPS shield example. The current photo does not resolve the relevant solder-pad topology; do not enable modem RTS/CTS hardware flow control on GPIO48/45. If NMEA is absent, treat routing as the first suspect rather than declaring the L76K defective.
 - The vendor example starts the external GPS UART at 9600 baud, despite a nearby comment mentioning 115200; use the actual `SerialGPS.begin(9600, ...)` line as the example's initial baud setting, then verify the physical L76K output.
 - Carrier GPIO assignments remain sourced from `HARDWARE_PIN_MAPPING.md`; do not reassign them by assumption.
@@ -129,9 +129,9 @@ If the receiver architecture or antenna prerequisite is absent, result is BLOCKE
 
 ## 8. Current blockers and next action
 
-**Firmware implementation is ready for compile validation.** The modem AT prerequisite has passed and the operator photo visibly identifies an installed L76K daughterboard with coax connection. Exact PCB revision and GPIO48/45 solder-pad routing are not legible/established in the supplied photo; retain this as a hardware-routing qualification, not a reason to defer creating the firmware.
+**Firmware implementation is ready for compile validation.** The modem AT prerequisite has passed and the operator photo visibly identifies an installed L76K daughterboard with coax connection. Exact PCB revision is not legible in the supplied photo. The vendor guide states the factory default leaves modem RTS/CTS disconnected, so the firmware follows the intended external-GPS routing. Only a board previously modified for RTS/CTS needs pad restoration.
 
-Next action: build and upload `stage-2-gnss`, then capture the complete ESP-USB serial log indoors. Indoor NMEA reception is a valid communication test; no indoor position fix is required. If NMEA is absent, first investigate the documented GPIO48/45 solder-pad / modem RTS-CTS routing. Follow with an outdoor sky-view fix/TTFF test. No internal-GNSS A7670 AT commands should be used for H799.
+Next action: build and upload `stage-2-gnss`, then capture the complete ESP-USB serial log indoors. Indoor NMEA reception is a valid communication test; no indoor position fix is required. If NMEA is absent, first check antenna/module power, then whether the board was previously modified to bridge modem RTS/CTS onto GPIO48/45. Follow with an outdoor sky-view fix/TTFF test. No internal-GNSS A7670 AT commands should be used for H799.
 
 ## 9. Operator result summary
 
@@ -192,7 +192,7 @@ Implementation details and validation boundary are recorded in `REPORT-2026-12-2
 - NMEA checksum validation plus GGA/RMC parsing. A fix is VALID only with a fresh valid GGA and fresh active RMC; stale data is NO_FIX.
 - Status every 5 seconds. Indoor no-fix is expected; NMEA reception is the indoor communication criterion.
 - Build, upload, indoor NMEA, outdoor fix/TTFF, PPS and post-GNSS modem AT recovery remain PENDING.
-- GPIO48/GPIO45 are shared with modem RTS/CTS-associated pads. Do not enable hardware flow control on those nets; missing NMEA is not a receiver FAIL until routing is understood.
+- GPIO48/GPIO45 also serve optional modem RTS/CTS only after deliberate solder-pad changes; factory default is GPS routing. Do not enable hardware flow control on those nets.
 - GPIO21 / RELAY_CTRL remains LOW/OFF. No hardware-design changes.
 
 
