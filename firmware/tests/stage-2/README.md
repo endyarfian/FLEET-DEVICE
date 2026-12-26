@@ -1,6 +1,6 @@
 # Stage 2 — GPS / GNSS Validation
 
-**Status: modem AT prerequisite PASS (2026-12-27); GNSS execution BLOCKED pending physical L76K / board-revision verification.**
+**Status: modem AT prerequisite PASS (2026-12-27); external L76K identified in operator photo; GNSS diagnostic firmware IMPLEMENTED. Build/upload and physical tests remain PENDING.**
 
 ## 1. Objective
 
@@ -16,7 +16,7 @@ This stage is GNSS hardware validation only. It does not include MQTT, TLS, back
 - Stage 0 safe input monitor: operator-accepted PASS.
 - Stage 1 TFT runtime auto-detection/rendering: operator-confirmed functional PASS for ST7789 and ILI9341.
 - GPIO21 / `RELAY_CTRL`: must remain LOW/OFF. OEM starter relay path disconnected.
-- A dedicated `stage-2-at-prereq` PlatformIO environment now performs a guarded modem power-up prerequisite and AT identity checks. No GNSS-specific environment or GNSS firmware implementation is enabled yet.
+- Dedicated environments: `stage-2-at-prereq` for guarded modem power-up / AT identity checks and `stage-2-gnss` for the external L76K NMEA diagnostic. The GNSS implementation is committed; compile/upload/physical results are not yet available.
 
 ## 3. Mandatory gates before GNSS activation
 
@@ -80,7 +80,7 @@ From the LilyGO Standard guide and the H799 external-GPS example:
 - The vendor example explicitly states that the modem GPS connection must be disconnected from the ESP for the external-GPS shield example. Follow its exact board/shield topology; do not copy an internal-GNSS modem example.
 - The vendor example starts the external GPS UART at 9600 baud, despite a nearby comment mentioning 115200; use the actual `SerialGPS.begin(9600, ...)` line as the example's initial baud setting, then verify the physical L76K output.
 - Carrier GPIO assignments remain sourced from `HARDWARE_PIN_MAPPING.md`; do not reassign them by assumption.
-- Do not initialize GPS UART, PPS, or wake until exact PCB revision, solder-pad topology and physical L76K population are confirmed.
+- The `stage-2-gnss` firmware now initializes the external L76K UART, PPS input, and active-high shield wake after ESP32 startup. The operator photo confirms the L76K marking; GPIO48/45 solder-pad routing remains a qualification item. Do not interpret a missing NMEA stream as a receiver failure until this routing is confirmed.
 
 ## 5. Test sequence
 
@@ -129,9 +129,9 @@ If the receiver architecture or antenna prerequisite is absent, result is BLOCKE
 
 ## 8. Current blockers and next action
 
-**Execution is not yet authorized by available evidence.** The operator has identified the modem SKU as H799, selecting the external Quectel L76K architecture. Still missing: exact LilyGO PCB revision, `AT+SIMCOMATI` output, physical confirmation that the L76K is populated, antenna/connector verification, and confirmation of GPS/RTS-CTS solder-pad topology. The modem AT prerequisite remains mandatory.
+**Firmware implementation is ready for compile validation.** The modem AT prerequisite has passed and the operator photo visibly identifies an installed L76K daughterboard with coax connection. Exact PCB revision and GPIO48/45 solder-pad routing are not legible/established in the supplied photo; retain this as a hardware-routing qualification, not a reason to defer creating the firmware.
 
-Next action: build/upload `stage-2-at-prereq` and capture the initial AT probes, whether the single PWRKEY pulse was executed, and the post-power-up AT/ATI/SIMCOMATI output. In parallel, record the board PCB revision and physically verify the L76K module, antenna/connector and GPIO48/45 solder-pad topology. After the AT gate passes, perform a separately reviewed controlled restart/recovery test. Only then create the GNSS test environment based strictly on LilyGO's `S3_StandardSeries_External_GPS_Shield` example. No internal-GNSS A7670 AT commands should be used for H799.
+Next action: build and upload `stage-2-gnss`, then capture the complete ESP-USB serial log indoors. Indoor NMEA reception is a valid communication test; no indoor position fix is required. If NMEA is absent, first investigate the documented GPIO48/45 solder-pad / modem RTS-CTS routing. Follow with an outdoor sky-view fix/TTFF test. No internal-GNSS A7670 AT commands should be used for H799.
 
 ## 9. Operator result summary
 
@@ -178,3 +178,19 @@ This confirms the modem AT prerequisite and supports the H799 / A7670G-LLSE iden
 7. Only then proceed with the H799 external-L76K vendor example.
 
 GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains disconnected. No GNSS firmware or hardware-design change was made.
+
+
+## 11. External L76K diagnostic firmware (2026-12-27)
+
+Implementation details and validation boundary are recorded in `REPORT-2026-12-27-gnss-firmware-implementation.md`.
+
+- The operator photograph shows the installed receiver's `L76K` marking and an attached coax RF lead.
+- New PlatformIO environment: `stage-2-gnss`.
+- UART: `Serial2`, 9600 baud, RX GPIO45 / TX GPIO48, matching the actual argument order in LilyGO's external GPS shield example.
+- GPIO0 is driven HIGH only after ESP32 startup (external shield wake); GPIO17 is sampled for PPS rising edges.
+- GPIO42 HIGH and DTR GPIO7 LOW preserve the accepted modem awake/power configuration. No PWRKEY or RESET pulse.
+- NMEA checksum validation plus GGA/RMC parsing. A fix is VALID only with a fresh valid GGA and fresh active RMC; stale data is NO_FIX.
+- Status every 5 seconds. Indoor no-fix is expected; NMEA reception is the indoor communication criterion.
+- Build, upload, indoor NMEA, outdoor fix/TTFF, PPS and post-GNSS modem AT recovery remain PENDING.
+- GPIO48/GPIO45 are shared with modem RTS/CTS-associated pads. Do not enable hardware flow control on those nets; missing NMEA is not a receiver FAIL until routing is understood.
+- GPIO21 / RELAY_CTRL remains LOW/OFF. No hardware-design changes.
