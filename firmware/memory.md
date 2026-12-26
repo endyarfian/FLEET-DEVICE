@@ -576,3 +576,14 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - Firmware reported GPIO21 LOW/OFF; heartbeat continued; no PWRKEY/RESET pulse was issued by this command; GPIO0 automatically returned HIGH. OEM starter relay path remains physically disconnected.
 - Immutable physical report: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-standby-output-observation.md`; Stage 2 README section 18 updated.
 - No `hardware-design/` changes. Next: keep GPIO0 HIGH and wait outdoors for a fresh VALID fix; if power-saving qualification is required, measure receiver/shield supply current at a defined point.
+
+
+### Stage 2 — GNSS wake valid-fix reacquisition follow-up (2026-12-27)
+- Operator continued the same COM8 serial session after `GNSS_STANDBY_OBSERVE`; GPIO0 remained HIGH.
+- NMEA output continued after wake. At 01:37:17, GGA quality 1 was fresh but RMC stale/inactive, so parser correctly reported NO_FIX. At 01:37:22 and 01:37:27, quality 6 (estimated/dead reckoning) was correctly rejected.
+- At 01:37:32.750, fresh `VALID quality=1` returned with 6 satellites, latitude `-7.614101`, longitude `110.374183`; another valid report followed at 01:37:37.750.
+- Wake request began at 01:35:08.733; first subsequent VALID fix appeared approximately 144 seconds later. Record as observed recovery interval, not guaranteed TTFF.
+- PPS counter remained 23 from 01:35:02 through 01:37:37; no PPS edge was observed after wake, even after valid fixes returned. PPS wake recovery remains NOT OBSERVED and needs separate investigation.
+- Combined result: GPIO0 LOW NMEA cessation PASS; GPIO0 HIGH NMEA recovery PASS; valid-fix reacquisition after wake PASS; PPS wake recovery NOT OBSERVED; verified low-power/current reduction NOT TESTED.
+- Immutable report: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-wake-reacquisition-follow-up.md`; Stage 2 README section 19 updated.
+- Next: review L76K PPS output configuration, physical signal routing and firmware edge detection against vendor documentation before another physical test. Keep GPIO0 HIGH. No PWRKEY/RESET pulse or wiring change. GPIO21 remains LOW/OFF; OEM starter relay path physically disconnected. No `hardware-design/` changes.
