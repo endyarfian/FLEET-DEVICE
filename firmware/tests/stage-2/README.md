@@ -16,7 +16,7 @@ This stage is GNSS hardware validation only. It does not include MQTT, TLS, back
 - Stage 0 safe input monitor: operator-accepted PASS.
 - Stage 1 TFT runtime auto-detection/rendering: operator-confirmed functional PASS for ST7789 and ILI9341.
 - GPIO21 / `RELAY_CTRL`: must remain LOW/OFF. OEM starter relay path disconnected.
-- No GNSS-specific PlatformIO environment or GNSS firmware implementation is enabled yet.
+- A dedicated `stage-2-at-prereq` PlatformIO environment now exists for passive, read-only modem AT identity checks. No GNSS-specific environment or GNSS firmware implementation is enabled yet.
 
 ## 3. Mandatory gates before GNSS activation
 
@@ -24,13 +24,20 @@ This stage is GNSS hardware validation only. It does not include MQTT, TLS, back
 
 The current Stage 1 result is TFT, not modem. Therefore modem validation must be completed as a prerequisite gate and must not be inferred from Stage 1 PASS.
 
+Initial non-invasive probe prepared:
+- Build environment: `stage-2-at-prereq`.
+- Modem UART: `Serial1`, ESP32 RX GPIO5, TX GPIO4, 115200 baud, per LilyGO's Standard-series ATdebug configuration.
+- The firmware sends `AT` three times, then `ATI` and `AT+SIMCOMATI`; it prints raw replies.
+- This first probe does not pulse PWRKEY GPIO46, drive RESET/DTR/RING, initialize GNSS pins, scan baud rates, or change modem/SIM/network configuration. If the modem does not already answer, the diagnostic stops and reports failure; it does not attempt a power cycle.
+- Console: ESP USB, 115200 baud. Do not use Modem-USB for ESP firmware upload.
+
 Required evidence:
 1. Exact LilyGO board PCB revision and exact modem SKU recorded from the module marking/order record.
-2. LTE antenna and SIM setup recorded; ESP USB is distinguished from modem USB.
-3. Modem powers up using the verified board-specific sequence.
-4. Modem UART responds repeatably to `AT`.
-5. `ATI` / `AT+SIMCOMATI` output identifies the installed modem SKU and firmware.
-6. Repeated AT requests and a controlled modem restart recover without UART lockup or uncontrolled ESP32 reset.
+2. LTE antenna and SIM setup recorded; ESP USB is distinguished from Modem-USB.
+3. Modem UART responds repeatably to `AT` using the passive probe.
+4. `ATI` / `AT+SIMCOMATI` output identifies the installed modem SKU and firmware.
+5. If passive AT does not respond, verify the board-specific modem power-up sequence before any PWRKEY/RESET operation.
+6. After the initial read-only probe, perform a separately reviewed controlled modem restart/recovery test; do not combine it with this first probe.
 
 Do not proceed to GNSS command testing until this gate passes.
 
@@ -124,7 +131,7 @@ If the receiver architecture or antenna prerequisite is absent, result is BLOCKE
 
 **Execution is not yet authorized by available evidence.** The operator has identified the modem SKU as H799, selecting the external Quectel L76K architecture. Still missing: exact LilyGO PCB revision, `AT+SIMCOMATI` output, physical confirmation that the L76K is populated, antenna/connector verification, and confirmation of GPS/RTS-CTS solder-pad topology. The modem AT prerequisite remains mandatory.
 
-Next action: complete the modem AT prerequisite and verify the L76K module/antenna and PCB solder-pad topology. Then create a dedicated `stage-2` PlatformIO environment and external-GPS test implementation based strictly on LilyGO's `S3_StandardSeries_External_GPS_Shield` example. No internal-GNSS A7670 AT commands should be used for H799.
+Next action: build/upload `stage-2-at-prereq` and capture the passive AT/ATI/SIMCOMATI output. In parallel, record the board PCB revision and physically verify the L76K module, antenna/connector and GPIO48/45 solder-pad topology. After the AT gate passes, perform a separately reviewed controlled restart/recovery test. Only then create the GNSS test environment based strictly on LilyGO's `S3_StandardSeries_External_GPS_Shield` example. No internal-GNSS A7670 AT commands should be used for H799.
 
 ## 9. Operator result summary
 
