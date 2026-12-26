@@ -494,3 +494,10 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - Photo does not establish GPIO48/GPIO45 solder-pad routing. LilyGO documents shared GPS UART / modem RTS-CTS-associated nets and says modem GPS connection must be disconnected from ESP for the external shield example. Retain routing/flow-control as a hardware qualification item; do not infer receiver failure from no NMEA until this is resolved.
 - Implementation commit: see `REPORT-2026-12-27-gnss-firmware-implementation.md`.
 - Source implementation committed; PlatformIO build NOT RUN by repository integration; upload and indoor/outdoor physical tests NOT RUN. No GNSS PASS claimed.
+
+
+### Stage 2 — vendor GPS UART routing clarification (2026-12-27)
+- Reviewed the current LilyGO T-A7670X-S3 Standard guide: GPIO48/GPIO45 are the external GPS RX/TX signals; modem RTS/CTS are **not connected by default** and are connected only after deliberate solder-pad bridging/separation on the PCB rear.
+- The GNSS firmware therefore assumes the factory-default external GPS routing. Do not enable modem hardware flow control on GPIO48/GPIO45. Only a board previously modified for RTS/CTS needs its solder-pad configuration restored.
+- The guide marks GPIO0 and GPIO45 as ESP32-S3 strapping pins. Firmware configures GPIO0 wake and Serial2 only after startup; this follows the vendor external GPS shield example. Preserve the attached shield's original hardware configuration.
+- NMEA CSV parsing was hardened to preserve empty fields, which occur in no-fix NMEA sentences; GGA/RMC field positions remain correct when optional fields are blank.
