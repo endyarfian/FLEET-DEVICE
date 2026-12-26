@@ -469,3 +469,17 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
   - `firmware/src/app/modem_at_diagnostic.cpp`: commit `faaabd08e970bc9f22c193ec8f04dd15e513b4ab`
   - `firmware/include/app/modem_at_diagnostic.hpp`: commit `46d5a3159cfaa06fe6c2b884e73ec192b5539005`
 - Build, upload, and physical execution of this revised diagnostic have NOT yet been performed/verified. Keep Stage 2 modem gate pending until the operator supplies the new serial log and LED observations.
+
+
+### Stage 2 — modem AT prerequisite PASS (2026-12-27)
+**Guarded modem power-up, AT communication, and identity queries: PASS. GNSS execution remains BLOCKED pending physical hardware verification.**
+- Operator ran the revised `stage-2-at-prereq` firmware through ESP USB, COM8 at 115200 baud. Runtime banner confirms the new Stage 2 modem power-up diagnostic was running.
+- Initial AT probes 1/10 through 10/10 returned no valid response. Firmware then executed exactly one vendor-defined PWRKEY pulse. Post-power-on probes 1/10 and 2/10 still had no response; probe 3/10 returned `AT` / `OK`.
+- `ATI` PASS: SIMCOM INCORPORATED, model `A7670G-LLSE`, revision `V1.11.2`.
+- `AT+SIMCOMATI` PASS: model `A7670G-LLSE`, revision `A124B02A7670M7`, build `A7670M7_B02V01_251111`.
+- Operator confirms the modem-reported IMEI matches the physical sticker. Do not duplicate the unique IMEI in project memory or reports.
+- Diagnostic heartbeat continued after the identity sequence and reported relay remains OFF. GPIO21 / RELAY_CTRL is still required LOW/OFF; OEM starter relay path stays disconnected.
+- This closes the modem AT prerequisite gate and confirms A7670G-LLSE identity for the H799 assembly. It does not prove LTE registration, SIM readiness, data connectivity, internal GNSS, or physical external L76K population.
+- Build output was not separately supplied; firmware runtime execution is evidenced by the new diagnostic banner and full state-machine output. Controlled modem restart/recovery remains NOT TESTED.
+- GNSS remains BLOCKED pending exact LilyGO PCB revision, physical L76K population/marking, antenna/connector verification, GPIO48/45 solder-pad routing, and GPIO0 wake/reset topology. No GNSS commands or GNSS firmware have been run.
+- Immutable physical result: `firmware/tests/stage-2/REPORT-2026-12-27-modem-at-prerequisite.md`; Stage 2 guide updated.
