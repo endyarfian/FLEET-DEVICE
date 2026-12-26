@@ -20,6 +20,7 @@ constexpr uint32_t STATUS_INTERVAL_MS = 5000;
 constexpr uint32_t FIX_FRESHNESS_MS = 3000;
 constexpr uint8_t MODEM_UART_RX_PIN = 5;
 constexpr uint8_t MODEM_UART_TX_PIN = 4;
+constexpr uint8_t MODEM_PWRKEY_PIN = 46;
 constexpr uint32_t MODEM_BAUD = 115200;
 constexpr uint32_t GNSS_STANDBY_SETTLE_MS = 1200;
 constexpr uint32_t MODEM_AT_TIMEOUT_MS = 2000;
@@ -317,6 +318,70 @@ void GnssDiagnostic::runModemAtTest(bool requestGnssStandby) {
                   requestGnssStandby ? "GNSS_STANDBY" : "GNSS_LIVE",
                   atOk ? "PASS" : "FAIL", atiOk ? "PASS" : (atOk ? "FAIL" : "NOT_RUN"));
 }
+void GnssDiagnostic::runModemAtWakeTest() {
+    if (wakeAtTestRun_) {
+        Serial.println("[MODEM-AT][INFO] One-shot PWRKEY wake test already ran; reboot required for another attempt.");
+        return;
+    }
+    wakeAtTestRun_ = true;
+
+    Serial.println();
+    Serial.println("[MODEM-AT] One-shot vendor PWRKEY wake + live-GNSS UART test starting.");
+    Serial.println("[MODEM-AT][SAFETY] Do NOT power off or reset during this test.");
+    Serial.println("[MODEM-AT][SAFETY] GPIO0 stays HIGH; GNSS is not intentionally placed in standby.");
+    Serial.println("[MODEM-AT][SAFETY] GPIO21 remains LOW/OFF. No RESET pulse; exactly one PWRKEY sequence.");
+
+    Serial1.begin(MODEM_BAUD, SERIAL_8N1, MODEM_UART_RX_PIN, MODEM_UART_TX_PIN);
+    Serial1.setTimeout(10);
+    while (Serial1.available()) (void)Serial1.read();
+
+    // Match the LilyGO vendor power-on sequence used in the earlier
+    // successful modem prerequisite diagnostic. Do not repeat automatically.
+    pinMode(MODEM_PWRKEY_PIN, OUTPUT);
+    digitalWrite(MODEM_PWRKEY_PIN, LOW);
+    delay(100);
+    digitalWrite(MODEM_PWRKEY_PIN, HIGH);
+    delay(100);
+    digitalWrite(MODEM_PWRKEY_PIN, LOW);
+    Serial.println("[MODEM-AT][PWRKEY] One vendor pulse sent; waiting 3000 ms.");
+    delay(3000);
+
+    bool atOk = false;
+    char response[512] = {};
+    for (uint8_t attempt = 1; attempt <= 10; ++attempt) {
+        while (Serial1.available()) (void)Serial1.read();
+        Serial.printf("[MODEM-AT][TX] AT attempt=%u/10\n", attempt);
+        Serial1.print("AT\\r\\n");
+        memset(response, 0, sizeof(response));
+        atOk = readModemResponse(response, sizeof(response), 1500);
+        Serial.printf("[MODEM-AT][RX] %s\n", response[0] ? response : "<no response>");
+        if (atOk) {
+            Serial.printf("[MODEM-AT][RESULT] AT: PASS on attempt %u\n", attempt);
+            break;
+        }
+        if (attempt < 10) delay(300);
+    }
+    if (!atOk) Serial.println("[MODEM-AT][RESULT] AT: FAIL after one PWRKEY sequence and 10 bounded probes.");
+
+    bool atiOk = false;
+    if (atOk) {
+        while (Serial1.available()) (void)Serial1.read();
+        Serial.println("[MODEM-AT][TX] ATI");
+        Serial1.print("ATI\\r\\n");
+        memset(response, 0, sizeof(response));
+        atiOk = readModemResponse(response, sizeof(response), MODEM_ATI_TIMEOUT_MS);
+        Serial.printf("[MODEM-AT][RX] %s\n", response[0] ? response : "<no response>");
+        Serial.printf("[MODEM-AT][RESULT] ATI: %s\n", atiOk ? "PASS" : "FAIL");
+    } else {
+        Serial.println("[MODEM-AT][SKIP] ATI skipped because AT did not return OK.");
+    }
+
+    Serial1.end();
+    Serial.println("[MODEM-AT] GPIO0 remained HIGH; GNSS wake state unchanged.");
+    Serial.printf("[MODEM-AT][SUMMARY] mode=GNSS_LIVE_PWRKEY_ONCE AT=%s ATI=%s; one PWRKEY sequence, no RESET.\\n",
+                  atOk ? "PASS" : "FAIL", atiOk ? "PASS" : (atOk ? "FAIL" : "NOT_RUN"));
+}
+
 void GnssDiagnostic::update() {
     while (Serial.available()) {
         const char value = static_cast<char>(Serial.read());
@@ -325,11 +390,13 @@ void GnssDiagnostic::update() {
             usbCommand_[usbCommandLength_] = '\0';
             if (strcmp(usbCommand_, "MODEM_AT_LIVE_TEST") == 0) {
                 runModemAtTest(false);
+            } else if (strcmp(usbCommand_, "MODEM_AT_WAKE_TEST") == 0) {
+                runModemAtWakeTest();
             } else if (strcmp(usbCommand_, "GNSS_AT_TEST") == 0) {
                 runModemAtTest(true);
             } else if (usbCommandLength_ > 0) {
                 Serial.printf("[COMMAND] Unknown command: %s\n", usbCommand_);
-                Serial.println("[COMMAND] Supported: MODEM_AT_LIVE_TEST, GNSS_AT_TEST");
+                Serial.println("[COMMAND] Supported: MODEM_AT_LIVE_TEST, MODEM_AT_WAKE_TEST, GNSS_AT_TEST");
             }
             usbCommandLength_ = 0;
         } else if (usbCommandLength_ < sizeof(usbCommand_) - 1) {
