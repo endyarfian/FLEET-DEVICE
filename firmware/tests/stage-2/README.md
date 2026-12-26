@@ -215,3 +215,18 @@ pio device monitor -b 115200 --port COM8 --filter direct
 ```
 
 For the indoor test, evaluate NMEA counters and checksum results, not location fix. A healthy indoor communication test can show increasing `sentences`, `checksum_ok`, `GGA`, and `RMC` while `[GNSS][FIX] NO_FIX` remains expected. Preserve the complete serial log.
+
+
+## 13. Outdoor L76K position-fix result (2026-12-27)
+
+**PASS — outdoor satellite acquisition and valid position fix observed.** Immutable session evidence: `REPORT-2026-12-27-outdoor-gnss-fix.md`.
+
+Operator serial log shows the receiver transitioning from NO_FIX to VALID:
+- First visible valid report: GGA quality 1, 8 satellites, latitude `-7.614384`, longitude `110.374043`, UTC `174103.000`, date `261226`.
+- Subsequent valid reports maintained 8–9 satellites and coordinates within latitude `-7.614391..-7.614318` and longitude `110.373993..110.374081`.
+- PPS counter increased from 1 to 36 in the supplied excerpt.
+- Cumulative counters at the last sample: 2,750 sentences, 2,749 checksum-valid, 1 checksum-invalid, 259 GGA, 259 RMC.
+- Repeated `[GNSS][FIX] VALID` reports establish fresh GGA/RMC data during the excerpt. The single rejected checksum sentence did not interrupt subsequent valid reports.
+- The excerpt does not establish exact TTFF because the receiver's initial power-on/start timestamp is not present.
+
+This closes outdoor acquisition and position validation for this session. It does not close the entire Stage 2: deliberate loss-of-fix/reacquisition and modem AT responsiveness after stopping GNSS remain NOT TESTED. GPIO21 firmware command is reported forced LOW/OFF, but physical relay voltage/contact state was not measured in this log. OEM starter relay path must remain physically disconnected.
