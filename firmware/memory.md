@@ -521,3 +521,14 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - One intermediate GGA quality 6 sample is estimated/dead reckoning, not ordinary GPS fix; firmware must distinguish it from quality 1. Review GNSS fix classification before further qualification.
 - Immutable evidence: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-reconnect-observation.md`; Stage 2 README updated.
 - COM8 error cause remains unknown. Physical relay voltage/contact state not measured; OEM starter relay path remains physically disconnected.
+
+
+### Stage 2 — GNSS quality classification correction and power-off clarification (2026-12-27)
+- Operator clarified that the COM8 disconnect/reconnect event occurred because the operator manually powered the device OFF. It was not an unexpected MCU reset or spontaneous serial fault. The earlier reconnect observation report is retained as an immutable raw-session record; this clarification supersedes its tentative "apparent restart / cause unknown" interpretation.
+- The post-power-on log showed GNSS returning through NO_FIX and subsequently reacquiring repeated GGA quality-1 fixes with 5–7 satellites and PPS increments. Classify this as **recovery after manual power cycle: OBSERVED**. It is not a deliberate signal-loss/reacquisition test.
+- Source review found the GNSS parser incorrectly accepted all GGA quality codes 1–8 as valid fixes. Corrected `firmware/src/app/gnss_diagnostic.cpp`: only quality 1–5 are accepted as position fixes; quality 6 (estimated/dead reckoning), 7 (manual), and 8 (simulation) are rejected. Quality code is preserved and printed with a descriptive label in NO_FIX status. Fresh accepted GGA plus fresh active RMC remains required.
+- Source commit: `2986f7b20c1b64609c14551a0bdf518ecd7a9ce7`.
+- Immutable correction report: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-quality-classification-correction.md`.
+- Build, upload, and physical retest of this correction remain PENDING. Existing outdoor quality-1 results were collected with the earlier firmware and do not validate the corrected parser.
+- Next: build/upload `stage-2-gnss`; verify outdoor quality-1 still reports VALID and any quality-6 sample reports NO_FIX. After this, plan a controlled GNSS stop followed by modem AT verification. Do not toggle GPIO0 or alter RF wiring until the vendor shield wake and board routing behavior are reviewed.
+- GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains physically disconnected. No `hardware-design/` files changed.
