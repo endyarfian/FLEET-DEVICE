@@ -432,3 +432,17 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - `TEST_REPORT_TEMPLATE.md` is explicitly reserved for future retests; it is not a form the operator must fill for the completed Stage 0 session.
 - The later build regression report is build-only and does not claim a new upload or physical test.
 - Keep GPIO21 LOW/OFF and the OEM starter path disconnected. No hardware-design or firmware source changes were made during this documentation update.
+
+
+### Stage 2 — H799 GNSS architecture identified (2026-12-26)
+**Architecture selected: external Quectel L76K; GNSS execution remains BLOCKED pending AT prerequisite and physical board verification.**
+- Operator identified the modem SKU as H799 and supplied the official LilyGO T-A7670X-S3 Standard documentation.
+- Official LilyGO guide maps H799 to A7670G-LLSE, with no built-in GPS and an external Quectel L76K GPS option. H799 GPS versions must use the dedicated `S3_StandardSeries_External_GPS_Shield` example; other GPS examples are not applicable. H799-01 is a distinct no-GPS option.
+- Required vendor example: `https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/blob/main/examples/S3_StandardSeries_External_GPS_Shield/S3_StandardSeries_External_GPS_Shield.ino`.
+- GPS UART GPIO48/45, PPS GPIO17, external shield wake GPIO0. GPIO48/45 are associated with modem RTS/CTS pads; inspect exact PCB revision and solder-pad routing before initializing GPS UART. Vendor example says modem GPS connection must be disconnected from ESP for this external-GPS shield example.
+- Example's actual GPS UART initialization is 9600 baud. Verify actual L76K output; do not rely on conflicting nearby comment.
+- Do not use internal-GNSS A7670 AT-command examples or assume internal antenna-power AT configuration applies to external L76K.
+- Still pending: exact LilyGO PCB revision, repeatable modem AT / AT+SIMCOMATI and controlled restart, physical L76K population/marking, antenna/connector, GPIO48/45 solder-pad topology and GPIO0 wake wiring/reset implications.
+- No firmware source, PlatformIO environment, GPIO initialization, wiring or hardware-design files changed. No build/upload/physical test performed.
+- Stage 2 remains PREPARED with execution BLOCKED. GPIO21 / RELAY_CTRL remains LOW/OFF; OEM starter relay path disconnected.
+- Immutable record: `firmware/tests/stage-2/REPORT-2026-12-26-H799-architecture-identification.md`.
