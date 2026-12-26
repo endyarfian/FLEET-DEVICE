@@ -382,6 +382,87 @@ void GnssDiagnostic::runModemAtWakeTest() {
                   atOk ? "PASS" : "FAIL", atiOk ? "PASS" : (atOk ? "FAIL" : "NOT_RUN"));
 }
 
+void GnssDiagnostic::startStandbyObservation() {
+    if (standbyObservationState_ != 0) {
+        Serial.println("[GNSS-STANDBY][INFO] Observation already active or completed; reboot required to repeat.");
+        return;
+    }
+    standbyObservationState_ = 1;
+    standbyObservationStartedAt_ = millis();
+    standbyPhaseStartedAt_ = standbyObservationStartedAt_;
+    standbyPhaseStartSentences_ = sentencesSeen_;
+    standbyPhaseStartChecksumPass_ = checksumPass_;
+    standbyPhaseStartChecksumFail_ = checksumFail_;
+    standbyPhaseStartPps_ = ppsCount_;
+    standbyPhaseStartGga_ = ggaCount_;
+    standbyPhaseStartRmc_ = rmcCount_;
+
+    Serial.println();
+    Serial.println("[GNSS-STANDBY] Non-blocking L76K output observation started.");
+    Serial.println("[GNSS-STANDBY][SAFETY] GPIO21 remains LOW/OFF; no PWRKEY or RESET pulse.");
+    Serial.println("[GNSS-STANDBY][SAFETY] Do NOT power off or reset until observation completes.");
+    Serial.println("[GNSS-STANDBY] Phase 1/3: BASELINE, GPIO0=HIGH, duration=10s.");
+}
+
+void GnssDiagnostic::printStandbyPhase(const char* phase, uint32_t now) {
+    Serial.printf("[GNSS-STANDBY][%s] duration_ms=%lu NMEA=%lu checksum_ok=%lu checksum_bad=%lu GGA=%lu RMC=%lu PPS=%lu\\n",
+                  phase,
+                  static_cast<unsigned long>(now - standbyPhaseStartedAt_),
+                  static_cast<unsigned long>(sentencesSeen_ - standbyPhaseStartSentences_),
+                  static_cast<unsigned long>(checksumPass_ - standbyPhaseStartChecksumPass_),
+                  static_cast<unsigned long>(checksumFail_ - standbyPhaseStartChecksumFail_),
+                  static_cast<unsigned long>(ggaCount_ - standbyPhaseStartGga_),
+                  static_cast<unsigned long>(rmcCount_ - standbyPhaseStartRmc_),
+                  static_cast<unsigned long>(ppsCount_ - standbyPhaseStartPps_));
+}
+
+void GnssDiagnostic::updateStandbyObservation(uint32_t now) {
+    if (standbyObservationState_ == 0 || standbyObservationState_ == 4) return;
+
+    if (standbyObservationState_ == 1 &&
+        static_cast<uint32_t>(now - standbyPhaseStartedAt_) >= 10000) {
+        printStandbyPhase("BASELINE_GPIO0_HIGH", now);
+        digitalWrite(GPS_SHIELD_WAKE_PIN, LOW);
+        standbyObservationState_ = 2;
+        standbyPhaseStartedAt_ = now;
+        standbyPhaseStartSentences_ = sentencesSeen_;
+        standbyPhaseStartChecksumPass_ = checksumPass_;
+        standbyPhaseStartChecksumFail_ = checksumFail_;
+        standbyPhaseStartPps_ = ppsCount_;
+        standbyPhaseStartGga_ = ggaCount_;
+        standbyPhaseStartRmc_ = rmcCount_;
+        Serial.println("[GNSS-STANDBY] Phase 2/3: STANDBY_REQUEST, GPIO0=LOW, duration=10s.");
+        Serial.println("[GNSS-STANDBY] NMEA and PPS parsing continue during this phase.");
+        return;
+    }
+
+    if (standbyObservationState_ == 2 &&
+        static_cast<uint32_t>(now - standbyPhaseStartedAt_) >= 10000) {
+        printStandbyPhase("GPIO0_LOW_REQUEST", now);
+        digitalWrite(GPS_SHIELD_WAKE_PIN, HIGH);
+        standbyObservationState_ = 3;
+        standbyPhaseStartedAt_ = now;
+        standbyPhaseStartSentences_ = sentencesSeen_;
+        standbyPhaseStartChecksumPass_ = checksumPass_;
+        standbyPhaseStartChecksumFail_ = checksumFail_;
+        standbyPhaseStartPps_ = ppsCount_;
+        standbyPhaseStartGga_ = ggaCount_;
+        standbyPhaseStartRmc_ = rmcCount_;
+        Serial.println("[GNSS-STANDBY] Phase 3/3: WAKE_REQUEST, GPIO0=HIGH, duration=20s.");
+        Serial.println("[GNSS-STANDBY] Waiting for NMEA/PPS activity to resume.");
+        return;
+    }
+
+    if (standbyObservationState_ == 3 &&
+        static_cast<uint32_t>(now - standbyPhaseStartedAt_) >= 20000) {
+        printStandbyPhase("GPIO0_HIGH_WAKE", now);
+        standbyObservationState_ = 4;
+        Serial.println("[GNSS-STANDBY][SUMMARY] Observation complete; GPIO0 remains HIGH.");
+        Serial.println("[GNSS-STANDBY][SUMMARY] Compare NMEA/PPS deltas across all three phases.");
+        Serial.println("[GNSS-STANDBY][LIMIT] This observes output activity only; it does not measure current or prove low-power entry.");
+    }
+}
+
 void GnssDiagnostic::update() {
     while (Serial.available()) {
         const char value = static_cast<char>(Serial.read());
@@ -392,11 +473,13 @@ void GnssDiagnostic::update() {
                 runModemAtTest(false);
             } else if (strcmp(usbCommand_, "MODEM_AT_WAKE_TEST") == 0) {
                 runModemAtWakeTest();
+            } else if (strcmp(usbCommand_, "GNSS_STANDBY_OBSERVE") == 0) {
+                startStandbyObservation();
             } else if (strcmp(usbCommand_, "GNSS_AT_TEST") == 0) {
                 runModemAtTest(true);
             } else if (usbCommandLength_ > 0) {
                 Serial.printf("[COMMAND] Unknown command: %s\n", usbCommand_);
-                Serial.println("[COMMAND] Supported: MODEM_AT_LIVE_TEST, MODEM_AT_WAKE_TEST, GNSS_AT_TEST");
+                Serial.println("[COMMAND] Supported: MODEM_AT_LIVE_TEST, MODEM_AT_WAKE_TEST, GNSS_AT_TEST, GNSS_STANDBY_OBSERVE");
             }
             usbCommandLength_ = 0;
         } else if (usbCommandLength_ < sizeof(usbCommand_) - 1) {
@@ -417,6 +500,7 @@ void GnssDiagnostic::update() {
     previousPpsLevel_ = ppsLevel;
 
     const uint32_t now = millis();
+    updateStandbyObservation(now);
     if (static_cast<uint32_t>(now - lastStatusAt_) >= STATUS_INTERVAL_MS) {
         lastStatusAt_ = now;
         printStatus(now);
