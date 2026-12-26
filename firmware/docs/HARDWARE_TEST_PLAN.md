@@ -91,21 +91,22 @@ Pass gate: stable modem power, repeatable AT communication, SKU and firmware ide
 **Purpose:** Determine which GPS architecture is physically present and verify location output.
 
 Prerequisites:
-- Stage 1 PASS.
-- Modem SKU and GPS architecture confirmed (internal GNSS vs external L76K).
-- Correct GNSS antenna/module installed.
-- GNSS antenna power control configured only according to the identified SKU and vendor instructions.
-- GPS UART pins must not conflict with modem RTS/CTS configuration.
+- Operational modem AT prerequisite PASS (the original draft's Stage 1 modem checks; TFT operational Stage 1 PASS does not substitute for it).
+- Modem SKU and GPS architecture confirmed. Current device is operator-identified H799 / A7670G-LLSE: external Quectel L76K path, no internal GNSS.
+- Physical L76K population/marking and GNSS antenna connection verified.
+- Follow LilyGO `S3_StandardSeries_External_GPS_Shield` example only for H799 GPS; do not use internal-GNSS modem commands/examples.
+- Verify exact PCB revision and rear solder-pad topology. GPS UART GPIO48/45 overlap the modem RTS/CTS-associated pads; do not use both functions concurrently.
+- Verify external shield wake GPIO0 electrical connection and safe reset/strapping behavior before driving it.
 
 Tests:
-- S2.1 Identify GNSS hardware path.
-- S2.2 Enable GNSS using the correct vendor-supported method.
-- S2.3 Confirm GNSS status response.
-- S2.4 Confirm NMEA or parsed location data is received.
+- S2.1 Identify H799 external-L76K architecture and physically verify module/antenna.
+- S2.2 Verify GPS UART / RTS-CTS solder-pad routing and external shield wake topology.
+- S2.3 Start external L76K using the H799-specific LilyGO external-GPS shield sequence.
+- S2.4 Confirm NMEA stream or parsed location data is received.
 - S2.5 Outdoor sky-view acquisition test; record time-to-first-fix.
 - S2.6 Verify latitude, longitude, fix validity, satellites, and timestamp.
 - S2.7 Loss-of-fix and reacquisition test.
-- S2.8 Stop/disable GNSS and verify modem remains responsive.
+- S2.8 Stop external GPS and verify modem AT remains responsive.
 
 Pass gate: valid fix and repeatable data under suitable outdoor conditions. Indoor no-fix is not automatically a hardware failure.
 
