@@ -194,3 +194,24 @@ Implementation details and validation boundary are recorded in `REPORT-2026-12-2
 - Build, upload, indoor NMEA, outdoor fix/TTFF, PPS and post-GNSS modem AT recovery remain PENDING.
 - GPIO48/GPIO45 are shared with modem RTS/CTS-associated pads. Do not enable hardware flow control on those nets; missing NMEA is not a receiver FAIL until routing is understood.
 - GPIO21 / RELAY_CTRL remains LOW/OFF. No hardware-design changes.
+
+
+## 12. Build and upload commands
+
+Run from PowerShell:
+
+```powershell
+cd "D:\DIY PROJECT\A.T.O.M\FLEET-DEVICE"
+git pull origin main
+cd firmware
+pio run -e stage-2-gnss
+```
+
+Only after the build succeeds and the GPIO48/GPIO45 routing is known to be compatible with the external GPS shield, upload through the ESP USB port (not Modem-USB):
+
+```powershell
+pio run -e stage-2-gnss -t upload --upload-port COM8
+pio device monitor -b 115200 --port COM8 --filter direct
+```
+
+For the indoor test, evaluate NMEA counters and checksum results, not location fix. A healthy indoor communication test can show increasing `sentences`, `checksum_ok`, `GGA`, and `RMC` while `[GNSS][FIX] NO_FIX` remains expected. Preserve the complete serial log.
