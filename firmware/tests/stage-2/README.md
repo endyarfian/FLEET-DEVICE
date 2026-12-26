@@ -230,3 +230,12 @@ Operator serial log shows the receiver transitioning from NO_FIX to VALID:
 - The excerpt does not establish exact TTFF because the receiver's initial power-on/start timestamp is not present.
 
 This closes outdoor acquisition and position validation for this session. It does not close the entire Stage 2: deliberate loss-of-fix/reacquisition and modem AT responsiveness after stopping GNSS remain NOT TESTED. GPIO21 firmware command is reported forced LOW/OFF, but physical relay voltage/contact state was not measured in this log. OEM starter relay path must remain physically disconnected.
+
+
+## 14. GNSS reconnect / post-restart recovery observation (2026-12-27)
+
+A further operator-supplied log showed valid quality-1 GPS fixes before a COM8 serial disconnect, followed by a new diagnostic banner and reset NMEA counters after reconnect. The receiver initially returned NO_FIX, then recovered to repeated quality-1 fixes with 5–7 satellites and PPS count increasing to 18. This is recorded in `REPORT-2026-12-27-gnss-reconnect-observation.md`.
+
+Classify this as **recovery observed after apparent diagnostic/MCU restart**, not as a controlled loss-of-fix/reacquisition test. The COM error and counter reset suggest a restart but do not establish its cause. The deliberate loss-of-fix/reacquisition test remains NOT TESTED.
+
+One intermediate GGA report had quality 6 (estimated/dead reckoning), which must not be accepted as an ordinary GPS fix. Subsequent quality-1 reports are valid GPS-fix evidence. Review/fix firmware classification so quality 6 is separately represented.
