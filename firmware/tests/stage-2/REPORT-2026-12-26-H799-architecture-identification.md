@@ -1,7 +1,7 @@
 # Stage 2 — H799 GNSS Architecture Identification
 
 - Date: 2026-12-26
-- Repository: endyar fian/FLEET-DEVICE
+- Repository: endyarfian/FLEET-DEVICE
 - Scope: vendor documentation review and operator-provided modem SKU identification
 - Firmware source changes: none
 - Hardware-design changes: none
