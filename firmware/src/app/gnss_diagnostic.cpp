@@ -351,7 +351,7 @@ void GnssDiagnostic::runModemAtWakeTest() {
     for (uint8_t attempt = 1; attempt <= 10; ++attempt) {
         while (Serial1.available()) (void)Serial1.read();
         Serial.printf("[MODEM-AT][TX] AT attempt=%u/10\n", attempt);
-        Serial1.print("AT\\r\\n");
+        Serial1.print("AT\r\n");
         memset(response, 0, sizeof(response));
         atOk = readModemResponse(response, sizeof(response), 1500);
         Serial.printf("[MODEM-AT][RX] %s\n", response[0] ? response : "<no response>");
@@ -367,7 +367,7 @@ void GnssDiagnostic::runModemAtWakeTest() {
     if (atOk) {
         while (Serial1.available()) (void)Serial1.read();
         Serial.println("[MODEM-AT][TX] ATI");
-        Serial1.print("ATI\\r\\n");
+        Serial1.print("ATI\r\n");
         memset(response, 0, sizeof(response));
         atiOk = readModemResponse(response, sizeof(response), MODEM_ATI_TIMEOUT_MS);
         Serial.printf("[MODEM-AT][RX] %s\n", response[0] ? response : "<no response>");
@@ -378,7 +378,7 @@ void GnssDiagnostic::runModemAtWakeTest() {
 
     Serial1.end();
     Serial.println("[MODEM-AT] GPIO0 remained HIGH; GNSS wake state unchanged.");
-    Serial.printf("[MODEM-AT][SUMMARY] mode=GNSS_LIVE_PWRKEY_ONCE AT=%s ATI=%s; one PWRKEY sequence, no RESET.\\n",
+    Serial.printf("[MODEM-AT][SUMMARY] mode=GNSS_LIVE_PWRKEY_ONCE AT=%s ATI=%s; one PWRKEY sequence, no RESET.\n",
                   atOk ? "PASS" : "FAIL", atiOk ? "PASS" : (atOk ? "FAIL" : "NOT_RUN"));
 }
 
