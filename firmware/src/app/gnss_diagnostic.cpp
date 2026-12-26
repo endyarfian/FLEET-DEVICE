@@ -253,8 +253,11 @@ void GnssDiagnostic::printStatus(uint32_t now) {
     const bool rmcFresh = rmcActive_ &&
         static_cast<uint32_t>(now - lastActiveRmcAt_) <= FIX_FRESHNESS_MS;
     const bool fix = ggaFresh && rmcFresh;
+    const bool gsaFresh = gsaCount_ > 0 &&
+        static_cast<uint32_t>(now - lastGsaAt_) <= FIX_FRESHNESS_MS;
+    const uint8_t ppsLevel = digitalRead(GPS_PPS_PIN) ? 1 : 0;
 
-    Serial.printf("[GNSS][STATUS] sentences=%lu checksum_ok=%lu checksum_bad=%lu GGA=%lu RMC=%lu PPS=%lu\n",
+    Serial.printf("[GNSS][STATUS] sentences=%lu checksum_ok=%lu checksum_bad=%lu GGA=%lu RMC=%lu GSA=%lu GSA_DIM=%s GSA_FRESH=%s PPS=%lu PPS_LEVEL=%u\n",
                   static_cast<unsigned long>(sentencesSeen_),
                   static_cast<unsigned long>(checksumPass_),
                   static_cast<unsigned long>(checksumFail_),
