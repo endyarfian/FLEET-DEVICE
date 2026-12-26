@@ -405,7 +405,7 @@ void GnssDiagnostic::startStandbyObservation() {
 }
 
 void GnssDiagnostic::printStandbyPhase(const char* phase, uint32_t now) {
-    Serial.printf("[GNSS-STANDBY][%s] duration_ms=%lu NMEA=%lu checksum_ok=%lu checksum_bad=%lu GGA=%lu RMC=%lu PPS=%lu\\n",
+    Serial.printf("[GNSS-STANDBY][%s] duration_ms=%lu NMEA=%lu checksum_ok=%lu checksum_bad=%lu GGA=%lu RMC=%lu PPS=%lu\n",
                   phase,
                   static_cast<unsigned long>(now - standbyPhaseStartedAt_),
                   static_cast<unsigned long>(sentencesSeen_ - standbyPhaseStartSentences_),
