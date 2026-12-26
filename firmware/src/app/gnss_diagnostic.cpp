@@ -27,6 +27,27 @@ bool isRmc(const char* sentence) {
     return strstr(sentence, "RMC,") != nullptr;
 }
 
+// NMEA GGA quality 1-5 represent positioning fixes. Quality 6 is
+// estimated/dead reckoning; 7 is manual and 8 is simulation.
+bool isPositionFixQuality(int quality) {
+    return quality >= 1 && quality <= 5;
+}
+
+const char* qualityLabel(uint8_t quality) {
+    switch (quality) {
+        case 0: return "INVALID_NO_FIX";
+        case 1: return "GPS_FIX";
+        case 2: return "DIFFERENTIAL_GPS";
+        case 3: return "PPS_FIX";
+        case 4: return "RTK_FIXED";
+        case 5: return "RTK_FLOAT";
+        case 6: return "ESTIMATED_DEAD_RECKONING";
+        case 7: return "MANUAL";
+        case 8: return "SIMULATION";
+        default: return "UNKNOWN";
+    }
+}
+
 size_t splitCsvFields(char* line, char* fields[], size_t capacity) {
     if (line == nullptr || fields == nullptr || capacity == 0) return 0;
     size_t count = 1;
@@ -117,9 +138,9 @@ void GnssDiagnostic::parseGga(char* sentence) {
     const double lat = parseCoordinate(fields[2], fields[3]);
     const double lon = parseCoordinate(fields[4], fields[5]);
 
-    fixQuality_ = quality > 0 && quality <= 8 ? static_cast<uint8_t>(quality) : 0;
+    fixQuality_ = quality >= 0 && quality <= 8 ? static_cast<uint8_t>(quality) : 0;
     satellites_ = sats >= 0 && sats <= 99 ? static_cast<uint8_t>(sats) : 0;
-    ggaFix_ = fixQuality_ > 0 && fields[2][0] != '\0' && fields[4][0] != '\0' &&
+    ggaFix_ = isPositionFixQuality(quality) && fields[2][0] != '\0' && fields[4][0] != '\0' &&
               lat >= -90.0 && lat <= 90.0 && lon >= -180.0 && lon <= 180.0;
     if (ggaFix_) {
         latitude_ = lat;
@@ -195,7 +216,8 @@ void GnssDiagnostic::printStatus(uint32_t now) {
                       fixQuality_, satellites_, latitude_, longitude_,
                       utcTime_, utcDate_);
     } else {
-        Serial.printf("[GNSS][FIX] NO_FIX gga=%s rmc=%s sats=%u\n",
+        Serial.printf("[GNSS][FIX] NO_FIX quality=%u(%s) gga=%s rmc=%s sats=%u\n",
+                      fixQuality_, qualityLabel(fixQuality_),
                       ggaFresh ? "fresh" : "stale_or_invalid",
                       rmcFresh ? "active" : "inactive_or_stale",
                       satellites_);
