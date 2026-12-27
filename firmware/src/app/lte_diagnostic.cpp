@@ -13,16 +13,27 @@ constexpr uint8_t MODEM_POWER_SAVE_MODE_PIN = 42;
 constexpr uint32_t MODEM_BAUD = 115200;
 constexpr uint32_t STARTUP_SETTLE_MS = 1500;
 constexpr uint32_t AT_TIMEOUT_MS = 1500;
-constexpr uint32_t COMMAND_TIMEOUT_MS = 3000;
+constexpr uint32_t COMMAND_TIMEOUT_MS = 5000;
 constexpr uint32_t COMMAND_GAP_MS = 350;
 constexpr uint32_t AT_GAP_MS = 300;
 constexpr uint32_t PWRKEY_PREPARE_MS = 100;
 constexpr uint32_t PWRKEY_PULSE_MS = 100;
 constexpr uint32_t MODEM_BOOT_WAIT_MS = 3000;
 
+// Read-only status queries only. No APN writes, operator selection, PDP activation,
+ // socket opening, ping, or user-data transmission in this diagnostic revision.
 constexpr const char* COMMANDS[] = {
-    "AT+CPIN?", "AT+CSQ", "AT+COPS?", "AT+CEREG?",
-    "AT+CGREG?", "AT+CGATT?", "AT+CGDCONT?"
+    "AT+CPIN?",
+    "AT+CFUN?",
+    "AT+CSQ",
+    "AT+COPS?",
+    "AT+CEREG?",
+    "AT+CREG?",
+    "AT+CNMP?",
+    "AT+CMNB?",
+    "AT+CGATT?",
+    "AT+CGPADDR=1",
+    "AT+CGDCONT?"
 };
 
 } // namespace
@@ -53,7 +64,7 @@ void LteDiagnostic::begin() {
                   MODEM_RX_PIN, MODEM_TX_PIN, static_cast<unsigned long>(MODEM_BAUD));
     Serial.println("[LTE] GPIO42=HIGH; GPIO7=DTR LOW; GPIO46=PWRKEY inactive LOW.");
     Serial.println("[LTE] AT preflight: max 10 probes; one PWRKEY pulse only if all fail.");
-    Serial.println("[LTE] No RESET, APN writes, operator lock, PDP activation, or GNSS pin changes.");
+    Serial.println("[LTE] Read-only SIM/radio/network/PDP status only; no RESET, APN writes, operator lock, PDP activation, socket, ping, or GNSS pin changes.");
     Serial.println("[SAFETY] GPIO21 RELAY_CTRL remains forced LOW/OFF.");
 }
 
@@ -140,8 +151,8 @@ void LteDiagnostic::finishCurrentCommand() {
     if (commandIndex_ >= COMMAND_COUNT) {
         state_ = State::COMPLETE;
         Serial.println("[LTE][SUMMARY] Read-only query sequence complete.");
-        Serial.println("[LTE][SUMMARY] Interpret CPIN/CSQ/COPS/CEREG/CGREG/CGATT before APN or operator changes.");
-        Serial.println("[LTE][LIMIT] No packet-data session or internet connectivity was tested.");
+        Serial.println("[LTE][SUMMARY] Review SIM, radio function/mode, registration, attachment and PDP address before any data-session test.");
+        Serial.println("[LTE][LIMIT] Read-only only: no PDP activation, socket, ping, or internet reachability test was performed.");
         Serial.println("[SAFETY] GPIO21 remains LOW/OFF; no RESET; PWRKEY used at most once.");
         return;
     }
