@@ -598,3 +598,16 @@ Immutable evidence: firmware/tests/stage-1/REPORT-2026-12-26-physical-display-ac
 - Source commits: `2d5853ee73afc206ff7488066aef611cd7ecb061` (ISR and GSA parser), `d8b807bde70469ee863928a29694e1e9d34c618e` (header), `6ca260ea3c39092d69d44a7c1aeab3b44a3e0f3d` (GSA/PPS status output fix).
 - Stage 2 README section 20 records the diagnostic change. Build, upload and physical validation are PENDING; do not claim PPS recovery until logs show edge counts advancing.
 - Next: operator fast-forward pull, build `stage-2-gnss`, upload to COM8, then run passive outdoor observation with GPIO0 HIGH. Expect `GSA_DIM=...`, `GSA_FRESH=...`, `PPS=...`, and `PPS_LEVEL=...` in status. Do not run `GNSS_STANDBY_OBSERVE` yet. GPIO21 remains LOW/OFF; OEM starter relay path remains physically disconnected.
+
+
+### Stage 2 — GNSS standby / wake / PPS recovery final physical observation (2026-12-27)
+- Operator ran the non-blocking `GNSS_STANDBY_OBSERVE` command on COM8 at 115200 baud.
+- Baseline GPIO0 HIGH / 10 s: NMEA 130, checksum-valid 130, bad 0, GGA 10, RMC 10, PPS 10; GNSS VALID quality 1, GSA_DIM=3D, 14 satellites.
+- GPIO0 LOW / 10 s: NMEA 0, GGA 0, RMC 0, PPS 0; heartbeat continued.
+- GPIO0 HIGH wake / 20 s: NMEA 251, checksum-valid 251, bad 0, GGA 19, RMC 19, PPS 6.
+- Fresh VALID quality-1 fix with GSA_DIM=3D and 12 satellites returned by 18:06:00. PPS had not advanced at that first valid sample, but resumed during the wake phase: PPS=35 at 18:06:10, then 40, 45, 50 and 55 at five-second intervals. This is consistent with approximately 1 Hz after recovery.
+- Result: NMEA/PPS cessation on GPIO0 LOW request PASS; NMEA/fix/PPS recovery on GPIO0 HIGH PASS for this session. The prior session with no observed PPS after wake remains preserved as historical evidence and is superseded for the tested setup by this later successful run.
+- The command issued no PWRKEY/RESET pulse, restored GPIO0 HIGH and left it HIGH. Firmware reported GPIO21 LOW/OFF; physical relay voltage/contact state was not measured. OEM starter relay path remains physically disconnected.
+- Immutable report: `firmware/tests/stage-2/REPORT-2026-12-27-gnss-standby-wake-pps-final.md`; Stage 2 README section 21 updated.
+- Important limit: this proves observable output behavior, not actual low-power entry or current reduction. GNSS/shield supply-current comparison remains NOT TESTED. LTE registration/data and modem AT after stopping GNSS remain PENDING; controlled modem restart/recovery remains NOT TESTED.
+- Next: if standby power saving is required, prepare a safe current-measurement procedure at a defined GNSS/shield supply point, comparing GPIO0 HIGH and LOW under controlled supply/load conditions. Do not modify `hardware-design/` unless explicitly requested.
