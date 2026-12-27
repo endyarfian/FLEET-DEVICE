@@ -612,3 +612,34 @@ pio device monitor -b 115200 --port COM8 --filter time
 ```
 
 **Status:** source updated; build/upload/physical execution PENDING. Preserve the complete log, especially the raw response if `AT+NETOPEN` fails. Do not run a modem power cycle or PWRKEY/RESET recovery as part of this diagnostic.
+
+
+## 28. A7670 SSL/TLS capability and certificate-store probe (read-only)
+
+Environment: `stage-2-tls-capability`.
+
+This diagnostic performs an AT preflight (maximum 10 attempts; no PWRKEY/RESET fallback), then sends only these read/test queries:
+- `AT+CSSLCFG=?` — supported SSL context configuration parameters.
+- `AT+CCERTLIST` — list certificate files already stored in the modem.
+- `AT+CCHSET=?` — supported SSL socket reporting modes.
+- `AT+CCHMODE?` — current SSL socket data mode.
+
+No SSL context is modified; no certificate is uploaded/deleted; no PDP activation, TLS handshake, HTTP request, MQTT connection, credentials, or payload is sent. GPIO21 remains LOW/OFF. GPIO42 is HIGH and DTR GPIO7 is LOW. This stage only checks whether the installed A7670 firmware exposes the documented SSL command family and whether a CA certificate is already stored.
+
+Build/upload:
+```powershell
+cd "D:\DIY PROJECT\A.T.O.M\FLEET-DEVICE"
+git pull origin main
+cd firmware
+pio run -e stage-2-tls-capability
+```
+
+Only after a successful build:
+```powershell
+pio run -e stage-2-tls-capability -t upload --upload-port COM8
+pio device monitor -b 115200 --port COM8 --filter time
+```
+
+Capture complete responses, especially `AT+CSSLCFG=?` and `AT+CCERTLIST`. Do not manually send `AT+CCERTDOWN`, `AT+CSSLCFG=...`, `AT+CCHSTART`, or `AT+CCHOPEN` yet. The next TLS test requires selecting and provisioning the correct public CA certificate and configuring peer verification; a TLS connection with verification disabled is not an acceptable production acceptance test.
+
+**Status:** source and environment committed; build/upload/physical validation PENDING.
