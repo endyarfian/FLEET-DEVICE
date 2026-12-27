@@ -15,6 +15,8 @@
 #include "app/lte_connectivity_diagnostic.hpp"
 #elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
 #include "app/lte_operator_scan_diagnostic.hpp"
+#elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
+#include "app/lte_telkomsel_select_diagnostic.hpp"
 #endif
 
 namespace {
@@ -51,6 +53,8 @@ fleet::LteDiagnostic lteDiagnostic;
 fleet::LteConnectivityDiagnostic lteConnectivityDiagnostic;
 #elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
 fleet::LteOperatorScanDiagnostic lteOperatorScanDiagnostic;
+#elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
+fleet::LteTelkomselSelectDiagnostic lteTelkomselSelectDiagnostic;
 #endif
 
 void printInputState(const char* label, bool active) {
@@ -83,6 +87,8 @@ void printStartupReport() {
     Serial.println("Mode: STAGE 2 — LTE DNS / OUTBOUND TCP CONNECTIVITY DIAGNOSTIC");
 #elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
     Serial.println("Mode: STAGE 2 — LTE READ-ONLY OPERATOR AVAILABILITY SCAN");
+#elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
+    Serial.println("Mode: STAGE 2 — CONTROLLED TELKOMSEL OPERATOR SELECTION");
 #else
     Serial.println("Mode: SAFE INPUT MONITOR");
 #endif
@@ -142,6 +148,8 @@ void setup() {
     lteConnectivityDiagnostic.begin();
 #elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
     lteOperatorScanDiagnostic.begin();
+#elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
+    lteTelkomselSelectDiagnostic.begin();
 #else
     Serial.println("[MODE] SAFE INPUT MONITOR");
 #endif
@@ -167,6 +175,8 @@ void loop() {
     lteConnectivityDiagnostic.update();
 #elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
     lteOperatorScanDiagnostic.update();
+#elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
+    lteTelkomselSelectDiagnostic.update();
 #endif
 
 #if defined(FLEET_STAGE_1_TFT)
@@ -208,6 +218,8 @@ void loop() {
         Serial.println("[HEARTBEAT] stage-2 LTE connectivity diagnostic running; relay remains OFF");
 #elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
         Serial.println("[HEARTBEAT] stage-2 LTE operator scan running; relay remains OFF");
+#elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
+        Serial.println("[HEARTBEAT] stage-2 Telkomsel selection diagnostic running; relay remains OFF");
 #else
         Serial.println("[HEARTBEAT] diagnostic loop running; relay remains OFF");
 #endif
