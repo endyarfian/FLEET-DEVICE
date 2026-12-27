@@ -11,6 +11,8 @@
 #include "app/gnss_diagnostic.hpp"
 #elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
 #include "app/lte_diagnostic.hpp"
+#elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
+#include "app/lte_connectivity_diagnostic.hpp"
 #endif
 
 namespace {
@@ -43,6 +45,8 @@ fleet::ModemAtDiagnostic modemAtDiagnostic;
 fleet::GnssDiagnostic gnssDiagnostic;
 #elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
 fleet::LteDiagnostic lteDiagnostic;
+#elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
+fleet::LteConnectivityDiagnostic lteConnectivityDiagnostic;
 #endif
 
 void printInputState(const char* label, bool active) {
@@ -71,6 +75,8 @@ void printStartupReport() {
     Serial.println("Mode: STAGE 2 — EXTERNAL L76K GNSS DIAGNOSTIC");
 #elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
     Serial.println("Mode: STAGE 2 — LTE SIM / NETWORK REGISTRATION DIAGNOSTIC");
+#elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
+    Serial.println("Mode: STAGE 2 — LTE DNS / OUTBOUND TCP CONNECTIVITY DIAGNOSTIC");
 #else
     Serial.println("Mode: SAFE INPUT MONITOR");
 #endif
@@ -126,6 +132,8 @@ void setup() {
     gnssDiagnostic.begin();
 #elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
     lteDiagnostic.begin();
+#elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
+    lteConnectivityDiagnostic.begin();
 #else
     Serial.println("[MODE] SAFE INPUT MONITOR");
 #endif
@@ -147,6 +155,8 @@ void loop() {
     gnssDiagnostic.update();
 #elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
     lteDiagnostic.update();
+#elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
+    lteConnectivityDiagnostic.update();
 #endif
 
 #if defined(FLEET_STAGE_1_TFT)
@@ -184,6 +194,8 @@ void loop() {
         Serial.println("[HEARTBEAT] stage-2 external L76K GNSS diagnostic running; relay remains OFF");
 #elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
         Serial.println("[HEARTBEAT] stage-2 LTE SIM/network diagnostic running; relay remains OFF");
+#elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
+        Serial.println("[HEARTBEAT] stage-2 LTE connectivity diagnostic running; relay remains OFF");
 #else
         Serial.println("[HEARTBEAT] diagnostic loop running; relay remains OFF");
 #endif
