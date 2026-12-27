@@ -1,6 +1,6 @@
 # Stage 2 — GNSS and LTE Connectivity Validation
 
-<escape>**Authoritative scope (updated 2026-12-27):** Stage 2 covers GNSS and LTE connectivity only. MQTT/MQTTS, TLS configuration, CA-certificate provisioning/validation, TLS handshake, broker authentication, publish/subscribe, and backend persistence are deferred to Stage 3.</escape>
+**Authoritative scope (updated 2026-12-27):** Stage 2 covers GNSS and LTE connectivity only. MQTT/MQTTS, TLS configuration, CA-certificate provisioning/validation, TLS handshake, broker authentication, publish/subscribe, and backend persistence are deferred to Stage 3.
 
 **Current evidence summary:** GNSS functional evidence and LTE connectivity evidence are recorded in the dated reports in this directory. Use the latest dated report for each subsystem as the source of current test status; do not infer a full Stage 2 PASS from one subsystem's result.
 
