@@ -553,3 +553,32 @@ pio device monitor -b 115200 --port COM8 --filter time
 ```
 
 Capture the complete log from the start. Redact IMEI/IMSI/ICCID, phone numbers, and credentials.
+
+
+## 26. Telkomsel packet-attachment and PDP status (read-only)
+
+Environment: `stage-2-telkomsel-data-status`.
+
+This diagnostic is intended to run after the controlled Telkomsel selection test. It performs an AT preflight (10 attempts maximum, then stops) and sends only:
+
+- `AT+CPIN?`
+- `AT+CFUN?`
+- `AT+CSQ`
+- `AT+COPS?`
+- `AT+CEREG?`
+- `AT+CGATT?`
+- `AT+CGACT?`
+- `AT+CGPADDR=1`
+- `AT+CGDCONT?`
+
+It does not configure or pulse PWRKEY, does not use RESET, does not change operator/APN/PDP settings, does not activate PDP, and does not open DNS/socket/ping/data sessions. GPIO21 remains LOW/OFF; GNSS GPIOs are untouched. This is a status snapshot only, not an internet-connectivity test.
+
+Build/upload:
+```powershell
+cd "D:\DIY PROJECT\A.T.O.M\FLEET-DEVICE"
+git pull origin main
+cd firmware
+pio run -e stage-2-telkomsel-data-status
+pio run -e stage-2-telkomsel-data-status -t upload --upload-port COM8
+pio device monitor -b 115200 --port COM8 --filter time
+```
