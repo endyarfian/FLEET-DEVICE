@@ -21,6 +21,8 @@
 #include "app/telkomsel_data_status_diagnostic.hpp"
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
 #include "app/tls_capability_diagnostic.hpp"
+#elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
+#include "app/modem_recovery_diagnostic.hpp"
 #endif
 
 namespace {
@@ -63,6 +65,8 @@ fleet::LteTelkomselSelectDiagnostic lteTelkomselSelectDiagnostic;
 fleet::TelkomselDataStatusDiagnostic telkomselDataStatusDiagnostic;
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
 fleet::TlsCapabilityDiagnostic tlsCapabilityDiagnostic;
+#elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
+fleet::ModemRecoveryDiagnostic modemRecoveryDiagnostic;
 #endif
 
 void printInputState(const char* label, bool active) {
@@ -101,6 +105,8 @@ void printStartupReport() {
     Serial.println("Mode: STAGE 2 — TELKOMSEL PACKET / PDP READ-ONLY STATUS");
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
     Serial.println("Mode: STAGE 2 — MODEM TLS CAPABILITY READ-ONLY PROBE");
+#elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
+    Serial.println("Mode: STAGE 2 — CONTROLLED MODEM RECOVERY (ONE PWRKEY MAX)");
 #else
     Serial.println("Mode: SAFE INPUT MONITOR");
 #endif
@@ -166,6 +172,8 @@ void setup() {
     telkomselDataStatusDiagnostic.begin();
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
     tlsCapabilityDiagnostic.begin();
+#elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
+    modemRecoveryDiagnostic.begin();
 #else
     Serial.println("[MODE] SAFE INPUT MONITOR");
 #endif
@@ -197,6 +205,8 @@ void loop() {
     telkomselDataStatusDiagnostic.update();
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
     tlsCapabilityDiagnostic.update();
+#elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
+    modemRecoveryDiagnostic.update();
 #endif
 
 #if defined(FLEET_STAGE_1_TFT)
@@ -244,6 +254,8 @@ void loop() {
         Serial.println("[HEARTBEAT] stage-2 Telkomsel data-status diagnostic running; relay remains OFF");
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
         Serial.println("[HEARTBEAT] stage-2 TLS capability diagnostic running; relay remains OFF");
+#elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
+        Serial.println("[HEARTBEAT] stage-2 modem recovery diagnostic running; relay remains OFF");
 #else
         Serial.println("[HEARTBEAT] diagnostic loop running; relay remains OFF");
 #endif
