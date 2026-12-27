@@ -526,3 +526,30 @@ Expected console markers:
 - `[LTE-OPSCAN][TELKOMSEL] PLMN 51010 FOUND` or `NOT FOUND`
 
 Do not manually send `AT+COPS=1,2,"51010"` yet. First share the complete scan result (redact IMEI/IMSI/ICCID and phone numbers). We will inspect the status tuple and then decide whether a controlled Telkomsel selection test is justified.
+
+
+## 25. Controlled Telkomsel manual-selection test
+
+Environment: `stage-2-telkomsel-select`. This is a one-shot diagnostic per firmware boot.
+
+- AT preflight: up to 10 probes; no PWRKEY/RESET fallback.
+- Requests manual numeric operator selection with `AT+COPS=1,2,"51010"`. No access-technology restriction is supplied.
+- Waits up to 180 seconds for the modem command to finish, then checks `AT+COPS?` and `AT+CEREG?` every 10 seconds for up to 120 seconds.
+- PASS requires serving PLMN 51010 and EPS registration status 1 (home) or 5 (roaming).
+- If the modem rejects/times out the selection, or Telkomsel is not selected and EPS-registered within 120 seconds, firmware requests automatic selection using `AT+COPS=0`, then records `COPS?` and `CEREG?` for recovery review.
+- A successful `AT+COPS=0` response confirms the automatic-selection command was accepted, not that service has fully re-registered. Review the final status queries.
+- No APN/PDP changes, packet activation, DNS, sockets, data payload, PWRKEY/RESET, or GNSS GPIO changes. GPIO21 / RELAY_CTRL remains LOW/OFF.
+
+**Warning:** manual selection may interrupt the current XL/CMLink connection. The Java Mifi SIM must permit Telkomsel roaming; network visibility in `AT+COPS=?` is not proof of SIM authorization. A PASS here proves operator selection and EPS registration only, not packet attachment, internet, TLS, or MQTT.
+
+Build/upload:
+```powershell
+cd "D:\DIY PROJECT\A.T.O.M\FLEET-DEVICE"
+git pull origin main
+cd firmware
+pio run -e stage-2-telkomsel-select
+pio run -e stage-2-telkomsel-select -t upload --upload-port COM8
+pio device monitor -b 115200 --port COM8 --filter time
+```
+
+Capture the complete log from the start. Redact IMEI/IMSI/ICCID, phone numbers, and credentials.
