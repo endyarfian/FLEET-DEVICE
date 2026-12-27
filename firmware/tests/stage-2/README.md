@@ -683,3 +683,49 @@ Acceptance:
 - `[MODEM-RECOVERY][FATAL]`: no response after one pulse and bounded retries; stop and inspect hardware power path. Do not repeat PWRKEY attempts.
 
 This test proves AT responsiveness only, not SIM readiness, Telkomsel registration, packet data, TLS, or MQTT. Capture the complete serial log. Redact SIM/device identifiers and credentials.
+
+## 30. Final scope decision — Stage 2 GNSS + LTE only (2026-12-27)
+
+**Authoritative scope decision:** Stage 2 is limited to GNSS functional validation and LTE network/data-connectivity validation. MQTT, MQTTS, SSL/TLS configuration, certificate provisioning/validation, TLS handshake, broker authentication, publish, and subscribe are explicitly deferred to Stage 3. This section supersedes older Stage 2 notes below that describe TLS capability work as a Stage 2 activity; those records remain historical evidence only.
+
+### Stage 2 acceptance boundary
+
+| Area | Required evidence | Current evidence / interpretation |
+|---|---|---|
+| External GNSS | L76K NMEA reception, valid outdoor position fix, loss/reacquisition, PPS behavior | Operator logs previously confirmed indoor NMEA, outdoor quality-1 fix, loss/reacquisition, and PPS wake recovery. GNSS functional validation PASS for the tested assembly. |
+| LTE registration | SIM ready, modem functional, operator/roaming registration | Read-only modem logs showed CFUN:1, CEREG:0,5 (registered while roaming), and XL PLMN 51011. |
+| Packet service | Packet attachment and active PDP context/address | Logs showed CGATT:1, CGACT:1,1, and PDP address 10.177.158.110. |
+| Internet path | DNS resolution and outbound TCP reachability to the public API endpoint | api.beejourney.net resolved to 188.166.240.184; TCP connection to port 443 opened and closed successfully. |
+
+The DNS/TCP result proves only name resolution and TCP reachability to the API host on port 443. It does not prove HTTPS/TLS, HTTP/API authentication, MQTT, or MQTTS. api.beejourney.net is not to be assumed to be the MQTT broker.
+
+### Stage 2 excluded activities
+
+The following are not Stage 2 acceptance criteria and must not block Stage 2 closure:
+- SSL context configuration or SSL/TLS parameter writes;
+- CA certificate upload, certificate-store management, or certificate validation;
+- TLS handshake, HTTPS requests, or API authentication;
+- MQTT/MQTTS broker connection, username/password authentication, publish, or subscribe.
+
+The successful isolated AT+CSSLCFG=? capability probe is retained as a modem capability observation only. It is not evidence of TLS operation and is not a Stage 2 pass criterion. The older stage-2-tls-capability and stage-2-ssl-cfg-probe artifacts are retained for traceability; do not run them as part of Stage 2 closure.
+
+### Stage 3 handoff
+
+Stage 3 will own end-to-end MQTT/MQTTS integration, including:
+1. Confirm the exact broker hostname/IP and port with the backend owner; do not infer it from the public API hostname.
+2. Obtain the public root CA certificate (ca.crt) and verify the broker certificate chain and DNS/IP SAN match the chosen connection endpoint.
+3. Confirm device identity and provisioned broker credentials through the backend's secure channel. Never commit passwords, private keys, or production secrets to this repository.
+4. Configure the A7670G-LLSE SSL context for TLS 1.2 and server authentication with CA validation; enable SNI when connecting by DNS hostname and keep certificate time validation enabled after modem clock synchronization.
+5. Validate TLS handshake and certificate verification before enabling MQTT authentication or application payloads.
+6. Validate broker connect, controlled publish, subscribe/receive, reconnect behavior, and telemetry delivery with non-sensitive test payloads.
+
+Do not weaken peer verification (for example, authmode=0, ignore-CN, or ignore-local-time) to obtain a passing connection. Do not write SSL settings or upload certificates until the broker endpoint, CA file, and certificate identity have been reviewed.
+
+### Safety constraints carried forward
+
+- GPIO21 / RELAY_CTRL remains LOW/OFF throughout diagnostics; OEM starter relay path remains physically disconnected.
+- No PWRKEY or RESET action without a separately reviewed plan and explicit operator authorization. The prior one-time recovery pulse is historical and does not authorize another pulse.
+- Preserve GNSS shield wake GPIO0 HIGH after GNSS tests; do not power down/reset while it is LOW.
+- Keep Stage 2 GNSS/LTE evidence immutable. Record later corrections as dated addenda rather than rewriting prior operator logs.
+
+**Stage 2 disposition:** scope is frozen to GNSS + LTE connectivity. Existing operator evidence supports GNSS functional PASS and LTE data-path PASS through DNS + TCP to the API endpoint. MQTT/TLS readiness is intentionally not assessed until Stage 3.
