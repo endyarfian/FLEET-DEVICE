@@ -492,3 +492,37 @@ pio device monitor -b 115200 --port COM8 --filter time
 ```
 
 **Status: source/environment implemented; build, upload and physical execution PENDING.** Capture the complete log. If AT preflight fails, stop; this environment will not toggle modem power.
+
+
+## 22. Read-only Telkomsel operator availability scan
+
+The dedicated PlatformIO environment `stage-2-operator-scan` performs an AT preflight and then sends only `AT+COPS=?`. Its purpose is to determine whether PLMN `51010` (Telkomsel) is visible at the device's current location.
+
+Safety and scope:
+- GPIO21 / `RELAY_CTRL` remains LOW/OFF.
+- GPIO42 is HIGH and modem DTR GPIO7 is LOW.
+- Modem UART is Serial1, ESP32 RX GPIO5 / TX GPIO4, 115200 baud.
+- No PWRKEY or RESET pin is configured, driven, or pulsed by this diagnostic.
+- No `AT+COPS=` operator-selection command is sent; no manual lock, deregistration, APN/PDP modification, PDP activation, DNS, socket, or user payload.
+- AT preflight stops after 10 unsuccessful probes; it has no automatic PWRKEY recovery.
+- `AT+COPS=?` is a read-only test command. SIMCom A76XX documentation lists a maximum response time of 60 seconds; firmware allows 75 seconds and captures up to 8191 response characters.
+- A network scan can temporarily affect service. Run it when a short interruption of the current XL roaming connection is acceptable.
+- In the returned operator tuple, status 0=unknown, 1=available, 2=current, 3=forbidden. Check the raw tuple for PLMN `51010`; presence alone does not mean Java Mifi authorizes that roaming partner.
+- A scan result is location/time dependent. Not seeing Telkomsel once does not prove it is permanently unavailable.
+
+Build and upload from PowerShell:
+```powershell
+cd "D:\\DIY PROJECT\\A.T.O.M\\FLEET-DEVICE"
+git pull origin main
+cd firmware
+pio run -e stage-2-operator-scan
+pio run -e stage-2-operator-scan -t upload --upload-port COM8
+pio device monitor -b 115200 --port COM8 --filter time
+```
+
+Expected console markers:
+- `[LTE-OPSCAN][AT] PASS`
+- `[LTE-OPSCAN][RAW-BEGIN]` / `[LTE-OPSCAN][RAW-END]`
+- `[LTE-OPSCAN][TELKOMSEL] PLMN 51010 FOUND` or `NOT FOUND`
+
+Do not manually send `AT+COPS=1,2,"51010"` yet. First share the complete scan result (redact IMEI/IMSI/ICCID and phone numbers). We will inspect the status tuple and then decide whether a controlled Telkomsel selection test is justified.
