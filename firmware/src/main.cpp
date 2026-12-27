@@ -9,6 +9,8 @@
 #include "app/modem_at_diagnostic.hpp"
 #elif defined(FLEET_STAGE_2_GNSS)
 #include "app/gnss_diagnostic.hpp"
+#elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
+#include "app/lte_diagnostic.hpp"
 #endif
 
 namespace {
@@ -39,6 +41,8 @@ fleet::DisplayManager displayManager;
 fleet::ModemAtDiagnostic modemAtDiagnostic;
 #elif defined(FLEET_STAGE_2_GNSS)
 fleet::GnssDiagnostic gnssDiagnostic;
+#elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
+fleet::LteDiagnostic lteDiagnostic;
 #endif
 
 void printInputState(const char* label, bool active) {
@@ -65,6 +69,8 @@ void printStartupReport() {
     Serial.println("Mode: STAGE 2 — MODEM POWER-UP + AT PREREQUISITE");
 #elif defined(FLEET_STAGE_2_GNSS)
     Serial.println("Mode: STAGE 2 — EXTERNAL L76K GNSS DIAGNOSTIC");
+#elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
+    Serial.println("Mode: STAGE 2 — LTE SIM / NETWORK REGISTRATION DIAGNOSTIC");
 #else
     Serial.println("Mode: SAFE INPUT MONITOR");
 #endif
@@ -118,6 +124,8 @@ void setup() {
     modemAtDiagnostic.begin();
 #elif defined(FLEET_STAGE_2_GNSS)
     gnssDiagnostic.begin();
+#elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
+    lteDiagnostic.begin();
 #else
     Serial.println("[MODE] SAFE INPUT MONITOR");
 #endif
@@ -137,6 +145,8 @@ void loop() {
     modemAtDiagnostic.update();
 #elif defined(FLEET_STAGE_2_GNSS)
     gnssDiagnostic.update();
+#elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
+    lteDiagnostic.update();
 #endif
 
 #if defined(FLEET_STAGE_1_TFT)
@@ -172,6 +182,8 @@ void loop() {
         Serial.println("[HEARTBEAT] stage-2 modem AT prerequisite running; relay remains OFF");
 #elif defined(FLEET_STAGE_2_GNSS)
         Serial.println("[HEARTBEAT] stage-2 external L76K GNSS diagnostic running; relay remains OFF");
+#elif defined(FLEET_STAGE_2_LTE_DIAGNOSTIC)
+        Serial.println("[HEARTBEAT] stage-2 LTE SIM/network diagnostic running; relay remains OFF");
 #else
         Serial.println("[HEARTBEAT] diagnostic loop running; relay remains OFF");
 #endif
