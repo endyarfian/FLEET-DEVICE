@@ -582,3 +582,33 @@ pio run -e stage-2-telkomsel-data-status
 pio run -e stage-2-telkomsel-data-status -t upload --upload-port COM8
 pio device monitor -b 115200 --port COM8 --filter time
 ```
+
+
+## 27. Public API endpoint DNS and TCP reachability diagnostic (2026-12-27)
+
+The `stage-2-lte-connectivity` environment now targets the backend API host `api.beejourney.net` on TCP port 443, not the legacy MQTT hostname. This is intentionally a **DNS + TCP-only** test:
+- `AT+NETOPEN?` checks socket-service state; if closed, the diagnostic attempts `AT+NETOPEN` once.
+- `AT+CDNSGIP="api.beejourney.net"` resolves the API hostname.
+- `AT+CIPOPEN` attempts TCP to the resolved IPv4 address on port 443.
+- `AT+CIPCLOSE=0` closes the test socket. The modem socket service is not explicitly shut down.
+- On failure, the diagnostic prints the raw modem response so the actual error can be reviewed.
+
+No TLS handshake, HTTP request, API authentication, MQTT connection, credentials, or application payload is sent. A TCP PASS proves only that a TCP connection to the API host's port 443 can be established; it does not prove TLS certificate validation or API functionality. The API hostname is not assumed to be the MQTT broker hostname.
+
+Safety: no PWRKEY/RESET, no APN/operator/PDP configuration changes, no GNSS GPIO changes; GPIO21 remains LOW/OFF and the OEM starter relay path remains physically disconnected. `AT+NETOPEN` may activate the modem's socket service and consume a small amount of data; the test does not send `AT+NETCLOSE`.
+
+Build/upload:
+```powershell
+cd "D:\DIY PROJECT\A.T.O.M\FLEET-DEVICE"
+git pull origin main
+cd firmware
+pio run -e stage-2-lte-connectivity
+```
+
+Only if the build succeeds:
+```powershell
+pio run -e stage-2-lte-connectivity -t upload --upload-port COM8
+pio device monitor -b 115200 --port COM8 --filter time
+```
+
+**Status:** source updated; build/upload/physical execution PENDING. Preserve the complete log, especially the raw response if `AT+NETOPEN` fails. Do not run a modem power cycle or PWRKEY/RESET recovery as part of this diagnostic.
