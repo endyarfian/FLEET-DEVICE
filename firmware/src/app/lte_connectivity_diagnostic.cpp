@@ -11,7 +11,7 @@ void LteConnectivityDiagnostic::clear(){memset(buf_,0,sizeof(buf_));len_=0;}
 void LteConnectivityDiagnostic::read(){while(Serial1.available()&&len_<sizeof(buf_)-1){int c=Serial1.read();if(c<0)break;buf_[len_++]=(char)c;}buf_[len_]=0;}
 void LteConnectivityDiagnostic::send(const char*c,State s,uint32_t t){clear();Serial.printf("[LTE-DATA][TX] %s\n",c);Serial1.print(c);Serial1.print("\r\n");started_=millis();timeout_=t;state_=s;}
 bool LteConnectivityDiagnostic::dns(){const char*p=strstr(buf_,"+CDNSGIP: 1,");if(!p)return false;const char*a=strchr(p,',');if(!a)return false;const char*b=strchr(a+1,',');if(!b)return false;const char*s=b+1;while(*s==' '||*s=='"')++s;const char*e=s;while(*e&&*e!='"'&&*e!=','&&*e!='\r'&&*e!='\n')++e;size_t n=e-s;if(!n||n>=sizeof(ip_))return false;memcpy(ip_,s,n);ip_[n]=0;return true;}
-void LteConnectivityDiagnostic::fail(const char*m){Serial.printf("[LTE-DATA][FAIL] %s\n",m);Serial.println("[SAFETY] GPIO21 LOW/OFF; no PWRKEY/RESET; no credentials or payload sent.");state_=State::FAILED;}
+void LteConnectivityDiagnostic::fail(const char*m){Serial.printf("[LTE-DATA][FAIL] %s\n",m);if(len_){Serial.println("[LTE-DATA][RAW-RESPONSE-BEGIN]");Serial.println(buf_);Serial.println("[LTE-DATA][RAW-RESPONSE-END]");}else Serial.println("[LTE-DATA][RAW-RESPONSE] <empty>");Serial.println("[SAFETY] GPIO21 LOW/OFF; no PWRKEY/RESET; no credentials or payload sent.");state_=State::FAILED;}
 void LteConnectivityDiagnostic::update(){uint32_t n=millis();switch(state_){
 case State::STARTUP:if(n-started_>=START)state_=State::SEND_AT;break;
 case State::SEND_AT:clear();Serial.printf("[LTE-DATA][AT] Probe %u/10\n",attempts_+1);Serial1.print("AT\r\n");started_=n;state_=State::WAIT_AT;break;
