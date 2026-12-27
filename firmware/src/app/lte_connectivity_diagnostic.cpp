@@ -3,10 +3,10 @@
 #include <cstring>
 namespace fleet { namespace {
 constexpr uint8_t RX=5,TX=4,DTR=7,MODEM_PS_CTRL=42; constexpr uint32_t START=1500,ATTO=1500,GAP=300,NETTO=120000,DNSTO=15000,TCPT0=45000,CLOSET0=15000;
-constexpr char HOST[]="mqtt.endyarfian.web.id"; constexpr uint16_t PORT=8883;
+constexpr char HOST[]="api.beejourney.net"; constexpr uint16_t PORT=443;
 bool has(const char*s,const char*t){return s&&strstr(s,t);}
 }
-void LteConnectivityDiagnostic::begin(){pinMode(MODEM_PS_CTRL,OUTPUT);digitalWrite(MODEM_PS_CTRL,HIGH);pinMode(DTR,OUTPUT);digitalWrite(DTR,LOW);Serial1.begin(115200,SERIAL_8N1,RX,TX);Serial1.setTimeout(10);state_=State::STARTUP;started_=millis();attempts_=0;clear();Serial.println("[LTE-DATA] DNS + outbound TCP test; PWRKEY/RESET untouched.");Serial.printf("[LTE-DATA] Target %s:%u; no TLS or application payload. GPIO42=HIGH, DTR=LOW.\n",HOST,PORT);Serial.println("[LTE-DATA] NETOPEN may activate PDP service/use a small amount of data; NETCLOSE not sent.");Serial.println("[SAFETY] GPIO21 remains LOW/OFF.");}
+void LteConnectivityDiagnostic::begin(){pinMode(MODEM_PS_CTRL,OUTPUT);digitalWrite(MODEM_PS_CTRL,HIGH);pinMode(DTR,OUTPUT);digitalWrite(DTR,LOW);Serial1.begin(115200,SERIAL_8N1,RX,TX);Serial1.setTimeout(10);state_=State::STARTUP;started_=millis();attempts_=0;clear();Serial.println("[LTE-DATA] DNS + outbound TCP test; PWRKEY/RESET untouched.");Serial.printf("[LTE-DATA] Target %s:%u; TCP reachability only, no TLS or application payload. GPIO42=HIGH, DTR=LOW.\n",HOST,PORT);Serial.println("[LTE-DATA] NETOPEN may activate PDP service/use a small amount of data; NETCLOSE not sent.");Serial.println("[SAFETY] GPIO21 remains LOW/OFF.");}
 void LteConnectivityDiagnostic::clear(){memset(buf_,0,sizeof(buf_));len_=0;}
 void LteConnectivityDiagnostic::read(){while(Serial1.available()&&len_<sizeof(buf_)-1){int c=Serial1.read();if(c<0)break;buf_[len_++]=(char)c;}buf_[len_]=0;}
 void LteConnectivityDiagnostic::send(const char*c,State s,uint32_t t){clear();Serial.printf("[LTE-DATA][TX] %s\n",c);Serial1.print(c);Serial1.print("\r\n");started_=millis();timeout_=t;state_=s;}
