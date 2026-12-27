@@ -13,6 +13,8 @@
 #include "app/lte_diagnostic.hpp"
 #elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
 #include "app/lte_connectivity_diagnostic.hpp"
+#elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
+#include "app/lte_operator_scan_diagnostic.hpp"
 #endif
 
 namespace {
@@ -47,6 +49,8 @@ fleet::GnssDiagnostic gnssDiagnostic;
 fleet::LteDiagnostic lteDiagnostic;
 #elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
 fleet::LteConnectivityDiagnostic lteConnectivityDiagnostic;
+#elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
+fleet::LteOperatorScanDiagnostic lteOperatorScanDiagnostic;
 #endif
 
 void printInputState(const char* label, bool active) {
@@ -77,6 +81,8 @@ void printStartupReport() {
     Serial.println("Mode: STAGE 2 — LTE SIM / NETWORK REGISTRATION DIAGNOSTIC");
 #elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
     Serial.println("Mode: STAGE 2 — LTE DNS / OUTBOUND TCP CONNECTIVITY DIAGNOSTIC");
+#elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
+    Serial.println("Mode: STAGE 2 — LTE READ-ONLY OPERATOR AVAILABILITY SCAN");
 #else
     Serial.println("Mode: SAFE INPUT MONITOR");
 #endif
@@ -134,6 +140,8 @@ void setup() {
     lteDiagnostic.begin();
 #elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
     lteConnectivityDiagnostic.begin();
+#elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
+    lteOperatorScanDiagnostic.begin();
 #else
     Serial.println("[MODE] SAFE INPUT MONITOR");
 #endif
@@ -157,6 +165,8 @@ void loop() {
     lteDiagnostic.update();
 #elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
     lteConnectivityDiagnostic.update();
+#elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
+    lteOperatorScanDiagnostic.update();
 #endif
 
 #if defined(FLEET_STAGE_1_TFT)
@@ -196,6 +206,8 @@ void loop() {
         Serial.println("[HEARTBEAT] stage-2 LTE SIM/network diagnostic running; relay remains OFF");
 #elif defined(FLEET_STAGE_2_LTE_CONNECTIVITY)
         Serial.println("[HEARTBEAT] stage-2 LTE connectivity diagnostic running; relay remains OFF");
+#elif defined(FLEET_STAGE_2_OPERATOR_SCAN)
+        Serial.println("[HEARTBEAT] stage-2 LTE operator scan running; relay remains OFF");
 #else
         Serial.println("[HEARTBEAT] diagnostic loop running; relay remains OFF");
 #endif
