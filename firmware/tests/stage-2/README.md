@@ -1,6 +1,24 @@
-# Stage 2 — GPS / GNSS Validation
+# Stage 2 — GNSS and LTE Connectivity Validation
 
-**Status: external L76K GNSS functional output validation PASS, including NMEA/PPS cessation on GPIO0 LOW request and NMEA/fix/PPS recovery on GPIO0 HIGH. Standby current reduction NOT TESTED. Modem AT after stopping GNSS and controlled modem restart/recovery remain PENDING.**
+<escape>**Authoritative scope (updated 2026-12-27):** Stage 2 covers GNSS and LTE connectivity only. MQTT/MQTTS, TLS configuration, CA-certificate provisioning/validation, TLS handshake, broker authentication, publish/subscribe, and backend persistence are deferred to Stage 3.</escape>
+
+**Current evidence summary:** GNSS functional evidence and LTE connectivity evidence are recorded in the dated reports in this directory. Use the latest dated report for each subsystem as the source of current test status; do not infer a full Stage 2 PASS from one subsystem's result.
+
+## Scope and document precedence
+
+- This scope statement supersedes older wording in historical notes below that describes Stage 2 as GNSS-only or discusses SSL/TLS capability probes.
+- GNSS and LTE are separate validation tracks and must each have their own evidence-backed result.
+- A DNS lookup proves name resolution; a TCP connection proves reachability to the tested host and port. Neither proves HTTPS, TLS certificate validation, MQTT/MQTTS, or backend persistence.
+- SSL capability/probe firmware and reports are retained as historical exploratory artifacts. They are not Stage 2 acceptance criteria and must not be run as part of the current Stage 2 procedure.
+- Keep dated test reports immutable. Update this README when the stage scope or current handover summary changes.
+
+## Current test documents
+
+- `TEST_REPORT_TEMPLATE.md` — current combined GNSS + LTE session report template.
+- `REPORT-*.md` — dated evidence; preserve each report as an immutable record.
+- `../stage-3/README.md` — TLS/MQTTS and MQTT integration plan.
+
+---
 
 ## 1. Objective
 
