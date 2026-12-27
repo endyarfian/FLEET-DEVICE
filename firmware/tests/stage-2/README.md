@@ -643,3 +643,43 @@ pio device monitor -b 115200 --port COM8 --filter time
 Capture complete responses, especially `AT+CSSLCFG=?` and `AT+CCERTLIST`. Do not manually send `AT+CCERTDOWN`, `AT+CSSLCFG=...`, `AT+CCHSTART`, or `AT+CCHOPEN` yet. The next TLS test requires selecting and provisioning the correct public CA certificate and configuring peer verification; a TLS connection with verification disabled is not an acceptable production acceptance test.
 
 **Status:** source and environment committed; build/upload/physical validation PENDING.
+
+## 29. Controlled A7670X modem recovery (2026-12-27)
+
+Dedicated PlatformIO environment: `stage-2-modem-recovery`.
+
+This is a bounded recovery procedure for a modem that previously responded to AT but currently has no NETLIGHT and no UART response.
+
+Sequence:
+1. Configure modem UART at 115200 (ESP32 RX GPIO5 / TX GPIO4), GPIO42 HIGH (power-save disabled), GPIO7 DTR LOW (keep awake), and GPIO0 HIGH (restore external GNSS shield wake request).
+2. Set GPIO46 PWRKEY idle LOW and wait 1.5 seconds.
+3. Send up to 10 initial `AT` probes, each with a 1.5-second response timeout and 300 ms gap.
+4. If any probe returns a valid `OK`, stop without pulsing PWRKEY.
+5. Only if all 10 initial probes fail, issue exactly one LilyGO vendor-sequence PWRKEY pulse: LOW for 100 ms, HIGH for 100 ms, then LOW.
+6. Wait 3 seconds for modem startup, then send up to 10 more `AT` probes with the same timeout/gap.
+7. Stop on the first valid `OK`, or fail permanently after the post-pulse probe limit. No second pulse or RESET is issued.
+
+**PWRKEY caution:** PWRKEY is a toggle control. If the modem is powered on but its UART is unresponsive, the single pulse could turn it off. This procedure was explicitly authorized for this recovery attempt. Do not manually press PWRKEY or run another power-cycle diagnostic during the same session.
+
+No ATI/IMEI query, SIM query, operator selection, APN/PDP modification or activation, DNS/socket, TLS, MQTT, credentials, or payload is sent. GPIO21 / RELAY_CTRL remains LOW/OFF. GNSS UART is untouched; GPIO0 is restored HIGH. No `hardware-design/` files are changed.
+
+Build and upload from PowerShell:
+```powershell
+cd "D:\\DIY PROJECT\\A.T.O.M\\FLEET-DEVICE"
+git pull origin main
+cd firmware
+pio run -e stage-2-modem-recovery
+```
+
+Only after a successful build:
+```powershell
+pio run -e stage-2-modem-recovery -t upload --upload-port COM8
+pio device monitor -b 115200 --port COM8 --filter time
+```
+
+Acceptance:
+- `[MODEM-RECOVERY][RESULT] Initial AT PASS`: modem was already responsive; PWRKEY was not pulsed.
+- `[MODEM-RECOVERY][RESULT] Post-PWRKEY AT PASS`: modem responded after the one recovery pulse.
+- `[MODEM-RECOVERY][FATAL]`: no response after one pulse and bounded retries; stop and inspect hardware power path. Do not repeat PWRKEY attempts.
+
+This test proves AT responsiveness only, not SIM readiness, Telkomsel registration, packet data, TLS, or MQTT. Capture the complete serial log. Redact SIM/device identifiers and credentials.
