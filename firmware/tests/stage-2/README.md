@@ -381,3 +381,46 @@ This closes the previously pending **observed PPS wake recovery** item for this 
 **Next qualification:** if standby power saving is required, measure current at a defined GNSS/shield supply point with GPIO0 HIGH versus GPIO0 LOW, keeping supply voltage and other loads controlled. Do not use total USB input current as receiver-only current without accounting for other loads.
 
 GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains physically disconnected. No `hardware-design/` files changed.
+
+## 22. LTE SIM and network registration diagnostic (2026-12-27)
+
+A dedicated environment `stage-2-lte-diagnostic` has been added for the Java Mifi IoT SIM installed in the LilyGO T-A7670X-S3 Standard / A7670G-LLSE assembly.
+
+Scope is intentionally read-only. The firmware sends these queries over the modem UART:
+- `AT+CPIN?` — SIM readiness.
+- `AT+CSQ` — radio signal quality.
+- `AT+COPS?` — currently selected operator and access technology.
+- `AT+CEREG?` — EPS/LTE registration status.
+- `AT+CGREG?` — packet-domain registration status.
+- `AT+CGATT?` — packet-service attachment.
+- `AT+CGDCONT?` — existing PDP context/APN profile.
+
+The diagnostic does not query ICCID/IMSI/IMEI, write an APN, force an operator, activate a PDP context, send user data, pulse PWRKEY, or reset the modem. GPIO42 is set HIGH and GPIO7 DTR LOW, matching the previously validated awake configuration. GPIO21 remains forced LOW/OFF. GPIO0 and GNSS UART are not changed by this environment.
+
+### Build and upload
+
+From the `firmware/` directory:
+
+```powershell
+pio run -e stage-2-lte-diagnostic
+pio run -e stage-2-lte-diagnostic -t upload --upload-port COM8
+pio device monitor -b 115200 --port COM8 --filter time
+```
+
+Use the actual COM port if it differs from COM8. Upload through the ESP USB connector, not the modem USB connector.
+
+### Acceptance and interpretation
+
+Do not mark LTE registration PASS from SIM dashboard `ACTIVE` alone. Review the complete serial output:
+- `+CPIN: READY` indicates the SIM is ready.
+- `+CSQ` reports signal quality; `99,99` means unknown/not detectable.
+- `+COPS` identifies the selected operator; confirm whether it is Telkomsel or another permitted roaming partner.
+- `+CEREG` status 1 means registered on home network; status 5 means registered while roaming. Other values need investigation.
+- `+CGATT: 1` means packet service is attached.
+- `+CGDCONT` shows configured PDP context(s), including APN if present; it does not prove a data session is active.
+
+Do not force Telkomsel or assume a generic Telkomsel APN. First capture the read-only results. If SIM is ready but registration is denied/searching, ask Java Mifi support for the allowed roaming operator list and the required IoT APN/profile. If registration and packet attachment pass, proceed to a separately controlled PDP activation and internet reachability test.
+
+Redact ICCID, IMSI, IMEI, phone numbers, and any credentials before sharing logs. The current firmware intentionally avoids querying the first three.
+
+**Status:** firmware source and PlatformIO environment committed; compile/upload and physical SIM/network results are PENDING. No LTE registration or internet-connectivity PASS is claimed yet.
