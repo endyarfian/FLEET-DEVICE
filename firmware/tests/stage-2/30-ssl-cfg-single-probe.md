@@ -1,6 +1,6 @@
-# Stage 2 — isolated AT+CSSLCFG=? probe
+# Historical diagnostic — isolated AT+CSSLCFG=? probe (deferred to Stage 3)
 
-Environment: `stage-2-ssl-cfg-probe`.
+Environment: `stage-2-ssl-cfg-probe` (historical Stage 2-named environment; not part of Stage 2 acceptance).
 
 Purpose: isolate the A7670G-LLSE modem response to exactly one SSL capability test command after a basic AT preflight.
 
@@ -11,6 +11,10 @@ Purpose: isolate the A7670G-LLSE modem response to exactly one SSL capability te
 3. Send up to three plain `AT` preflight probes (2.5 s each). If no AT response is obtained, stop. No PWRKEY/RESET recovery is attempted.
 4. If AT responds, send exactly one `AT+CSSLCFG=?`.
 5. Capture raw UART response for up to 15 seconds. Stop on `OK`, `ERROR`, or timeout.
+
+## Current classification
+
+Per the 2026-12-27 scope decision in firmware/tests/stage-2/README.md, SSL/TLS and MQTT testing are deferred to Stage 3. This file is retained as historical evidence of a read-only modem capability probe. Do not run it as part of Stage 2 closure. The successful AT+CSSLCFG=? response proves command capability reporting only; it does not prove TLS handshake, certificate validation, HTTPS, or MQTT.
 
 ## Safety and scope
 
