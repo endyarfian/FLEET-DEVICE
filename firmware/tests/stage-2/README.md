@@ -473,3 +473,22 @@ pio device monitor -b 115200 --port COM8 --filter time
 Capture the complete log from the beginning of the diagnostic sequence, including CPIN, CFUN, CSQ, COPS, CEREG, CREG, CNMP, CMNB, CGATT, CGPADDR and CGDCONT. Redact all unique SIM/device identifiers and credentials.
 
 **Status: source updated; compile, upload and physical validation PENDING.** No internet connectivity PASS is claimed. If attachment and PDP address remain present, the next separately reviewed test may assess actual data reachability. Do not perform PDP activation or socket commands until the read-only results are reviewed and the exact A7670G firmware command support is confirmed.
+
+
+## 24. LTE DNS and outbound TCP connectivity diagnostic
+
+New environment `stage-2-lte-connectivity`: AT preflight (10 attempts, no PWRKEY fallback); query `AT+NETOPEN?`; if closed, issue `AT+NETOPEN` once; resolve `mqtt.endyarfian.web.id` using `AT+CDNSGIP`; open TCP to resolved IP port 8883 with `AT+CIPOPEN`; close socket 0 with `AT+CIPCLOSE`. Network service remains open; no `AT+NETCLOSE`.
+
+No APN/operator changes, PWRKEY/RESET, GPIO0/GNSS changes, TLS handshake, MQTT credentials or payload. `NETOPEN` activates PDP socket service and may consume a small amount of data. TCP success proves TCP reachability only, not TLS/MQTT/backend. GPIO21 remains LOW/OFF; OEM starter relay path stays physically disconnected.
+
+Build/upload:
+```powershell
+cd "D:\DIY PROJECT\A.T.O.M\FLEET-DEVICE"
+git pull origin main
+cd firmware
+pio run -e stage-2-lte-connectivity
+pio run -e stage-2-lte-connectivity -t upload --upload-port COM8
+pio device monitor -b 115200 --port COM8 --filter time
+```
+
+**Status: source/environment implemented; build, upload and physical execution PENDING.** Capture the complete log. If AT preflight fails, stop; this environment will not toggle modem power.
