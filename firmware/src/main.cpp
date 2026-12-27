@@ -21,6 +21,8 @@
 #include "app/telkomsel_data_status_diagnostic.hpp"
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
 #include "app/tls_capability_diagnostic.hpp"
+#elif defined(FLEET_STAGE_2_SSL_CFG_PROBE)
+#include "app/ssl_cfg_single_probe_diagnostic.hpp"
 #elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
 #include "app/modem_recovery_diagnostic.hpp"
 #endif
@@ -65,6 +67,8 @@ fleet::LteTelkomselSelectDiagnostic lteTelkomselSelectDiagnostic;
 fleet::TelkomselDataStatusDiagnostic telkomselDataStatusDiagnostic;
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
 fleet::TlsCapabilityDiagnostic tlsCapabilityDiagnostic;
+#elif defined(FLEET_STAGE_2_SSL_CFG_PROBE)
+fleet::SslCfgSingleProbeDiagnostic sslCfgSingleProbeDiagnostic;
 #elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
 fleet::ModemRecoveryDiagnostic modemRecoveryDiagnostic;
 #endif
@@ -105,6 +109,8 @@ void printStartupReport() {
     Serial.println("Mode: STAGE 2 — TELKOMSEL PACKET / PDP READ-ONLY STATUS");
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
     Serial.println("Mode: STAGE 2 — MODEM TLS CAPABILITY READ-ONLY PROBE");
+#elif defined(FLEET_STAGE_2_SSL_CFG_PROBE)
+    Serial.println("Mode: STAGE 2 — ISOLATED AT+CSSLCFG=? READ-ONLY PROBE");
 #elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
     Serial.println("Mode: STAGE 2 — CONTROLLED MODEM RECOVERY (ONE PWRKEY MAX)");
 #else
@@ -172,6 +178,8 @@ void setup() {
     telkomselDataStatusDiagnostic.begin();
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
     tlsCapabilityDiagnostic.begin();
+#elif defined(FLEET_STAGE_2_SSL_CFG_PROBE)
+    sslCfgSingleProbeDiagnostic.begin();
 #elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
     modemRecoveryDiagnostic.begin();
 #else
@@ -205,6 +213,8 @@ void loop() {
     telkomselDataStatusDiagnostic.update();
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
     tlsCapabilityDiagnostic.update();
+#elif defined(FLEET_STAGE_2_SSL_CFG_PROBE)
+    sslCfgSingleProbeDiagnostic.update();
 #elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
     modemRecoveryDiagnostic.update();
 #endif
@@ -254,6 +264,8 @@ void loop() {
         Serial.println("[HEARTBEAT] stage-2 Telkomsel data-status diagnostic running; relay remains OFF");
 #elif defined(FLEET_STAGE_2_TLS_CAPABILITY)
         Serial.println("[HEARTBEAT] stage-2 TLS capability diagnostic running; relay remains OFF");
+#elif defined(FLEET_STAGE_2_SSL_CFG_PROBE)
+        Serial.println("[HEARTBEAT] isolated CSSLCFG probe running; relay remains OFF");
 #elif defined(FLEET_STAGE_2_MODEM_RECOVERY)
         Serial.println("[HEARTBEAT] stage-2 modem recovery diagnostic running; relay remains OFF");
 #else
