@@ -17,6 +17,8 @@
 #include "app/lte_operator_scan_diagnostic.hpp"
 #elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
 #include "app/lte_telkomsel_select_diagnostic.hpp"
+#elif defined(FLEET_STAGE_2_TELKOMSEL_DATA_STATUS)
+#include "app/telkomsel_data_status_diagnostic.hpp"
 #endif
 
 namespace {
@@ -55,6 +57,8 @@ fleet::LteConnectivityDiagnostic lteConnectivityDiagnostic;
 fleet::LteOperatorScanDiagnostic lteOperatorScanDiagnostic;
 #elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
 fleet::LteTelkomselSelectDiagnostic lteTelkomselSelectDiagnostic;
+#elif defined(FLEET_STAGE_2_TELKOMSEL_DATA_STATUS)
+fleet::TelkomselDataStatusDiagnostic telkomselDataStatusDiagnostic;
 #endif
 
 void printInputState(const char* label, bool active) {
@@ -89,6 +93,8 @@ void printStartupReport() {
     Serial.println("Mode: STAGE 2 — LTE READ-ONLY OPERATOR AVAILABILITY SCAN");
 #elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
     Serial.println("Mode: STAGE 2 — CONTROLLED TELKOMSEL OPERATOR SELECTION");
+#elif defined(FLEET_STAGE_2_TELKOMSEL_DATA_STATUS)
+    Serial.println("Mode: STAGE 2 — TELKOMSEL PACKET / PDP READ-ONLY STATUS");
 #else
     Serial.println("Mode: SAFE INPUT MONITOR");
 #endif
@@ -150,6 +156,8 @@ void setup() {
     lteOperatorScanDiagnostic.begin();
 #elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
     lteTelkomselSelectDiagnostic.begin();
+#elif defined(FLEET_STAGE_2_TELKOMSEL_DATA_STATUS)
+    telkomselDataStatusDiagnostic.begin();
 #else
     Serial.println("[MODE] SAFE INPUT MONITOR");
 #endif
@@ -177,6 +185,8 @@ void loop() {
     lteOperatorScanDiagnostic.update();
 #elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
     lteTelkomselSelectDiagnostic.update();
+#elif defined(FLEET_STAGE_2_TELKOMSEL_DATA_STATUS)
+    telkomselDataStatusDiagnostic.update();
 #endif
 
 #if defined(FLEET_STAGE_1_TFT)
@@ -220,6 +230,8 @@ void loop() {
         Serial.println("[HEARTBEAT] stage-2 LTE operator scan running; relay remains OFF");
 #elif defined(FLEET_STAGE_2_TELKOMSEL_SELECT)
         Serial.println("[HEARTBEAT] stage-2 Telkomsel selection diagnostic running; relay remains OFF");
+#elif defined(FLEET_STAGE_2_TELKOMSEL_DATA_STATUS)
+        Serial.println("[HEARTBEAT] stage-2 Telkomsel data-status diagnostic running; relay remains OFF");
 #else
         Serial.println("[HEARTBEAT] diagnostic loop running; relay remains OFF");
 #endif
