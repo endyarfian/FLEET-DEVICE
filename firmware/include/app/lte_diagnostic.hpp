@@ -32,7 +32,7 @@ private:
     void finishCurrentCommand();
 
     static constexpr size_t RESPONSE_CAPACITY = 768;
-    static constexpr uint8_t COMMAND_COUNT = 7;
+    static constexpr uint8_t COMMAND_COUNT = 11;
     static constexpr uint8_t AT_PROBE_LIMIT = 10;
     char response_[RESPONSE_CAPACITY] = {};
     size_t responseLength_ = 0;
