@@ -424,3 +424,52 @@ Do not force Telkomsel or assume a generic Telkomsel APN. First capture the read
 Redact ICCID, IMSI, IMEI, phone numbers, and any credentials before sharing logs. The current firmware intentionally avoids querying the first three.
 
 **Status:** firmware source and PlatformIO environment committed; compile/upload and physical SIM/network results are PENDING. No LTE registration or internet-connectivity PASS is claimed yet.
+
+
+## 23. LTE radio / registration / PDP status follow-up (2026-12-27)
+
+The first physical LTE diagnostic session initially reported `CGATT: 0` and no PDP context. In a later operator log, the modem status changed without an ESP32 reboot being evidenced:
+- `AT+CGATT?` returned `+CGATT: 1`.
+- `AT+CGDCONT?` returned context ID 1, PDP type `IP`, APN `cmhk.mnc012.mcc454.gprs`, and assigned address `10.128.1.184`.
+- The modem diagnostic heartbeat continued and reported relay OFF.
+
+This is evidence of packet-service attachment and an existing PDP context with an assigned IP address. It is **not** proof of end-to-end internet reachability, DNS, TCP/TLS, or application connectivity. The APN string's MCC/MNC-like components do not by themselves identify the serving radio operator. The prior `AT+COPS?` result was only `+COPS: 0`, which reports automatic selection mode without an operator name. Do not infer that the modem is connected to Telkomsel or change the APN based on this output.
+
+### Follow-up firmware query set
+
+The read-only LTE diagnostic has been expanded to collect 11 queries:
+1. `AT+CPIN?` — SIM readiness (allow time for asynchronous startup messages; inspect the full response, not only the result label).
+2. `AT+CFUN?` — modem functionality level.
+3. `AT+CSQ` — signal quality.
+4. `AT+COPS?` — selected operator/mode.
+5. `AT+CEREG?` — EPS/LTE registration.
+6. `AT+CREG?` — circuit-switched registration status.
+7. `AT+CNMP?` — preferred network mode.
+8. `AT+CMNB?` — preferred LTE category mode.
+9. `AT+CGATT?` — packet attachment.
+10. `AT+CGPADDR=1` — address assigned to PDP context 1.
+11. `AT+CGDCONT?` — configured PDP context/APN.
+
+The response timeout is extended to 5 seconds to better capture delayed SIM readiness output. These are query forms only. The diagnostic does not write network mode, APN, or operator settings; does not activate/deactivate a PDP context; and does not open a socket, ping, or transmit application data. It does not pulse PWRKEY or RESET. GPIO21 remains forced LOW/OFF.
+
+### Build and upload
+
+From PowerShell:
+
+```powershell
+cd "D:\DIY PROJECT\A.T.O.M\FLEET-DEVICE"
+git pull origin main
+cd firmware
+pio run -e stage-2-lte-diagnostic
+```
+
+Only after a successful build:
+
+```powershell
+pio run -e stage-2-lte-diagnostic -t upload --upload-port COM8
+pio device monitor -b 115200 --port COM8 --filter time
+```
+
+Capture the complete log from the beginning of the diagnostic sequence, including CPIN, CFUN, CSQ, COPS, CEREG, CREG, CNMP, CMNB, CGATT, CGPADDR and CGDCONT. Redact all unique SIM/device identifiers and credentials.
+
+**Status: source updated; compile, upload and physical validation PENDING.** No internet connectivity PASS is claimed. If attachment and PDP address remain present, the next separately reviewed test may assess actual data reachability. Do not perform PDP activation or socket commands until the read-only results are reviewed and the exact A7670G firmware command support is confirmed.
