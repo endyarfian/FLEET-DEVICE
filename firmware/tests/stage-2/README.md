@@ -1,6 +1,6 @@
 # Stage 2 — GPS / GNSS Validation
 
-**Status: modem AT prerequisite PASS; indoor NMEA reception PASS; outdoor L76K position acquisition PASS; recovery after manual power cycle OBSERVED; corrected GGA quality 0/6 rejection and quality-1 acceptance physically validated PASS. GNSS stop followed by modem AT remains PENDING.**
+**Status: external L76K GNSS functional output validation PASS, including NMEA/PPS cessation on GPIO0 LOW request and NMEA/fix/PPS recovery on GPIO0 HIGH. Standby current reduction NOT TESTED. Modem AT after stopping GNSS and controlled modem restart/recovery remain PENDING.**
 
 ## 1. Objective
 
@@ -360,3 +360,24 @@ References:
 - https://uelectronics.com/wp-content/uploads/2026/01/Quectel_L76K_GNSS_Protocol_Specification_V1.1.pdf
 
 **Status: CODE IMPLEMENTED; build, upload and physical validation PENDING.** This is a diagnostic improvement, not a claim that PPS hardware recovery is fixed. If the interrupt count remains zero while GSA_DIM=3D and a valid fix is present, next isolate GPIO17 electrical level/routing and compare against the module's 1PPS output. No `hardware-design/` files changed. GPIO21 remains LOW/OFF; OEM starter relay path remains physically disconnected.
+
+
+## 21. GNSS standby / wake / PPS recovery — final physical observation (2026-12-27)
+
+**PASS — NMEA and PPS output cessation during GPIO0 LOW request, followed by NMEA, valid-fix, and PPS recovery after GPIO0 HIGH.** Immutable evidence: `REPORT-2026-12-27-gnss-standby-wake-pps-final.md`.
+
+The operator's COM8 / 115200 log from `GNSS_STANDBY_OBSERVE` records:
+- Baseline GPIO0 HIGH / 10 s: 130 NMEA, 130 checksum-valid, 0 checksum-invalid, 10 GGA, 10 RMC, 10 PPS. GNSS was VALID quality 1, GSA_DIM=3D, 14 satellites.
+- Standby request GPIO0 LOW / 10 s: 0 NMEA, 0 GGA, 0 RMC, 0 PPS. The diagnostic heartbeat continued.
+- Wake request GPIO0 HIGH / 20 s: 251 NMEA, 251 checksum-valid, 0 checksum-invalid, 19 GGA, 19 RMC, 6 PPS.
+- A fresh VALID quality-1 fix with GSA_DIM=3D and 12 satellites returned by 18:06:00.
+- PPS had not yet advanced at the first valid-fix sample. It resumed during the wake phase: PPS=35 at 18:06:10, then 40, 45, 50 and 55 at successive five-second status reports. This is consistent with approximately 1 Hz after recovery.
+- GPIO0 was automatically restored HIGH and remained HIGH. The observation command issued no PWRKEY or RESET pulse. Firmware heartbeat continued and reported GPIO21 LOW/OFF.
+
+This closes the previously pending **observed PPS wake recovery** item for this firmware and test session. The earlier session in which PPS did not return is retained as historical evidence; this later physical result supersedes its pending status for the tested setup.
+
+**Limits:** the test observes output behavior only. It does not measure L76K/shield supply current or prove entry into a specified low-power electrical state. Physical relay voltage/contact state was not measured. LTE registration/data service and modem AT recovery after stopping GNSS remain pending.
+
+**Next qualification:** if standby power saving is required, measure current at a defined GNSS/shield supply point with GPIO0 HIGH versus GPIO0 LOW, keeping supply voltage and other loads controlled. Do not use total USB input current as receiver-only current without accounting for other loads.
+
+GPIO21 / RELAY_CTRL remains required LOW/OFF; OEM starter relay path remains physically disconnected. No `hardware-design/` files changed.
